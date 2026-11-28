@@ -77,6 +77,13 @@ if (Test-Path "$pkgDir\system\startup.json") {
         }
     }
 
+    # Aether colours: write them once now; the watcher started at logon keeps them current.
+    $themeScript = Join-Path $HOME ".config\aether-theme\Update-Theme.ps1"
+    # (pwsh on purpose: the script is written and tested for PowerShell 7, not for 5.1.)
+    if ((Test-Path $themeScript) -and (Get-Command pwsh -ErrorAction SilentlyContinue)) {
+        TryRun "aether-theme: first run" { pwsh -NoProfile -File $themeScript }
+    }
+
     # -- MSIX packaged startup tasks -----------------------------------------------
     $msixBase = "HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\SystemAppData"
     foreach ($entry in $startup.msix) {

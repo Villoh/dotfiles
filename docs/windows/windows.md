@@ -134,6 +134,24 @@ lock screen, wallpaper and colours. AetherWM, its Hyprland-compatible window man
 `~/.config/hypr/hyprland.conf` (`dot_config/hypr/`, Windows only; on Linux NixOS owns Hyprland).
 Aether's own settings live in `~/.config/caelestia` and are not tracked yet.
 
+### Colours from the wallpaper
+
+Caelestia rewrites `~/.local/state/caelestia/scheme.json` (Material colours plus `term0`..`term15`)
+whenever the wallpaper or the mode changes. `~/.config/aether-theme/Update-Theme.ps1` (`dot_config/aether-theme/`,
+only with Aether) fills every `templates/*.in` with it and writes the result to
+`%LOCALAPPDATA%\aether-theme\` (not in the repo). A `{{ name }}` placeholder is a key of `colours`
+in `scheme.json` and becomes `#rrggbb`. Without a `scheme.json`, or for a name it lacks, `default.json`
+(Vercel Geist) fills in; a template with a name neither has is skipped with a warning.
+
+- `Update-Theme.ps1` writes once; `-Watch` writes again on every change. The startup entry `AetherTheme`
+  (`packages/windows/system/startup.json`) runs it hidden at logon, with PowerShell 7 only.
+- Wired: Alacritty (`general.import`, after the static Vercel Geist file) and btop (`color_theme`).
+- A new app: add `templates/<file>.in`, point the app at `%LOCALAPPDATA%\aether-theme\<file>`. Starship,
+  fastfetch, Windows Terminal and Nilesoft are not done: Starship and fastfetch need the whole file
+  generated, Windows Terminal would dirty a tracked `settings.json`, and Nilesoft lives in Program Files.
+- Other shells: `scheme.json` is Caelestia's, so it matches Caelestia, end4 and DMS. noctalia and serp
+  colour themselves.
+
 ### Keys
 
 `hyprland.conf` mirrors the Linux keys (`nixos-config`: `modules/home/desktop/hyprland`) where AetherWM has
