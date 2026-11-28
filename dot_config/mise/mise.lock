@@ -787,6 +787,18 @@ checksum = "sha256:76f5deb277306dc6f1585186facc3e37ef6d9059f6883abc352f7a3ea8302
 url = "https://github.com/yapfast/yapfast/releases/download/v0.4.1/Yapfast-0.4.1-windows-x64.zip"
 url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/749576528"
 
+[[tools.node]]
+version = "24.22.3"
+backend = "core:node"
+
+[tools.node."platforms.windows-x64"]
+checksum = "sha256:e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f"
+url = "https://nodejs.org/dist/v24.22.3/node-v24.22.3-win-x64.zip"
+
+[tools.node."platforms.windows-x64-baseline"]
+checksum = "sha256:e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f"
+url = "https://nodejs.org/dist/v24.22.3/node-v24.22.3-win-x64.zip"
+
 [[tools."npm:@earendil-works/pi-server"]]
 version = "1.1.0"
 backend = "npm:@earendil-works/pi-server"
@@ -943,7 +955,7 @@ version = "2.1.0"
 backend = "pypi:serena-agent"
 
 [tools."pypi:serena-agent".options]
-uvx_args = "--python 3.14"
+uvx_args = "--python 3.13"
 
 [[tools."pypi:trafilatura"]]
 version = "2.4.0"
