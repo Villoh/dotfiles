@@ -10,7 +10,7 @@ function LogSec  { param([string]$msg) Write-Host ""; Write-Host "-- $msg --" -F
 
 # == STARTUP ==================================================================
 # Starts the apps in startup.json once, so a fresh install does not need a sign-out. The entries
-# themselves are registered for every logon by run_onchange_03_windows-startup.
+# themselves are registered for every logon by run_onchange_after_09_windows-startup.
 LogSec "Startup"
 
 function Start-IfNotRunning {

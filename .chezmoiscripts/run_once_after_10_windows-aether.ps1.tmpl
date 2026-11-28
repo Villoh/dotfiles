@@ -21,6 +21,16 @@ $aetherExe = [System.Environment]::ExpandEnvironmentVariables($aether.installedE
 Write-Host ""
 Write-Host "-- Aether --" -ForegroundColor Cyan
 
+# AetherSetup starts the AetherWM build, which looks for rustup on PATH and installs its own Rust if it is not
+# there. scoop installed rustup in this same apply, and this process started before: give it the user's
+# PATH, CARGO_HOME and RUSTUP_HOME, so it finds scoop's rustup and the GNU toolchain run_once_00 added.
+$env:PATH = [System.Environment]::GetEnvironmentVariable('PATH', 'Machine') + ';' +
+            [System.Environment]::GetEnvironmentVariable('PATH', 'User')
+foreach ($name in 'CARGO_HOME', 'RUSTUP_HOME') {
+    $value = [System.Environment]::GetEnvironmentVariable($name, 'User')
+    if ($value) { Set-Item -Path "Env:$name" -Value $value }
+}
+
 if (Test-Path $aetherExe) {
     Write-Host "  [SKIP] Aether already installed ($aetherExe)" -ForegroundColor Yellow
     return
