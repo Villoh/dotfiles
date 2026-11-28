@@ -237,6 +237,20 @@
             "Source": "nerd-fonts"
         },
         {
+            "Name": "herdr",
+            "Updated": "2026-10-14T12:00:00.0000000+02:00",
+            "Info": "",
+            "Version": "0.9.5",
+            "Source": "main"
+        },
+        {
+            "Name": "herdr-app",
+            "Updated": "2026-11-28T16:00:00.0000000+01:00",
+            "Info": "",
+            "Version": "0.1.18",
+            "Source": "villoh"
+        },
+        {
             "Name": "hunk",
             "Updated": "2026-09-06T17:34:37.7040818+02:00",
             "Info": "",
@@ -541,6 +555,13 @@
             "Source": "rustyfiles"
         },
         {
+            "Name": "sheprd",
+            "Updated": "2026-11-28T16:00:00.0000000+01:00",
+            "Info": "",
+            "Version": "20261126.1",
+            "Source": "villoh"
+        },
+        {
             "Name": "sqlite",
             "Updated": "2026-08-15T19:51:02.6441174+02:00",
             "Info": "",
@@ -706,8 +727,8 @@
         {
             "Name": "villoh",
             "Source": "https://github.com/Villoh/scoop-bucket",
-            "Updated": "2026-08-26T12:08:45+02:00",
-            "Manifests": 1
+            "Updated": "2026-11-28T16:00:00+01:00",
+            "Manifests": 4
         },
         {
             "Name": "rustyfiles",

@@ -24,6 +24,7 @@
         { "Name": "nircmd",               "Source": "main"        },
         { "Name": "alacritty",            "Source": "extras"      },
         { "Name": "wezterm",              "Source": "extras"      },
+        { "Name": "herdr",                "Source": "main"        },
         { "Name": "CascadiaCode-NF",      "Source": "nerd-fonts"  },
         { "Name": "Hack-NF",              "Source": "nerd-fonts"  },
         { "Name": "JetBrainsMono-NF",     "Source": "nerd-fonts"  },
