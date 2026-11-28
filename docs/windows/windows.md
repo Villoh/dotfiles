@@ -56,7 +56,7 @@ $source = ("{{ .chezmoi.sourceDir }}").Replace('/', '\')
 | Path | Description |
 |------|-------------|
 | `Documents/PowerShell/Microsoft.PowerShell_profile.ps1` | Main PS profile; dot-sources `PrettyPowerShell/PrettyPowerShell.ps1` |
-| `Documents/PowerShell/PrettyPowerShell/PrettyPowerShell.ps1` | Not in the repo: `.chezmoiexternal.toml.tmpl` downloads `Profile.ps1` from [Villoh/powershell-profile](https://github.com/Villoh/powershell-profile) (pinned tag + sha256). It starts Starship, zoxide, Terminal-Icons and fastfetch with the configs in `~/.config`. Do not run its `Setup.ps1` (installs with winget, duplicates scoop). To update: change the tag and the sha256 in `.chezmoiexternal.toml.tmpl` |
+| `Documents/PowerShell/PrettyPowerShell/PrettyPowerShell.ps1` | `Profile.ps1` of [Villoh/powershell-profile](https://github.com/Villoh/powershell-profile) v1.1.5, copied into the repo. It starts Starship, zoxide, Terminal-Icons and fastfetch with the configs in `~/.config`. Do not run its `Setup.ps1` (installs with winget, duplicates scoop). To update, copy the new `Profile.ps1` over it |
 | `Documents/PowerShell/Modules/` | Terminal-Icons, PowerToys Configure modules |
 | `Documents/PowerShell/Functions/bitwarden.ps1` | Bitwarden CLI helpers (sensitive) |
 | `Documents/PowerShell/Functions/secrets.ps1` | Manual secret refresh with `fzf`, backed by `packages/windows/system/secrets.json` |
