@@ -41,7 +41,8 @@ vercel = { version = "latest", allow_builds = ["esbuild"], trust_policy_excludes
 "pypi:harlequin" = { version = "latest", extras = "mysql", uvx_args = "--python 3.13" }
 # Preserve the excluded ast-grep-cli releases during installation and upgrades.
 "pypi:headroom-ai" = { version = "latest", uvx_args = "--python 3.14 --with 'ast-grep-cli>=0.30.0,!=0.44.0,!=0.44.1'" }
-"pypi:serena-agent" = { version = "latest", uvx_args = "--python 3.14" }
+# 3.13: serena-agent pins pyyaml 6.0.2, which has no 3.14 wheel for Windows and would need MSVC to build.
+"pypi:serena-agent" = { version = "latest", uvx_args = "--python 3.13" }
 "pypi:trafilatura" = { version = "latest", uvx_args = "--python 3.14" }
 "pypi:wallapop-mcp" = { version = "latest", uvx_args = "--python 3.14" }
 bun = "latest"
@@ -54,6 +55,10 @@ git-filter-repo = { version = "latest", os = ["linux"] }
 # -- Windows only ---------------------------------------------------------------
 # os = ["windows"] keeps them off Linux, while `mise lock` on Linux still locks them
 # for Windows: one mise.lock serves both systems.
+# Node runs the install scripts of npm: tools (workerd, better-sqlite3...) and the tools themselves:
+# without it they fail with "'node' is not recognized". Linux gets it from NixOS (24, the same here:
+# a newer one may lack the prebuilt binaries those scripts download).
+node = { version = "24", os = ["windows"] }
 # Runs the pypi: tools (settings.pypi.uvx); without it they fail asking for pipx. Linux gets it from NixOS.
 uv = { version = "latest", os = ["windows"] }
 # Former `bin` inventory (GitHub release binaries).
