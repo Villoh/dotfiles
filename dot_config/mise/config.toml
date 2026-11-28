@@ -74,6 +74,9 @@ uv = { version = "latest", os = ["windows"] }
 "github:yapfast/yapfast" = { version = "latest", os = ["windows"] }
 # Native Discord client. Only nightlies so far, published as prereleases.
 "github:ViceVerse-cz/Serein" = { version = "latest", prerelease = true, asset_pattern = "serein-*-Windows-X64.zip", os = ["windows"] }
+# Mail, calendar and contacts client (Rust + Slint, AGPL). Preview builds (0.1.0-alpha.N) that GitHub does
+# not mark as prereleases; the zip is portable (flectar-mail.exe + pdfium.dll), the .exe is an installer.
+"github:flectar/mail" = { version = "latest", asset_pattern = "flectar-mail-*-windows-x64.zip", os = ["windows"] }
 # ArtCraft "Crafting Apps" (early alpha, native Rust). Releases also ship .msi and symbols
 # zips, so pin the x64 portable zip (app exe + <app>-cli.exe); Start Menu shortcuts in shortcuts.json.
 "github:storytold/photocraft" = { version = "latest", asset_pattern = "photocraft-*-windows-x64-portable.zip", os = ["windows"] }
