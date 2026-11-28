@@ -130,6 +130,19 @@ lock screen, wallpaper and colours. AetherWM, its Hyprland-compatible window man
 `~/.config/hypr/hyprland.conf` (`dot_config/hypr/`, Windows only; on Linux NixOS owns Hyprland).
 Aether's own settings live in `~/.config/caelestia` and are not tracked yet.
 
+### Keys
+
+`hyprland.conf` mirrors the Linux keys (`nixos-config`: `modules/home/desktop/hyprland`) where AetherWM has
+the dispatcher; its header lists what differs and why. Three things to know:
+
+- Aether's shell (Caelestia) keeps 14 keys of its own (launcher, dashboard, lock on `Super+Shift+L`, wallpaper
+  picker on `Super+W`...). The `.conf` does not reuse them. Disabling one in Settings > Shortcuts is a manual,
+  per-machine step, so the repo avoids the conflict instead. `keybinds.json` is not tracked: the shell
+  rewrites it with the binds it reads from the `.conf`.
+- The apps (`Super+Shift+B/F/E/M/C/Q/T/A/G/Z/Y/V/D`, and `Super+Alt+Shift+M` for MailCraft) open through `dot_config/hypr/launch.ps1`, by the
+  name the app has in the Start Menu, which covers winget, MSIX and the mise shortcuts alike.
+- Windows keeps `Win+Shift+S` (screenshot), `Print` and `Win+L` (lock).
+
 ## Other Windows configs
 
 - `dot_config/ohmyposh/` — Oh My Posh prompt theme
