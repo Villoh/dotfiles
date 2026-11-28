@@ -36,7 +36,3 @@ EclipseAdoptium.Temurin.25.JDK
 
 # ── Installed from elevated.json (the winget (elevated) list), not from packages.json ──
 Nilesoft.Shell
-
-# ── Not wanted until something needs it ───────────────────────────────────────
-# Bonjour (mDNS) is blocked by Windows when it tries to load into the LSA (mdnsNSP.dll), and nothing here asks for it.
-Apple.Bonjour
