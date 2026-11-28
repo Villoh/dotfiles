@@ -3,6 +3,8 @@
     { "name": "ZapFast", "tool": "github:crmne/zapfast", "exe": "zapfast.exe" },
     { "name": "Yapfast", "tool": "github:yapfast/yapfast", "exe": "yapfast.exe" },
     { "name": "Serein", "tool": "github:ViceVerse-cz/Serein", "exe": "serein.exe" },
+    { "name": "Flectar Mail", "tool": "github:flectar/mail", "exe": "flectar-mail.exe" },
+    { "name": "MailCraft", "tool": "github:UCSLabs/mailcraft", "exe": "mailcraft.exe" },
     { "name": "Hex", "tool": "github:anomalyco/hex", "exe": "hex.exe" },
     { "name": "Meiro", "tool": "github:elianiva/meiro", "exe": "meiro.exe" },
     { "name": "Silence", "tool": "github:vertopolkaLF/silence", "exe": "silence.exe" },
