@@ -1,11 +1,5 @@
 {
-  "registry": [
-    {
-      "name": "AltSnap",
-      "path": "%APPDATA%\\AltSnap\\AltSnap.exe",
-      "args": "-hide"
-    }
-  ],
+  "registry": [],
   "msix": [],
   "scheduler": [
     {
