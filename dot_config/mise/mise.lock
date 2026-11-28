@@ -247,6 +247,25 @@ url = "https://github.com/PrimeIntellect-ai/prime-agent/releases/download/v0.10.
 url_api = "https://api.github.com/repos/PrimeIntellect-ai/prime-agent/releases/assets/764655582"
 provenance = "github-attestations"
 
+[[tools."github:UCSLabs/mailcraft"]]
+version = "0.15.0"
+backend = "github:UCSLabs/mailcraft"
+
+[tools."github:UCSLabs/mailcraft".options]
+asset_pattern = "mailcraft-*-windows-x64-portable.zip"
+
+[tools."github:UCSLabs/mailcraft"."platforms.windows-x64"]
+checksum = "sha256:ec35033ade6ecb139c443b3740618a4f5fb055ca6b1aeb009085d21721bff820"
+url = "https://github.com/UCSLabs/mailcraft/releases/download/v0.15.0/mailcraft-0.15.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/UCSLabs/mailcraft/releases/assets/780203792"
+provenance = "github-attestations"
+
+[tools."github:UCSLabs/mailcraft"."platforms.windows-x64-baseline"]
+checksum = "sha256:ec35033ade6ecb139c443b3740618a4f5fb055ca6b1aeb009085d21721bff820"
+url = "https://github.com/UCSLabs/mailcraft/releases/download/v0.15.0/mailcraft-0.15.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/UCSLabs/mailcraft/releases/assets/780203792"
+provenance = "github-attestations"
+
 [[tools."github:ViceVerse-cz/Serein"]]
 version = "1.0.0-nightly.20261125.104"
 backend = "github:ViceVerse-cz/Serein"

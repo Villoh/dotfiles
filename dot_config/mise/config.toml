@@ -77,6 +77,9 @@ uv = { version = "latest", os = ["windows"] }
 # Mail, calendar and contacts client (Rust + Slint, AGPL). Preview builds (0.1.0-alpha.N) that GitHub does
 # not mark as prereleases; the zip is portable (flectar-mail.exe + pdfium.dll), the .exe is an installer.
 "github:flectar/mail" = { version = "latest", asset_pattern = "flectar-mail-*-windows-x64.zip", os = ["windows"] }
+# Mail, calendar, contacts and tasks, an Outlook-style client (Rust + egui, MIT/Apache; public beta). Stable tags,
+# several releases a week. The portable zip has mailcraft.exe and mailcraft-cli.exe in a folder of its own.
+"github:UCSLabs/mailcraft" = { version = "latest", asset_pattern = "mailcraft-*-windows-x64-portable.zip", os = ["windows"] }
 # ArtCraft "Crafting Apps" (early alpha, native Rust). Releases also ship .msi and symbols
 # zips, so pin the x64 portable zip (app exe + <app>-cli.exe); Start Menu shortcuts in shortcuts.json.
 "github:storytold/photocraft" = { version = "latest", asset_pattern = "photocraft-*-windows-x64-portable.zip", os = ["windows"] }
