@@ -4,15 +4,15 @@
     "type": "file",
     "source": "~/.config/fastfetch/ascii.txt",
     "color": {
-      "1": "#8BA4B0",
-      "2": "#7FB4CA",
-      "3": "#8EA4A2",
-      "4": "#8A9A7B",
-      "5": "#B6927B",
-      "6": "#C4B28A",
-      "7": "#C4746E",
-      "8": "#A6A69C",
-      "9": "#C5C9C5"
+      "1": "#0072F5",
+      "2": "#52A8FF",
+      "3": "#12A594",
+      "4": "#45A557",
+      "5": "#FF990A",
+      "6": "#FFB224",
+      "7": "#E5484D",
+      "8": "#A1A1A1",
+      "9": "#EDEDED"
     },
     "padding": {
       "top": 1,
@@ -27,37 +27,37 @@
     {
       "type": "title",
       "color": {
-        "user": "#8BA4B0",
-        "at": "#A6A69C",
-        "host": "#7FB4CA"
+        "user": "#0072F5",
+        "at": "#A1A1A1",
+        "host": "#52A8FF"
       }
     },
     "break",
     {
       "type": "os",
       "key": "",
-      "keyColor": "#8EA4A2"
+      "keyColor": "#12A594"
     },
     {
       "type": "cpu",
       "key": "",
-      "keyColor": "#8A9A7B"
+      "keyColor": "#45A557"
     },
     {
       "type": "board",
       "key": "󰚗",
-      "keyColor": "#B6927B"
+      "keyColor": "#FF990A"
     },
     {
       "type": "memory",
       "key": "",
-      "keyColor": "#C4B28A",
+      "keyColor": "#FFB224",
       "format": "{used} / {total} ({percentage})"
     },
     {
       "type": "disk",
       "key": "",
-      "keyColor": "#8BA4B0"
+      "keyColor": "#0072F5"
     },
     "break",
     {

@@ -6,9 +6,9 @@
 # =============================================================================
 
 # -----------------------------------------------------------------------------
-# IMPORTS - Kanagawa Dragon theme
+# IMPORTS - Vercel Geist theme
 # -----------------------------------------------------------------------------
-general.import = ["~\\AppData\\Roaming\\alacritty\\kanagawa-dragon.toml"]
+general.import = ["~\\AppData\\Roaming\\alacritty\\vercel-geist.toml"]
 
 # -----------------------------------------------------------------------------
 # SHELL - PowerShell 7+
