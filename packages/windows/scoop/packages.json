@@ -62,13 +62,6 @@
             "Source": "main"
         },
         {
-            "Name": "chezmoi",
-            "Updated": "2026-09-01T00:09:58.4596267+02:00",
-            "Info": "",
-            "Version": "2.72.1",
-            "Source": "main"
-        },
-        {
             "Name": "claude-code",
             "Updated": "2026-09-06T17:34:26.2861451+02:00",
             "Info": "",
