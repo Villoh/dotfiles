@@ -207,8 +207,8 @@ Managers: `winget`, `scoop`, `mise`, `herdr`. mise is the only manager for globa
 | `y` | Launch yazi and `cd` to the last directory on exit (`q`; `Q` quits without changing it) |
 | `zj [query]` | Attach to or create a zellij session named after the directory (resolved with zoxide if `query` is given) |
 | `zwork [query]` | Attach to or create the persistent `villoh` zellij session |
-| `keybinds` | Show Alacritty, Zellij and AetherWM keybindings in `less` |
-| `keybinds-al` / `keybinds-zj` / `keybinds-aw` | Show only the Alacritty, Zellij or AetherWM ones |
+| `keybinds` | Show Alacritty and Zellij keybindings in `less` |
+| `keybinds-al` / `keybinds-zj` | Show only the Alacritty or Zellij ones |
 | `npm` | Wrapper: runs `socket npm` |
 
 ### Windows setup
