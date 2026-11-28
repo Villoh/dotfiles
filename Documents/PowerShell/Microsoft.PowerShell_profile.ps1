@@ -5,8 +5,9 @@
 # Previous custom profile backup: C:\Users\mikel\Documents\PowerShell\Backups\20260521-180005\profile.ps1
 
 # Pretty PowerShell loader
-if (Test-Path 'C:\Users\mikel\Documents\PowerShell\PrettyPowerShell\PrettyPowerShell.ps1') {
-    . 'C:\Users\mikel\Documents\PowerShell\PrettyPowerShell\PrettyPowerShell.ps1'
+$PrettyPowerShell = Join-Path $PSScriptRoot 'PrettyPowerShell\PrettyPowerShell.ps1'
+if (Test-Path $PrettyPowerShell) {
+    . $PrettyPowerShell
 }
 
 # ---- BEGIN MIGRATED USER CUSTOMIZATIONS ----
