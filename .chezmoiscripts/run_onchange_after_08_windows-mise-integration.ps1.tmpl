@@ -24,6 +24,12 @@ $env:PATH = [System.Environment]::GetEnvironmentVariable('PATH', 'Machine') + ';
             [System.Environment]::GetEnvironmentVariable('PATH', 'User')
 # The tools left out in run_once_00's package selection, which it also saved now.
 $env:MISE_DISABLE_TOOLS = [System.Environment]::GetEnvironmentVariable('MISE_DISABLE_TOOLS', 'User')
+# scoop's rustup sets these for the user in that same apply. Without them cargo (a rustup proxy)
+# looks in ~\.rustup, finds no toolchain and fails with "no default is configured".
+foreach ($name in 'CARGO_HOME', 'RUSTUP_HOME') {
+    $value = [System.Environment]::GetEnvironmentVariable($name, 'User')
+    if ($value) { Set-Item -Path "Env:$name" -Value $value }
+}
 
 if (-not (Get-Command mise -ErrorAction SilentlyContinue)) {
     LogSkip "mise not installed"
@@ -74,8 +80,10 @@ $file     = "$pkgDir\system\shortcuts.json"
 
 if (Test-Path $file) {
     foreach ($entry in (Get-Content $file | ConvertFrom-Json).shortcuts) {
-        $dir = (& mise where $entry.tool 2>$null | Select-Object -First 1)
-        if ($LASTEXITCODE -ne 0 -or -not $dir -or -not (Test-Path $dir)) {
+        # Not `| Select-Object -First 1` with a check of $LASTEXITCODE: stopping the pipeline early leaves
+        # the exit code of an earlier command, and every entry after the first came out "not installed".
+        $dir = @(& mise where $entry.tool 2>$null)[0]
+        if (-not $dir -or -not (Test-Path $dir)) {
             LogSkip "$($entry.name) ($($entry.tool) not installed)"
             continue
         }

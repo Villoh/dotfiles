@@ -28,6 +28,9 @@ if (Test-Path $aetherExe) {
 
 try {
     $setup = Join-Path $env:TEMP "AetherSetup-$($aether.version).exe"
+    # The progress bar makes Invoke-WebRequest crawl in Windows PowerShell 5.1 (this installer is 297 MB:
+    # about 2m45 there, against 20-70 MB/s for scoop's downloads on the same machine).
+    $ProgressPreference = 'SilentlyContinue'
     Invoke-WebRequest -Uri $aether.url -OutFile $setup -UseBasicParsing
     $hash = (Get-FileHash $setup -Algorithm SHA256).Hash
     if ($hash -ne $aether.sha256.ToUpper()) {
