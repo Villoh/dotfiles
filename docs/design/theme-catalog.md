@@ -51,8 +51,9 @@ implementation progress.
 - [x] **WezTerm** — inline Kanagawa Dragon color scheme and tab palette.
 - [x] **Alacritty** — local `kanagawa-dragon.toml` palette and active import.
 - [x] **Windows Terminal** — default profile, admin profile, scheme, and UI theme.
-- [x] **Starship** — Kanagawa Dragon powerline cards, OS, Git, runtimes,
-  Docker/Conda/Pixi, command duration, and clock modules.
+- [x] **Starship** — powerline cards, OS, Git, runtimes, Docker/Conda/Pixi,
+  command duration, and clock modules. Windows-only config, Vercel Geist
+  palette (no Kanagawa); Linux uses Home Manager's.
 - [x] **Fastfetch** — logo placeholders and module colors migrated.
 - [ ] Validate Starship in Bash, Zsh, and PowerShell.
 - [ ] Validate Fastfetch alternate `ascii`, `gengar`, and `windows` logos.
@@ -100,7 +101,7 @@ implementation progress.
 | Alacritty | `dot_config/alacritty/alacritty.toml`; `dot_config/alacritty/kanagawa-dragon.toml` | Imports local Kanagawa Dragon file | Validate Windows deployment path; retire old Catppuccin file later |
 | btop | `dot_config/btop/btop.conf`; `dot_config/btop/themes/kanagawa_dragon.theme` | Active theme `kanagawa_dragon`; legacy bundled themes retained temporarily | Validate visually; remove unused bundles later |
 | micro | `dot_config/micro/settings.json`; `dot_config/micro/colorschemes/kanagawa-dragon.micro` | Active `kanagawa-dragon`; legacy schemes retained temporarily | Validate visually; remove unused schemes later |
-| Starship | `dot_config/starship.toml` | Prompt and active palette migrated to Kanagawa Dragon; old Catppuccin palettes removed | Validate prompt in Bash, Zsh, and PowerShell |
+| Starship | `dot_config/starship.toml` | Windows-only; active palette `vercel_geist` (Kanagawa Dragon removed) | Validate prompt in Bash, Zsh, and PowerShell |
 | Yazi | `dot_config/yazi/theme.toml`; `init.lua`; `package.toml`; `keymap.toml`; `yazi.toml.tmpl` | Migrated completely to Kanagawa Dragon; current plugins and previewers configured | Visual review optional; Piper is Linux-only because it requires `sh` |
 | Fastfetch | `dot_config/fastfetch/config.jsonc`; `ascii.txt`; `gengar*.txt`; `windows*.txt` | Logo placeholders and module colors migrated to Kanagawa Dragon | Validate alternate logo files later |
 | ytm-player | `dot_config/ytm-player/config.toml`; `theme.toml` | Registered theme `ytm-dark` with active Kanagawa Dragon overrides; legacy Catppuccin theme retained temporarily | Validate visually; remove legacy theme later |
