@@ -142,6 +142,23 @@ the dispatcher; its header lists what differs and why. Three things to know:
   name the app has in the Start Menu, which covers winget, MSIX and the mise shortcuts alike.
 - Windows keeps `Win+Shift+S` (screenshot), `Print` and `Win+L` (lock).
 
+#### PowerToys
+
+PowerToys (`Microsoft.PowerToys`, in the winget list) registers its own global keys. Three of its defaults are
+Linux keys of the apps plane, so they are changed in PowerToys, not here (Settings > the module > Activation
+shortcut):
+
+| Module | PowerToys default | Set it to |
+|--------|-------------------|-----------|
+| Color Picker | `Win+Shift+C` | `Win+Ctrl+Shift+C` |
+| Text Extractor | `Win+Shift+T` | `Win+Ctrl+Shift+X` |
+| Advanced Paste | `Win+Shift+V` | `Win+Ctrl+Shift+P` |
+
+Do not use `Ctrl+Alt` combinations: with AltGr (US-international or Spanish layouts) it counts as `Ctrl+Alt`.
+These three are free in `hyprland.conf`, in Microsoft's list of Windows shortcuts and among the other PowerToys
+defaults. It is a manual step: PowerToys rewrites its own `settings.json` (`win`/`ctrl`/`alt`/`shift`/`code`), so
+the repo does not track it. FancyZones is better off, AetherWM does the tiling.
+
 ## Other Windows configs
 
 - `dot_config/ohmyposh/` — Oh My Posh prompt theme
