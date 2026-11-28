@@ -27,7 +27,6 @@ curl -L "https://example.com/file.zip" -o "$APPDATA/MyApp/file.zip"
 
 | Path in repo | Deployed to | Notes |
 |-------------|-------------|-------|
-| `AppData/Roaming/AltSnap/AltSnap.ini` | `~/AppData/Roaming/AltSnap/` | Window management |
 | `AppData/Roaming/alacritty/` | `~/AppData/Roaming/alacritty/` | Terminal config |
 | `AppData/Roaming/gnupg/` | `~/AppData/Roaming/gnupg/` | GPG config |
 | `AppData/Roaming/warp/` | `~/AppData/Roaming/warp/` | Only catppuccin_*.yml and purpulish.yaml themes tracked |

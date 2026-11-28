@@ -4,8 +4,7 @@
     {
       "Packages": [
         { "PackageIdentifier": "Microsoft.PowerShell" },
-        { "PackageIdentifier": "Microsoft.WindowsTerminal" },
-        { "PackageIdentifier": "AltSnap.AltSnap" }
+        { "PackageIdentifier": "Microsoft.WindowsTerminal" }
       ],
       "SourceDetails": {
         "Argument": "https://cdn.winget.microsoft.com/cache",

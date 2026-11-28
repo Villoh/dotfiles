@@ -91,7 +91,7 @@ func TestLoadRepoLinux(t *testing.T) {
 			t.Errorf("module %s listed on Linux: %v", m, r.Modules)
 		}
 	}
-	if slices.Contains(r.Modules, "aether") || slices.Contains(r.Modules, "altsnap") {
+	if slices.Contains(r.Modules, "aether") || slices.Contains(r.Modules, "nilesoft") {
 		t.Errorf("Windows-only module listed: %v", r.Modules)
 	}
 	if slices.Contains(r.Modules, "aerc") {

@@ -1,10 +1,8 @@
 {{- /* Modules added after a machine's last chezmoi init stay on until init asks */ -}}
 {{- $aiAgentsOff := and (hasKey . "enable_ai_agents") (not .enable_ai_agents) -}}
-{{- $altsnapOff := and (hasKey . "enable_altsnap") (not .enable_altsnap) -}}
 {{- $packageManagersOff := and (hasKey . "enable_package_managers") (not .enable_package_managers) -}}
 {{- $mailOff := and (hasKey . "enable_mail") (not .enable_mail) -}}
 # ── Windows-only modules (ignored on Linux, or if disabled) ───────────────────
-{{ if or (ne .chezmoi.os "windows") $altsnapOff }}AppData/Roaming/AltSnap/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_warp) }}AppData/Roaming/warp/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_warp) }}AppData/Local/warp/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_windows_terminal) }}AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/**{{ end }}
