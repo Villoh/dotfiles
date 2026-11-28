@@ -49,7 +49,7 @@ implementation progress.
 ### Terminal, shell, and system information
 
 - [x] **WezTerm** — inline Kanagawa Dragon color scheme and tab palette.
-- [x] **Alacritty** — local `kanagawa-dragon.toml` palette and active import.
+- [x] **Alacritty** — Windows-only; imports `vercel-geist.toml` until Matugen colours the desktop.
 - [x] **Windows Terminal** — default profile, admin profile, scheme, and UI theme.
 - [x] **Starship** — Kanagawa Dragon powerline cards, OS, Git, runtimes,
   Docker/Conda/Pixi, command duration, and clock modules.
@@ -68,7 +68,7 @@ implementation progress.
 - [x] **Herdr** — Kanagawa base with Kanagawa Dragon token overrides; light auto-switch disabled.
 - [x] **Yazi** — migración terminada: Kanagawa Dragon flavor, plugins actuales,
   previewers y keybindings validados. Piper queda Linux-only por requerir `sh`.
-- [x] **btop** — Kanagawa Dragon theme created and selected; legacy themes retained temporarily.
+- [x] **btop** — Windows-only; `vercel_geist` theme until Matugen colours the desktop; legacy themes retained temporarily.
 - [x] **micro** — Kanagawa Dragon colorscheme created and selected; legacy schemes retained temporarily.
 - [x] **gitui** — inline palette migrated to Kanagawa Dragon.
 - [x] **aerc** — descartado; configuración eliminada.
@@ -76,9 +76,9 @@ implementation progress.
 
 ### Desktop integration
 
-- [x] **Warp** — Kanagawa Dragon theme added; select it from Warp theme settings.
+- [x] **Warp** — no custom theme; the Kanagawa Dragon one was removed (Matugen later).
 - [x] **Aether** — the Windows desktop shell colours itself (dynamic scheme from the wallpaper), so GlazeWM, YASB, Rainmeter, Flow Launcher, Ditto, SecureUxTheme, the accent palette and the Kanagawa cursors were removed; see `docs/windows/windows.md`.
-- [x] **Nilesoft Shell** — context-menu theme migrated to Kanagawa Dragon.
+- [x] **Nilesoft Shell** — context-menu theme uses Vercel Geist until Matugen colours the desktop.
 - [x] **Stylus** — 134 browser userstyles migrated to a shared Kanagawa Dragon LESS/CSS palette.
 - [ ] Confirm whether legacy Hyprlock theme tree is still deployed.
 
@@ -97,12 +97,12 @@ implementation progress.
 | --- | --- | --- | --- |
 | Zed | `dot_config/zed/settings.json` | Dark theme `Kanagawa Dragon`; icons use `Zed (Default)` | Validate visually in Zed |
 | WezTerm | `dot_config/wezterm/wezterm.lua` | Migrated to inline Kanagawa Dragon scheme and tab palette | Validate visually; no Catppuccin dependency remains |
-| Alacritty | `dot_config/alacritty/alacritty.toml`; `dot_config/alacritty/kanagawa-dragon.toml` | Imports local Kanagawa Dragon file | Validate Windows deployment path; retire old Catppuccin file later |
-| btop | `dot_config/btop/btop.conf`; `dot_config/btop/themes/kanagawa_dragon.theme` | Active theme `kanagawa_dragon`; legacy bundled themes retained temporarily | Validate visually; remove unused bundles later |
+| Alacritty | `dot_config/alacritty/alacritty.toml`; `dot_config/alacritty/vercel-geist.toml` | Imports the local Vercel Geist file | Validate Windows deployment path; retire old Catppuccin file later |
+| btop | `dot_config/btop/btop.conf`; `dot_config/btop/themes/vercel_geist.theme` | Active theme `vercel_geist`; legacy bundled themes retained temporarily | Validate visually; replace with a Matugen theme later |
 | micro | `dot_config/micro/settings.json`; `dot_config/micro/colorschemes/kanagawa-dragon.micro` | Active `kanagawa-dragon`; legacy schemes retained temporarily | Validate visually; remove unused schemes later |
 | Starship | `dot_config/starship.toml` | Prompt and active palette migrated to Kanagawa Dragon; old Catppuccin palettes removed | Validate prompt in Bash, Zsh, and PowerShell |
 | Yazi | `dot_config/yazi/theme.toml`; `init.lua`; `package.toml`; `keymap.toml`; `yazi.toml.tmpl` | Migrated completely to Kanagawa Dragon; current plugins and previewers configured | Visual review optional; Piper is Linux-only because it requires `sh` |
-| Fastfetch | `dot_config/fastfetch/config.jsonc`; `ascii.txt`; `gengar*.txt`; `windows*.txt` | Logo placeholders and module colors migrated to Kanagawa Dragon | Validate alternate logo files later |
+| Fastfetch | `dot_config/fastfetch/config.jsonc`; `ascii.txt`; `gengar*.txt`; `windows*.txt` | Module colors use Vercel Geist | Validate alternate logo files later |
 | ytm-player | `dot_config/ytm-player/config.toml`; `theme.toml` | Registered theme `ytm-dark` with active Kanagawa Dragon overrides; legacy Catppuccin theme retained temporarily | Validate visually; remove legacy theme later |
 
 ### Linux
@@ -128,10 +128,10 @@ configuration. Do not create replacements for them.
 
 | Application/system | Files | Current state | Migration work |
 | --- | --- | --- | --- |
-| Windows Terminal | `AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json` | Default, admin profile, scheme, and UI theme migrated to Kanagawa Dragon | Validate visually; remove stale external references if found |
-| Warp | `AppData/Roaming/warp/Warp/data/themes/kanagawa_dragon.yml` | Kanagawa Dragon theme added; legacy Catppuccin themes retained temporarily | Select and validate visually in Warp; remove unused flavors later |
-| Nilesoft Shell | `program_files/nilesoft/imports/theme.nss` | Active `modern` context-menu theme uses Kanagawa Dragon colors | Reload Nilesoft Shell and validate context menus visually |
-| Alacritty | `dot_config/alacritty/alacritty.toml` | Imports local Kanagawa Dragon palette through the Windows deployment path | Validate deployed path and retire old Catppuccin file later |
+| Windows Terminal | `AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json` | Only the `Vercel Geist` scheme and UI theme remain (default and admin profile) | Validate visually; replace with a Matugen scheme later |
+| Warp | `AppData/Roaming/warp/Warp/data/themes/` | Only the legacy Catppuccin and `purpulish` themes remain | Pick a Warp theme by hand; Matugen later |
+| Nilesoft Shell | `program_files/nilesoft/imports/theme.nss` | Active `modern` context-menu theme uses Vercel Geist colors | Reload Nilesoft Shell and validate context menus visually |
+| Alacritty | `dot_config/alacritty/alacritty.toml` | Imports the local Vercel Geist palette through the Windows deployment path | Validate deployed path and retire old Catppuccin file later |
 | PowerShell module | `Documents/PowerShell/Modules/Catppuccin/` | Palette helper module present; no tracked callers found | Verify installed usage; likely cleanup candidate |
 
 ## Bundled or reference-only assets

@@ -237,7 +237,7 @@
     {
         "defaults": 
         {
-            "colorScheme": "Kanagawa Dragon",
+            "colorScheme": "Vercel Geist",
             "font": 
             {
                 "face": "CaskaydiaCove Nerd Font"
@@ -271,7 +271,7 @@
                 "source": "Windows.Terminal.PowershellCore"
             },
             {
-                "colorScheme": "Kanagawa Dragon",
+                "colorScheme": "Vercel Geist",
                 "commandline": "pwsh.exe",
                 "elevate": true,
                 "guid": "{e855660d-7a78-4616-b7a4-426dc6e48698}",
@@ -309,29 +309,6 @@
     "schemes": 
     [
         {
-            "background": "#0D0C0C",
-            "black": "#0D0C0C",
-            "blue": "#8BA4B0",
-            "brightBlack": "#625E5A",
-            "brightBlue": "#7FB4CA",
-            "brightCyan": "#8EA4A2",
-            "brightGreen": "#87A987",
-            "brightPurple": "#8992A7",
-            "brightRed": "#C4746E",
-            "brightWhite": "#C5C9C5",
-            "brightYellow": "#C4B28A",
-            "cursorColor": "#C5C9C5",
-            "cyan": "#8EA4A2",
-            "foreground": "#C5C9C5",
-            "green": "#8A9A7B",
-            "name": "Kanagawa Dragon",
-            "purple": "#A292A3",
-            "red": "#C4746E",
-            "selectionBackground": "#393836",
-            "white": "#A6A69C",
-            "yellow": "#C4B28A"
-        },
-        {
             "background": "#0A0A0A",
             "black": "#0A0A0A",
             "blue": "#0072F5",
@@ -356,32 +333,9 @@
         }
     ],
     "showTabsInTitlebar": true,
-    "theme": "Kanagawa Dragon",
+    "theme": "Vercel Geist",
     "themes":
     [
-        {
-            "name": "Kanagawa Dragon",
-            "tab":
-            {
-                "background": "#1D1C19FF",
-                "iconStyle": "default",
-                "showCloseButton": "always",
-                "unfocusedBackground": null
-            },
-            "tabRow":
-            {
-                "background": "#282727FF",
-                "unfocusedBackground": "#0D0C0CFF"
-            },
-            "window":
-            {
-                "applicationTheme": "dark",
-                "experimental.rainbowFrame": false,
-                "frame": null,
-                "unfocusedFrame": null,
-                "useMica": false
-            }
-        },
         {
             "name": "Vercel Geist",
             "tab":
