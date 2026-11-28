@@ -30,6 +30,10 @@
 
 ![desktop-linux](.github/assets/desktop-linux.png)
 
+### Installer
+
+![dotfiles-installer](.github/assets/installer.png)
+
 ## Overview
 
 - **Theme:** Kanagawa Dragon on the Linux surfaces; on Windows Aether colours the shell itself
