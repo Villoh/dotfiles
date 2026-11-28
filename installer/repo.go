@@ -97,7 +97,7 @@ func loadRepo(src, goos string) (repoInfo, error) {
 		return r, nil
 	}
 	pkg := filepath.Join(src, "packages", "windows")
-	if r.Mise["full"], err = miseTools(filepath.Join(src, "dot_config", "mise", "config.toml")); err != nil {
+	if r.Mise["full"], err = miseTools(filepath.Join(src, "dot_config", "mise", "config.toml"), filepath.Join(src, "dot_config", "mise", "config.windows.toml")); err != nil {
 		return r, err
 	}
 	if r.Mise["minimal"], err = desktopTools(filepath.Join(pkg, "system", "shortcuts.json"), r.Mise["full"]); err != nil {
@@ -155,18 +155,19 @@ var (
 	miseOSRe   = regexp.MustCompile(`\bos\s*=\s*\[([^\]]*)\]`)
 )
 
-// miseTools lists the [tools] of the mise config that run on Windows: those
+// miseTools lists the [tools] of the mise configs that run on Windows: those
 // without an os option or whose os includes windows. Same rule as
 // run_once_00_windows-install's Get-MiseTools.
 // shortcut: reads one line per tool, enough for this config; use a TOML parser
 // if entries ever span lines.
-func miseTools(path string) ([]string, error) {
-	b, err := os.ReadFile(path)
-	if os.IsNotExist(err) {
-		return nil, nil // as readJSON: no file, no tools
-	}
-	if err != nil {
-		return nil, err
+func miseTools(paths ...string) ([]string, error) {
+	var b []byte
+	for _, path := range paths {
+		f, err := os.ReadFile(path)
+		if err != nil && !os.IsNotExist(err) { // as readJSON: no file, no tools
+			return nil, err
+		}
+		b = append(append(b, f...), '\n')
 	}
 	var tools []string
 	inTools := false

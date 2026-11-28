@@ -1,0 +1,39 @@
+# Windows only: loaded by miserc.toml.tmpl, locked in mise.windows.lock; os = ["windows"] is a guard if another env loads it.
+[tools]
+# Node runs the install scripts of npm: tools (workerd, better-sqlite3...) and the tools themselves:
+# without it they fail with "'node' is not recognized". Linux gets it from NixOS (24, the same here:
+# a newer one may lack the prebuilt binaries those scripts download).
+node = { version = "24", os = ["windows"] }
+# Runs the pypi: tools (settings.pypi.uvx); without it they fail asking for pipx. Linux gets it from NixOS.
+uv = { version = "latest", os = ["windows"] }
+# Former `bin` inventory (GitHub release binaries).
+"github:cakama3a/Polling" = { version = "latest", os = ["windows"] }
+"github:vertopolkaLF/silence" = { version = "latest", os = ["windows"] }
+"github:xdagiz/xytz" = { version = "latest", os = ["windows"] }
+# Not in winget or scoop. Yapfast tracks stable releases (NixOS uses the nightly).
+"github:crmne/zapfast" = { version = "latest", os = ["windows"] }
+# A bare .exe whose name carries the version: bin fixes it for the Start Menu shortcut.
+"github:anomalyco/hex" = { version = "latest", bin = "hex", os = ["windows"] }
+# Tags are desktop-vX.Y.Z (full) and desktop-minimal-vX.Y.Z; take only the full build.
+"github:elianiva/meiro" = { version = "latest", version_prefix = "desktop-v", os = ["windows"] }
+"github:yapfast/yapfast" = { version = "latest", os = ["windows"] }
+# Native Discord client. Only nightlies so far, published as prereleases.
+"github:ViceVerse-cz/Serein" = { version = "latest", prerelease = true, asset_pattern = "serein-*-Windows-X64.zip", os = ["windows"] }
+# Mail, calendar and contacts client (Rust + Slint, AGPL). Preview builds (0.1.0-alpha.N) that GitHub does
+# not mark as prereleases; the zip is portable (flectar-mail.exe + pdfium.dll), the .exe is an installer.
+"github:flectar/mail" = { version = "latest", asset_pattern = "flectar-mail-*-windows-x64.zip", os = ["windows"] }
+# Mail, calendar, contacts and tasks, an Outlook-style client (Rust + egui, MIT/Apache; public beta). Stable tags,
+# several releases a week. The portable zip has mailcraft.exe and mailcraft-cli.exe in a folder of its own.
+"github:UCSLabs/mailcraft" = { version = "latest", asset_pattern = "mailcraft-*-windows-x64-portable.zip", os = ["windows"] }
+# ArtCraft "Crafting Apps" (early alpha, native Rust). Releases also ship .msi and symbols
+# zips, so pin the x64 portable zip (app exe + <app>-cli.exe); Start Menu shortcuts in shortcuts.json.
+"github:storytold/photocraft" = { version = "latest", asset_pattern = "photocraft-*-windows-x64-portable.zip", os = ["windows"] }
+"github:storytold/pdfcraft" = { version = "latest", asset_pattern = "pdfcraft-*-windows-x64-portable.zip", os = ["windows"] }
+"github:storytold/gridcraft" = { version = "latest", asset_pattern = "gridcraft-*-windows-x64-portable.zip", os = ["windows"] }
+"github:storytold/deckcraft" = { version = "latest", asset_pattern = "deckcraft-*-windows-x64-portable.zip", os = ["windows"] }
+"github:storytold/wordcraft" = { version = "latest", asset_pattern = "wordcraft-*-windows-x64-portable.zip", os = ["windows"] }
+"github:storytold/filmcraft" = { version = "latest", asset_pattern = "filmcraft-*-windows-x64-portable.zip", os = ["windows"] }
+"github:storytold/soundcraft" = { version = "latest", asset_pattern = "soundcraft-*-windows-x64-portable.zip", os = ["windows"] }
+# Former `cargo` inventory: my fork of agynio/pexels-cli (crate and binary `pexels`),
+# built from git with cargo from rustup (scoop).
+"cargo:https://github.com/Villoh/pexels-cli" = { version = "branch:main", os = ["windows"] }

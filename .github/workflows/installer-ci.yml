@@ -17,6 +17,7 @@ on:
       - .chezmoi.toml.tmpl
       - packages/windows/**
       - dot_config/mise/config.toml
+      - dot_config/mise/config.windows.toml
       - .chezmoiscripts/run_once_00_windows-install.ps1.tmpl
       - .github/workflows/installer-*.yml
   pull_request:

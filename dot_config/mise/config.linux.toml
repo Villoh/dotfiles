@@ -1,0 +1,13 @@
+[tools]
+# Linux only: loaded by miserc.toml.tmpl, locked in mise.linux.lock; os = ["linux"] is a guard if another env loads it.
+# Windows installs these with scoop (packages/windows/scoop), so the two never
+# put the same command on PATH.
+claude = { version = "latest", os = ["linux"] }
+codex = { version = "latest", os = ["linux"] }
+oh-my-pi = { version = "latest", rename_exe = "omp", os = ["linux"] }
+"npm:@opencode/cli" = { version = "latest", allow_builds = ["@opencode/cli"], os = ["linux"] }
+ruff = { version = "latest", os = ["linux"] }
+ty = { version = "latest", os = ["linux"] }
+git-filter-repo = { version = "latest", os = ["linux"] }
+"github:router-for-me/CLIProxyAPI" = { version = "latest", os = ["linux"] }
+"github:PrimeIntellect-ai/prime-agent" = { version = "latest", asset_pattern = "prime-agent-*-linux-x64.tar.gz", filter_bins = "prime-agent", os = ["linux"] }

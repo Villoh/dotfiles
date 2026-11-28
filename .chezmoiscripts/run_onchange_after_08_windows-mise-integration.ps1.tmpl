@@ -3,7 +3,9 @@
 # which moves the install directory the Start Menu shortcuts point to):
 # shortcuts.json {{ include "packages/windows/system/shortcuts.json" | sha256sum }}
 # mise.lock      {{ include "dot_config/mise/mise.lock" | sha256sum }}
+# mise.windows.lock {{ include "dot_config/mise/mise.windows.lock" | sha256sum }}
 # config.toml    {{ include "dot_config/mise/config.toml" | sha256sum }}
+# config.windows.toml {{ include "dot_config/mise/config.windows.toml" | sha256sum }}
 $chezmoisrc = ("{{ .chezmoi.sourceDir }}").Replace('/', '\')
 $pkgDir     = "$chezmoisrc\packages\windows"
 $ok = 0; $skip = 0; $fail = 0

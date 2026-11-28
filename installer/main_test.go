@@ -329,12 +329,12 @@ func TestMiseToolsMatchScript(t *testing.T) {
 		t.Fatal("Get-MiseTools not found")
 	}
 	out, err := exec.Command(pwsh, "-NoProfile", "-Command",
-		string(fn)+"; Get-MiseTools ../dot_config/mise/config.toml | Sort-Object -CaseSensitive").Output()
+		string(fn)+"; Get-MiseTools ../dot_config/mise/config.toml, ../dot_config/mise/config.windows.toml | Sort-Object -CaseSensitive").Output()
 	if err != nil {
 		t.Fatal(err)
 	}
 	got := strings.Fields(string(out))
-	want, _ := miseTools("../dot_config/mise/config.toml")
+	want, _ := miseTools("../dot_config/mise/config.toml", "../dot_config/mise/config.windows.toml")
 	slices.Sort(got)
 	if !slices.Equal(got, want) {
 		t.Errorf("Get-MiseTools %v\nmiseTools      %v", got, want)

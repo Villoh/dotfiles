@@ -169,8 +169,10 @@ for tools in the current configuration, respecting version ranges without
 The mise executable itself must be updated through NixOS or its package manager.
 
 Linux user CLI configuration lives in `dot_config/mise/config.toml`, shared
-with Windows. Linux-only tools live in `conf.d/linux.toml` (ignored on
-Windows); Windows-only tools live in `conf.d/windows.toml` (ignored on Linux). `npm:` tools use mise's embedded aube
+with Windows. Linux-only tools live in `config.linux.toml` and
+`mise.linux.lock` (ignored on Windows); Windows-only tools in
+`config.windows.toml` and `mise.windows.lock` (ignored on Linux). `miserc.toml.tmpl`
+selects the OS config. `npm:` tools use mise's embedded aube
 (`npm.package_manager = "aube"`), the only installer that verifies provenance, which `paranoid`
 requires; Python tools use uv through `pypi:`.
 Nix still provides Node, uv, and pnpm. Bun is declared in mise for tools such

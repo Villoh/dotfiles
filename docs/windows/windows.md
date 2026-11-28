@@ -89,13 +89,17 @@ restored or updated by these scripts. Their old Windows inventories
 
 Windows reads two chezmoi-managed files:
 
-- `dot_config/mise/config.toml` — every tool for both systems; `os = ["windows"]`
-  (uv, GitHub release apps, cargo tools) or `os = ["linux"]` gates the
-  platform-specific ones. `mise lock` on Linux also locks the Windows-only
-  tools for Windows, so the one `mise.lock` covers both (`locked = true`).
+- `dot_config/mise/config.toml` — the tools both systems share, plus the
+  settings. `config.windows.toml` (uv, GitHub release apps, cargo tools) and
+  `config.linux.toml` add the platform-specific ones. `miserc.toml.tmpl` selects
+  one by OS (`env = ["windows"]`), so mise only loads its own.
+- Each file has its own lock: `mise.lock` (shared tools, both platforms),
+  `mise.windows.lock` and `mise.linux.lock`. A machine only rewrites the
+  shared lock and its own, so Windows and Linux never conflict on the rest.
 
 Settings in `config.toml` use `locked = true`: after adding a tool run
-`mise lock` on Windows to record it. Restore with:
+`mise lock --global` on Windows to record it (on Linux the same, for the
+shared lock keep `--platform linux-x64,windows-x64`). Restore with:
 
 ```powershell
 mise trust --all

@@ -51,6 +51,7 @@ buildGoModule {
       ../packages/windows
       ../install.sh
       ../dot_config/mise/config.toml
+      ../dot_config/mise/config.windows.toml
     ];
   };
   modRoot = "installer";

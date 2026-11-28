@@ -4,7 +4,8 @@
 # is found only with the PATH read again from the registry.
 # run_onchange_ triggers when any of these change:
 # startup.json {{ include "packages/windows/system/startup.json" | sha256sum }}
-# mise.lock    {{ include "dot_config/mise/mise.lock" | sha256sum }} (a version bump moves the install dir of `tool` entries)
+# mise.lock    {{ include "dot_config/mise/mise.lock" | sha256sum }}
+# mise.windows.lock {{ include "dot_config/mise/mise.windows.lock" | sha256sum }} (a version bump moves the install dir of `tool` entries)
 $chezmoisrc = ("{{ .chezmoi.sourceDir }}").Replace('/', '\')
 $pkgDir     = "$chezmoisrc\packages\windows"
 $ok = 0; $skip = 0; $fail = 0
