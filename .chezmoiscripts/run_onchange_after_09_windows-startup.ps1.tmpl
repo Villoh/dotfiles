@@ -1,10 +1,16 @@
 {{ if and (eq .chezmoi.os "windows") .enable_startup -}}
+# After run_onchange_after_08 (mise install) on purpose: the `tool` entries are portable mise apps, which a new
+# machine does not have before that. A script runs in its own process, so mise, installed in this same apply,
+# is found only with the PATH read again from the registry.
 # run_onchange_ triggers when any of these change:
 # startup.json {{ include "packages/windows/system/startup.json" | sha256sum }}
 # mise.lock    {{ include "dot_config/mise/mise.lock" | sha256sum }} (a version bump moves the install dir of `tool` entries)
 $chezmoisrc = ("{{ .chezmoi.sourceDir }}").Replace('/', '\')
 $pkgDir     = "$chezmoisrc\packages\windows"
 $ok = 0; $skip = 0; $fail = 0
+
+$env:PATH = [System.Environment]::GetEnvironmentVariable('PATH', 'Machine') + ';' +
+            [System.Environment]::GetEnvironmentVariable('PATH', 'User')
 
 function LogOk  { param([string]$msg) Write-Host "[$((Get-Date).ToString('HH:mm:ss'))] [OK]   $msg" -ForegroundColor Green;  $script:ok++   }
 function LogSkip{ param([string]$msg) Write-Host "[$((Get-Date).ToString('HH:mm:ss'))] [SKIP] $msg" -ForegroundColor Yellow; $script:skip++ }
@@ -47,7 +53,7 @@ if (Test-Path "$pkgDir\system\startup.json") {
     foreach ($entry in $startup.folder) {
         # `tool` + `exe` entries are portable mise apps: the install dir moves with each version.
         $expanded = if ($entry.tool) {
-            $dir = (& mise where $entry.tool 2>$null | Select-Object -First 1)
+            $dir = if (Get-Command mise -ErrorAction SilentlyContinue) { @(& mise where $entry.tool 2>$null)[0] }
             if ($dir -and (Test-Path $dir)) {
                 Get-ChildItem $dir -Recurse -Filter $entry.exe -File -ErrorAction SilentlyContinue |
                     Select-Object -First 1 -ExpandProperty FullName
