@@ -604,3 +604,44 @@ func TestChezmoiScriptsParseInWindowsPowerShell(t *testing.T) {
 		}
 	}
 }
+
+// A package in both winget lists shows twice in the Packages page and is installed twice:
+// winget.json is a `winget export` of everything installed, elevated.json is curated, so
+// what the second holds is kept out of the backup with exclude.txt.
+func TestWingetListsDoNotOverlap(t *testing.T) {
+	r, err := loadRepo("..", "windows")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ex, err := os.ReadFile("../packages/windows/winget/exclude.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range r.Elevated {
+		for _, v := range []string{"full", "minimal"} {
+			if slices.Contains(r.Winget[v], id) {
+				t.Errorf("%s is in elevated.json and in the %s winget list", id, v)
+			}
+		}
+		if !strings.Contains(string(ex), "\n"+id+"\n") {
+			t.Errorf("%s is in elevated.json but not in exclude.txt, so `backup` would add it to packages.json again", id)
+		}
+	}
+}
+
+// A new Windows blocks .ps1 scripts (Restricted), and chezmoi runs them with Windows PowerShell
+// because pwsh is not there yet: the config must let the first apply run them.
+func TestChezmoiConfigAllowsScripts(t *testing.T) {
+	b, err := os.ReadFile("../.chezmoi.toml.tmpl")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := string(b)
+	i := strings.Index(s, "[scriptEnv]")
+	if i < 0 || !strings.Contains(s[i:], `PSExecutionPolicyPreference = "Bypass"`) {
+		t.Error(`.chezmoi.toml.tmpl lacks [scriptEnv] PSExecutionPolicyPreference = "Bypass"`)
+	}
+	if j := strings.LastIndex(s[:i], "{{ if "); j < 0 || !strings.Contains(s[j:i], "$isWindows") {
+		t.Error("[scriptEnv] is not inside an `if $isWindows` block")
+	}
+}

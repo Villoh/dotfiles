@@ -33,3 +33,6 @@ Python.Launcher
 MartinStorsjo.LLVM-MinGW.UCRT
 EclipseAdoptium.Temurin.21.JDK
 EclipseAdoptium.Temurin.25.JDK
+
+# ── Installed from elevated.json (the winget (elevated) list), not from packages.json ──
+Nilesoft.Shell

@@ -27,7 +27,13 @@ mode = "symlink"
 [git]
     autoCommit = false
     autoPush = false
-
+{{ if $isWindows }}
+# A new Windows has the Restricted execution policy, which blocks the .ps1 scripts chezmoi runs:
+# pwsh does not exist yet, so Windows PowerShell 5.1 runs them. Process scope, for the scripts
+# only: nothing is saved (run_once_00 then sets RemoteSigned for the user).
+[scriptEnv]
+    PSExecutionPolicyPreference = "Bypass"
+{{ end }}
 [data]
     isWindows = {{ $isWindows }}
     install_profile = {{ $profile | quote }}

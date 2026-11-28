@@ -29,9 +29,6 @@
           "PackageIdentifier": "IDRIX.VeraCrypt"
         },
         {
-          "PackageIdentifier": "Nilesoft.Shell"
-        },
-        {
           "PackageIdentifier": "Microsoft.PowerShell"
         },
         {
