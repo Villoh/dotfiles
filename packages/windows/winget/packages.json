@@ -32,9 +32,6 @@
           "PackageIdentifier": "Microsoft.PowerShell"
         },
         {
-          "PackageIdentifier": "Apple.Bonjour"
-        },
-        {
           "PackageIdentifier": "Microsoft.VCRedist.2008.x64"
         },
         {
