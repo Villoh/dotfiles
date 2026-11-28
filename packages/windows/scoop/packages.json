@@ -639,6 +639,12 @@
             "Source": "main"
         },
         {
+            "Name": "yt-dlp-gui",
+            "Info": "",
+            "Version": "1.0.0",
+            "Source": "villoh"
+        },
+        {
             "Name": "zellij",
             "Updated": "2026-08-29T17:51:44.4148139+02:00",
             "Info": "",
