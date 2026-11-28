@@ -31,7 +31,7 @@ $time\
 [ ](fg:black6)"""
 
 add_newline = false
-palette = 'kanagawa_dragon'
+palette = 'vercel_geist'
 
 [username]
 show_always = true
@@ -159,32 +159,7 @@ format = '[  $time ]($style)'
 [character]
 disabled = true
 
-[palettes.kanagawa_dragon]
-background = "#0d0c0c"
-black = "#0d0c0c"
-black1 = "#12120f"
-black2 = "#181616"
-black3 = "#1d1c19"
-black4 = "#282727"
-black5 = "#393836"
-black6 = "#625e5a"
-base = "#1d1c19"
-surface = "#282727"
-surface_alt = "#393836"
-border = "#625e5a"
-text = "#c5c9c5"
-muted = "#a6a69c"
-blue = "#8ba4b0"
-cyan = "#8ea4a2"
-green = "#8a9a7b"
-yellow = "#c4b28a"
-orange = "#b6927b"
-red = "#c4746e"
-violet = "#8992a7"
-pink = "#a292a3"
-
-# Vercel Geist palette (dark). Not active — set `palette = 'vercel_geist'`
-# above to switch; `kanagawa_dragon` stays the active palette otherwise.
+# Vercel Geist palette (dark).
 [palettes.vercel_geist]
 background = "#0a0a0a"
 black = "#0a0a0a"
