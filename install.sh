@@ -24,6 +24,17 @@ skip() { printf '  \033[33m[SKIP]\033[0m %s\n' "$1"; }
 fail() { printf '  \033[31m[FAIL]\033[0m %s\n' "$1" >&2; exit 1; }
 ask() { local answer; read -r -p "  $1" answer </dev/tty; printf '%s' "$answer"; }
 
+printf '\033[36m\n'
+cat <<'EOF'
+__     __ _  _  _         _
+\ \   / /(_)| || |  ___  | |__
+ \ \ / / | || || | / _ \ | '_ \
+  \ V /  | || || || (_) || | | |
+   \_/   |_||_||_| \___/ |_| |_|
+                       dotfiles
+EOF
+printf '\033[0m'
+
 [ "$(id -u)" -ne 0 ] || fail "run it as your user, not root: it sets up your home directory"
 [ -r /dev/tty ] || fail "no terminal to answer the prompts (/dev/tty)"
 

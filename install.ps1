@@ -44,6 +44,15 @@
         return
     }
 
+    Write-Host @'
+__     __ _  _  _         _
+\ \   / /(_)| || |  ___  | |__
+ \ \ / / | || || | / _ \ | '_ \
+  \ V /  | || || || (_) || | | |
+   \_/   |_||_||_| \___/ |_| |_|
+                       dotfiles
+'@ -ForegroundColor Cyan
+
     # -- 1. Bootstrap tools --------------------------------------------------
     Step 'Bootstrap tools'
     foreach ($t in @(

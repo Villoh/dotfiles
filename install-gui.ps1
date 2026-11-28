@@ -16,6 +16,15 @@
     $ProgressPreference = 'SilentlyContinue'  # Invoke-WebRequest crawls with a progress bar in 5.1
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
+    Write-Host @'
+__     __ _  _  _         _
+\ \   / /(_)| || |  ___  | |__
+ \ \ / / | || || | / _ \ | '_ \
+  \ V /  | || || || (_) || | | |
+   \_/   |_||_||_| \___/ |_| |_|
+                       dotfiles
+'@ -ForegroundColor Cyan
+
     $repo    = 'Villoh/dotfiles'
     $base    = "https://github.com/$repo/releases/latest/download"
     $exeName = 'dotfiles-installer.exe'
@@ -25,7 +34,12 @@
     $exe  = Join-Path $dir $exeName
     $sums = Join-Path $dir 'SHA256SUMS'
 
-    Write-Host "Downloading $exeName..." -ForegroundColor Cyan
+    # The installer runs elevated, so this terminal cannot stop it: ask the user to close it.
+    if (Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($exeName)) -ErrorAction SilentlyContinue) {
+        throw "$exeName is already running. Close its window (or end it in Task Manager) and run this again."
+    }
+
+    Write-Host 'Downloading...'
     Invoke-WebRequest "$base/$exeName" -OutFile $exe -UseBasicParsing
     Invoke-WebRequest "$base/SHA256SUMS" -OutFile $sums -UseBasicParsing
 
@@ -37,12 +51,10 @@
     $actual   = (Get-FileHash $exe -Algorithm SHA256).Hash
     if ($actual -ne $expected) { Remove-Item $exe; throw "SHA-256 mismatch for ${exeName}: expected $expected, got $actual" }
 
-    Write-Host 'Checksum OK. Starting the installer (accept the UAC prompt)...' -ForegroundColor Green
     try {
         Start-Process $exe -Verb RunAs
     } catch {
         # Declining the UAC prompt lands here.
         throw "The installer was not started: it needs Administrator rights. $($_.Exception.Message)"
     }
-    Write-Host 'The installer runs in its own window; this terminal is free.' -ForegroundColor Green
 }
