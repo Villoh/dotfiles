@@ -551,63 +551,63 @@ url_api = "https://api.github.com/repos/flectar/mail/releases/assets/622833721"
 provenance = "github-attestations"
 
 [[tools."github:router-for-me/CLIProxyAPI"]]
-version = "8.1.3"
+version = "8.1.5"
 backend = "github:router-for-me/CLIProxyAPI"
 
 [tools."github:router-for-me/CLIProxyAPI"."platforms.linux-arm64"]
-checksum = "sha256:ea767472aaa8eedf0415a62942a55ea3f65f04f666b479b1e293effb4832df31"
-url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.3/CLIProxyAPI_8.1.3_linux_aarch64.tar.gz"
-url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/790045061"
+checksum = "sha256:04dea9e790b5b496649f0e42935605e651f227869afe3f31d08a4c5a731c0b10"
+url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.5/CLIProxyAPI_8.1.5_linux_aarch64.tar.gz"
+url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/795263111"
 
 [tools."github:router-for-me/CLIProxyAPI"."platforms.linux-arm64-musl"]
-checksum = "sha256:ea767472aaa8eedf0415a62942a55ea3f65f04f666b479b1e293effb4832df31"
-url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.3/CLIProxyAPI_8.1.3_linux_aarch64.tar.gz"
-url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/790045061"
+checksum = "sha256:04dea9e790b5b496649f0e42935605e651f227869afe3f31d08a4c5a731c0b10"
+url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.5/CLIProxyAPI_8.1.5_linux_aarch64.tar.gz"
+url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/795263111"
 
 [tools."github:router-for-me/CLIProxyAPI"."platforms.linux-x64"]
-checksum = "sha256:f9c6651318d833a6c84d8b260554872fdee04ab78cfa8e16e270bc4ba7e7947e"
-url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.3/CLIProxyAPI_8.1.3_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/790046531"
+checksum = "sha256:47d9dbfc407a924fc225f5a6e60640ad809a92454fe69c37166a42b40e41bf00"
+url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.5/CLIProxyAPI_8.1.5_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/795265144"
 
 [tools."github:router-for-me/CLIProxyAPI"."platforms.linux-x64-baseline"]
-checksum = "sha256:f9c6651318d833a6c84d8b260554872fdee04ab78cfa8e16e270bc4ba7e7947e"
-url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.3/CLIProxyAPI_8.1.3_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/790046531"
+checksum = "sha256:47d9dbfc407a924fc225f5a6e60640ad809a92454fe69c37166a42b40e41bf00"
+url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.5/CLIProxyAPI_8.1.5_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/795265144"
 
 [tools."github:router-for-me/CLIProxyAPI"."platforms.linux-x64-musl"]
-checksum = "sha256:f9c6651318d833a6c84d8b260554872fdee04ab78cfa8e16e270bc4ba7e7947e"
-url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.3/CLIProxyAPI_8.1.3_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/790046531"
+checksum = "sha256:47d9dbfc407a924fc225f5a6e60640ad809a92454fe69c37166a42b40e41bf00"
+url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.5/CLIProxyAPI_8.1.5_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/795265144"
 
 [tools."github:router-for-me/CLIProxyAPI"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:f9c6651318d833a6c84d8b260554872fdee04ab78cfa8e16e270bc4ba7e7947e"
-url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.3/CLIProxyAPI_8.1.3_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/790046531"
+checksum = "sha256:47d9dbfc407a924fc225f5a6e60640ad809a92454fe69c37166a42b40e41bf00"
+url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.5/CLIProxyAPI_8.1.5_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/795265144"
 
 [tools."github:router-for-me/CLIProxyAPI"."platforms.macos-arm64"]
-checksum = "sha256:c6eee7e616e3942e4ee279c93fbe7f989a337f91ac5b00665174244ae8b5726f"
-url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.3/CLIProxyAPI_8.1.3_darwin_aarch64.tar.gz"
-url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/790044981"
+checksum = "sha256:ad76b292a6af7fdda23664e9b3a68dea112a57cdbfcbb85589e6a827d4af0670"
+url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.5/CLIProxyAPI_8.1.5_darwin_aarch64.tar.gz"
+url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/795262376"
 
 [tools."github:router-for-me/CLIProxyAPI"."platforms.macos-x64"]
-checksum = "sha256:5f4096e5f1b8a36588e17f5460902e9093c4caea955f045d6256ec7b8553ccf0"
-url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.3/CLIProxyAPI_8.1.3_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/790051761"
+checksum = "sha256:d75a9fa7e35cb55c181606ab2e31f54bc14864e749f5b3ae6adeccd051413423"
+url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.5/CLIProxyAPI_8.1.5_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/795265756"
 
 [tools."github:router-for-me/CLIProxyAPI"."platforms.macos-x64-baseline"]
-checksum = "sha256:5f4096e5f1b8a36588e17f5460902e9093c4caea955f045d6256ec7b8553ccf0"
-url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.3/CLIProxyAPI_8.1.3_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/790051761"
+checksum = "sha256:d75a9fa7e35cb55c181606ab2e31f54bc14864e749f5b3ae6adeccd051413423"
+url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.5/CLIProxyAPI_8.1.5_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/795265756"
 
 [tools."github:router-for-me/CLIProxyAPI"."platforms.windows-x64"]
-checksum = "sha256:764a79b0734338be5c191ff72b72a1441f38cdfcbc40b5d40e4de13d648ca23c"
-url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.3/CLIProxyAPI_8.1.3_windows_amd64.zip"
-url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/790045574"
+checksum = "sha256:4a56d0ddc7cecc7d155d91439c9585fd3758371a7142cd7115c5237edb409cd5"
+url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.5/CLIProxyAPI_8.1.5_windows_amd64.zip"
+url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/795266622"
 
 [tools."github:router-for-me/CLIProxyAPI"."platforms.windows-x64-baseline"]
-checksum = "sha256:764a79b0734338be5c191ff72b72a1441f38cdfcbc40b5d40e4de13d648ca23c"
-url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.3/CLIProxyAPI_8.1.3_windows_amd64.zip"
-url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/790045574"
+checksum = "sha256:4a56d0ddc7cecc7d155d91439c9585fd3758371a7142cd7115c5237edb409cd5"
+url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.5/CLIProxyAPI_8.1.5_windows_amd64.zip"
+url_api = "https://api.github.com/repos/router-for-me/CLIProxyAPI/releases/assets/795266622"
 
 [[tools."github:storytold/deckcraft"]]
 version = "0.19.1"
@@ -616,7 +616,57 @@ backend = "github:storytold/deckcraft"
 [tools."github:storytold/deckcraft".options]
 asset_pattern = "deckcraft-*-windows-x64-portable.zip"
 
+[tools."github:storytold/deckcraft"."platforms.linux-arm64"]
+checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
+url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
+
+[tools."github:storytold/deckcraft"."platforms.linux-arm64-musl"]
+checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
+url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
+
+[tools."github:storytold/deckcraft"."platforms.linux-x64"]
+checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
+url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
+
+[tools."github:storytold/deckcraft"."platforms.linux-x64-baseline"]
+checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
+url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
+
+[tools."github:storytold/deckcraft"."platforms.linux-x64-musl"]
+checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
+url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
+
+[tools."github:storytold/deckcraft"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
+url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
+
+[tools."github:storytold/deckcraft"."platforms.macos-arm64"]
+checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
+url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
+
+[tools."github:storytold/deckcraft"."platforms.macos-x64"]
+checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
+url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
+
+[tools."github:storytold/deckcraft"."platforms.macos-x64-baseline"]
+checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
+url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
+
 [tools."github:storytold/deckcraft"."platforms.windows-x64"]
+checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
+url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
+
+[tools."github:storytold/deckcraft"."platforms.windows-x64-baseline"]
 checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
 url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
 url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
@@ -628,7 +678,57 @@ backend = "github:storytold/filmcraft"
 [tools."github:storytold/filmcraft".options]
 asset_pattern = "filmcraft-*-windows-x64-portable.zip"
 
+[tools."github:storytold/filmcraft"."platforms.linux-arm64"]
+checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
+url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
+
+[tools."github:storytold/filmcraft"."platforms.linux-arm64-musl"]
+checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
+url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
+
+[tools."github:storytold/filmcraft"."platforms.linux-x64"]
+checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
+url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
+
+[tools."github:storytold/filmcraft"."platforms.linux-x64-baseline"]
+checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
+url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
+
+[tools."github:storytold/filmcraft"."platforms.linux-x64-musl"]
+checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
+url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
+
+[tools."github:storytold/filmcraft"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
+url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
+
+[tools."github:storytold/filmcraft"."platforms.macos-arm64"]
+checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
+url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
+
+[tools."github:storytold/filmcraft"."platforms.macos-x64"]
+checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
+url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
+
+[tools."github:storytold/filmcraft"."platforms.macos-x64-baseline"]
+checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
+url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
+
 [tools."github:storytold/filmcraft"."platforms.windows-x64"]
+checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
+url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
+
+[tools."github:storytold/filmcraft"."platforms.windows-x64-baseline"]
 checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
 url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
 url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
@@ -640,7 +740,57 @@ backend = "github:storytold/gridcraft"
 [tools."github:storytold/gridcraft".options]
 asset_pattern = "gridcraft-*-windows-x64-portable.zip"
 
+[tools."github:storytold/gridcraft"."platforms.linux-arm64"]
+checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
+url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
+
+[tools."github:storytold/gridcraft"."platforms.linux-arm64-musl"]
+checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
+url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
+
+[tools."github:storytold/gridcraft"."platforms.linux-x64"]
+checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
+url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
+
+[tools."github:storytold/gridcraft"."platforms.linux-x64-baseline"]
+checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
+url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
+
+[tools."github:storytold/gridcraft"."platforms.linux-x64-musl"]
+checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
+url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
+
+[tools."github:storytold/gridcraft"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
+url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
+
+[tools."github:storytold/gridcraft"."platforms.macos-arm64"]
+checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
+url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
+
+[tools."github:storytold/gridcraft"."platforms.macos-x64"]
+checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
+url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
+
+[tools."github:storytold/gridcraft"."platforms.macos-x64-baseline"]
+checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
+url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
+
 [tools."github:storytold/gridcraft"."platforms.windows-x64"]
+checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
+url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
+
+[tools."github:storytold/gridcraft"."platforms.windows-x64-baseline"]
 checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
 url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
 url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
@@ -652,7 +802,57 @@ backend = "github:storytold/pdfcraft"
 [tools."github:storytold/pdfcraft".options]
 asset_pattern = "pdfcraft-*-windows-x64-portable.zip"
 
+[tools."github:storytold/pdfcraft"."platforms.linux-arm64"]
+checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
+
+[tools."github:storytold/pdfcraft"."platforms.linux-arm64-musl"]
+checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
+
+[tools."github:storytold/pdfcraft"."platforms.linux-x64"]
+checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
+
+[tools."github:storytold/pdfcraft"."platforms.linux-x64-baseline"]
+checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
+
+[tools."github:storytold/pdfcraft"."platforms.linux-x64-musl"]
+checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
+
+[tools."github:storytold/pdfcraft"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
+
+[tools."github:storytold/pdfcraft"."platforms.macos-arm64"]
+checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
+
+[tools."github:storytold/pdfcraft"."platforms.macos-x64"]
+checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
+
+[tools."github:storytold/pdfcraft"."platforms.macos-x64-baseline"]
+checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
+
 [tools."github:storytold/pdfcraft"."platforms.windows-x64"]
+checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
+
+[tools."github:storytold/pdfcraft"."platforms.windows-x64-baseline"]
 checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
 url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
 url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
@@ -664,7 +864,57 @@ backend = "github:storytold/photocraft"
 [tools."github:storytold/photocraft".options]
 asset_pattern = "photocraft-*-windows-x64-portable.zip"
 
+[tools."github:storytold/photocraft"."platforms.linux-arm64"]
+checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
+url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
+
+[tools."github:storytold/photocraft"."platforms.linux-arm64-musl"]
+checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
+url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
+
+[tools."github:storytold/photocraft"."platforms.linux-x64"]
+checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
+url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
+
+[tools."github:storytold/photocraft"."platforms.linux-x64-baseline"]
+checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
+url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
+
+[tools."github:storytold/photocraft"."platforms.linux-x64-musl"]
+checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
+url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
+
+[tools."github:storytold/photocraft"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
+url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
+
+[tools."github:storytold/photocraft"."platforms.macos-arm64"]
+checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
+url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
+
+[tools."github:storytold/photocraft"."platforms.macos-x64"]
+checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
+url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
+
+[tools."github:storytold/photocraft"."platforms.macos-x64-baseline"]
+checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
+url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
+
 [tools."github:storytold/photocraft"."platforms.windows-x64"]
+checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
+url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
+
+[tools."github:storytold/photocraft"."platforms.windows-x64-baseline"]
 checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
 url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
 url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
@@ -676,7 +926,57 @@ backend = "github:storytold/soundcraft"
 [tools."github:storytold/soundcraft".options]
 asset_pattern = "soundcraft-*-windows-x64-portable.zip"
 
+[tools."github:storytold/soundcraft"."platforms.linux-arm64"]
+checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
+url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
+
+[tools."github:storytold/soundcraft"."platforms.linux-arm64-musl"]
+checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
+url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
+
+[tools."github:storytold/soundcraft"."platforms.linux-x64"]
+checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
+url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
+
+[tools."github:storytold/soundcraft"."platforms.linux-x64-baseline"]
+checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
+url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
+
+[tools."github:storytold/soundcraft"."platforms.linux-x64-musl"]
+checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
+url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
+
+[tools."github:storytold/soundcraft"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
+url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
+
+[tools."github:storytold/soundcraft"."platforms.macos-arm64"]
+checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
+url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
+
+[tools."github:storytold/soundcraft"."platforms.macos-x64"]
+checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
+url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
+
+[tools."github:storytold/soundcraft"."platforms.macos-x64-baseline"]
+checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
+url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
+
 [tools."github:storytold/soundcraft"."platforms.windows-x64"]
+checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
+url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
+
+[tools."github:storytold/soundcraft"."platforms.windows-x64-baseline"]
 checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
 url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
 url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
@@ -688,7 +988,57 @@ backend = "github:storytold/wordcraft"
 [tools."github:storytold/wordcraft".options]
 asset_pattern = "wordcraft-*-windows-x64-portable.zip"
 
+[tools."github:storytold/wordcraft"."platforms.linux-arm64"]
+checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
+
+[tools."github:storytold/wordcraft"."platforms.linux-arm64-musl"]
+checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
+
+[tools."github:storytold/wordcraft"."platforms.linux-x64"]
+checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
+
+[tools."github:storytold/wordcraft"."platforms.linux-x64-baseline"]
+checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
+
+[tools."github:storytold/wordcraft"."platforms.linux-x64-musl"]
+checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
+
+[tools."github:storytold/wordcraft"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
+
+[tools."github:storytold/wordcraft"."platforms.macos-arm64"]
+checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
+
+[tools."github:storytold/wordcraft"."platforms.macos-x64"]
+checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
+
+[tools."github:storytold/wordcraft"."platforms.macos-x64-baseline"]
+checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
+
 [tools."github:storytold/wordcraft"."platforms.windows-x64"]
+checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
+
+[tools."github:storytold/wordcraft"."platforms.windows-x64-baseline"]
 checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
 url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
 url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
@@ -853,7 +1203,7 @@ version = "8.11.1"
 backend = "npm:@kaitranntt/ccs"
 
 [[tools."npm:@opencode/cli"]]
-version = "2.4.1"
+version = "2.4.2"
 backend = "npm:@opencode/cli"
 
 [tools."npm:@opencode/cli".options]
@@ -915,66 +1265,66 @@ version = "4.23.1"
 backend = "npm:tokscale"
 
 [[tools.oh-my-pi]]
-version = "19.2.0"
+version = "19.2.1"
 backend = "github:can1357/oh-my-pi"
 
 [tools.oh-my-pi."platforms.linux-arm64"]
-checksum = "sha256:5e30bfb1d1dab1778d24c576ddb23c942db3159f536a805abb4cda661fd607fb"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.0/omp-linux-arm64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/790808400"
+checksum = "sha256:92d4cce4b14814f6b838aa86dcec6359f0cb089cbcc300e8463cbb5326991fe0"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-linux-arm64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/792397295"
 
 [tools.oh-my-pi."platforms.linux-arm64-musl"]
-checksum = "sha256:e1a2970346f9a74ccc1a8e954465551d4cc4dab8ed4940c2bdf758a04b93e2d9"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.0/omp-linux-musl-arm64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/790808395"
+checksum = "sha256:15b226083921a71b078d784d64d16a60401aa97ca0498b2a77b6c8821da3520e"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-linux-musl-arm64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/792397304"
 
 [tools.oh-my-pi."platforms.linux-x64"]
-checksum = "sha256:74cb641d3fcdc22fa3f2141dafa4e66c9fc581d7d2d71753e690160980472c31"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.0/omp-linux-x64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/790808398"
+checksum = "sha256:e8b937f9bf023baa147bdd300ad5421af0a6ef8b1f350c47a9a93d5fca94feca"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-linux-x64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/792397292"
 
 [tools.oh-my-pi."platforms.linux-x64-baseline"]
-checksum = "sha256:74cb641d3fcdc22fa3f2141dafa4e66c9fc581d7d2d71753e690160980472c31"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.0/omp-linux-x64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/790808398"
+checksum = "sha256:e8b937f9bf023baa147bdd300ad5421af0a6ef8b1f350c47a9a93d5fca94feca"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-linux-x64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/792397292"
 
 [tools.oh-my-pi."platforms.linux-x64-musl"]
-checksum = "sha256:4d3bac3438d45c3b12da224c9f726e5c1c685e890cb5ed3cc32c3702b2f3dfe6"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.0/omp-linux-musl-x64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/790808389"
+checksum = "sha256:1ac04f354952a0bb65aee3e347e8d516d386a01d6bd90b84f960b4e6b5a26d1c"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-linux-musl-x64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/792397301"
 
 [tools.oh-my-pi."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:4d3bac3438d45c3b12da224c9f726e5c1c685e890cb5ed3cc32c3702b2f3dfe6"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.0/omp-linux-musl-x64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/790808389"
+checksum = "sha256:1ac04f354952a0bb65aee3e347e8d516d386a01d6bd90b84f960b4e6b5a26d1c"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-linux-musl-x64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/792397301"
 
 [tools.oh-my-pi."platforms.macos-arm64"]
-checksum = "sha256:56cf390ea50791ba089878318d0107a959c6f05c3fb9ad7d422023282be3926f"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.0/omp-darwin-arm64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/790808391"
+checksum = "sha256:43943119837612b2da72250ab7efe22ff8ca239eabebd4f702f34e3a144fdd3d"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-darwin-arm64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/792397302"
 
 [tools.oh-my-pi."platforms.macos-x64"]
-checksum = "sha256:e56583001be5abf63c70783c48ae287c9c64469261adf4a544e3076b7878ba7f"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.0/omp-darwin-x64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/790808394"
+checksum = "sha256:4face26750f5679857a606a61df22b1587925d4b308d5938de470d8c780cd871"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-darwin-x64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/792397300"
 
 [tools.oh-my-pi."platforms.macos-x64-baseline"]
-checksum = "sha256:e56583001be5abf63c70783c48ae287c9c64469261adf4a544e3076b7878ba7f"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.0/omp-darwin-x64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/790808394"
+checksum = "sha256:4face26750f5679857a606a61df22b1587925d4b308d5938de470d8c780cd871"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-darwin-x64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/792397300"
 
 [tools.oh-my-pi."platforms.windows-x64"]
-checksum = "sha256:3cbb698ef9180cbaf4c861bd0c7523b1364262839df0538a3e39321cfaf52e98"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.0/omp-windows-x64.exe"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/790808392"
+checksum = "sha256:2d039b068497333c2e23c06531ed50314edb9ec96123fa1a5d24a78316a1e5db"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-windows-x64.exe"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/792397294"
 
 [tools.oh-my-pi."platforms.windows-x64-baseline"]
-checksum = "sha256:3cbb698ef9180cbaf4c861bd0c7523b1364262839df0538a3e39321cfaf52e98"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.0/omp-windows-x64.exe"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/790808392"
+checksum = "sha256:2d039b068497333c2e23c06531ed50314edb9ec96123fa1a5d24a78316a1e5db"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-windows-x64.exe"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/792397294"
 
 [[tools."pypi:harlequin"]]
-version = "2.17.0"
+version = "2.18.0"
 backend = "pypi:harlequin"
 
 [tools."pypi:harlequin".options]
@@ -1080,73 +1430,73 @@ url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/768307328
 provenance = "github-attestations"
 
 [[tools.ty]]
-version = "0.0.110"
+version = "0.0.111"
 backend = "aqua:astral-sh/ty"
 
 [tools.ty."platforms.linux-arm64"]
-checksum = "sha256:8665bae02d0fd3280b27efb8936ab86c8e3f5b81177a2ab9892e503cf3a7cebe"
-url = "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/790318720"
+checksum = "sha256:79ae21fd425dcf4467cccf148429637ec72b0a3d7f3a9975184a7b13c5d3ad03"
+url = "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/793374845"
 provenance = "github-attestations"
 
 [tools.ty."platforms.linux-arm64-musl"]
-checksum = "sha256:38804bd0d72d4f20ec56cd4d4ab69d25ba9d8df5a2898a3a23c7e60cc0744439"
-url = "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/790318744"
+checksum = "sha256:acea5a69e78b29729ad44b065f388afae340c9b254700a785f7dd0437d8511f9"
+url = "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/793374862"
 provenance = "github-attestations"
 
 [tools.ty."platforms.linux-x64"]
-checksum = "sha256:707ddd891f8d2d7e9760e3a64f5996efbfedeb0f7ebce0b3f4d2c88c749c69ef"
-url = "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/790319019"
+checksum = "sha256:7d148bcb9445dce3414adbe9f22e7894b89a79ecac977df6aa6c4d2ee897df6e"
+url = "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/793375181"
 provenance = "github-attestations"
 
 [tools.ty."platforms.linux-x64-baseline"]
-checksum = "sha256:707ddd891f8d2d7e9760e3a64f5996efbfedeb0f7ebce0b3f4d2c88c749c69ef"
-url = "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/790319019"
+checksum = "sha256:7d148bcb9445dce3414adbe9f22e7894b89a79ecac977df6aa6c4d2ee897df6e"
+url = "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/793375181"
 provenance = "github-attestations"
 
 [tools.ty."platforms.linux-x64-musl"]
-checksum = "sha256:0da7fb65ba80b2d7f61f79aa2b64a8cdf877ee7bf39f9dd405e09e9fe89f8bd1"
-url = "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/790319039"
+checksum = "sha256:020b487477ec9ac474d84b9e971d7702dc3fca6d79e084d97963528232346522"
+url = "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/793375202"
 provenance = "github-attestations"
 
 [tools.ty."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:0da7fb65ba80b2d7f61f79aa2b64a8cdf877ee7bf39f9dd405e09e9fe89f8bd1"
-url = "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/790319039"
+checksum = "sha256:020b487477ec9ac474d84b9e971d7702dc3fca6d79e084d97963528232346522"
+url = "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/793375202"
 provenance = "github-attestations"
 
 [tools.ty."platforms.macos-arm64"]
-checksum = "sha256:f4a930410efa7acfe10ffd9ffdf8f754bc26be2a23a9e8d570c25be6dfb756d6"
-url = "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/790318686"
+checksum = "sha256:eb0614a9d1b4cdc62ae8a00eb5b59c75abdaf2f1ea488819263681903e9a368b"
+url = "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/793374794"
 provenance = "github-attestations"
 
 [tools.ty."platforms.macos-x64"]
-checksum = "sha256:1aa27d5c7cac9dbd07e958f6657125eb453b2409a6eb8057e9c62c9e6be32219"
-url = "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/790318982"
+checksum = "sha256:89a7d5013abba2fa2ef17dc08e19dca3761cf3fb1972cf0ad0ba4de7fc07dce2"
+url = "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/793375155"
 provenance = "github-attestations"
 
 [tools.ty."platforms.macos-x64-baseline"]
-checksum = "sha256:1aa27d5c7cac9dbd07e958f6657125eb453b2409a6eb8057e9c62c9e6be32219"
-url = "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/790318982"
+checksum = "sha256:89a7d5013abba2fa2ef17dc08e19dca3761cf3fb1972cf0ad0ba4de7fc07dce2"
+url = "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/793375155"
 provenance = "github-attestations"
 
 [tools.ty."platforms.windows-x64"]
-checksum = "sha256:8ec817c2b9700d382685f494dd3e707006ba56b75cae89a05eb59fa753bb867b"
-url = "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/790319003"
+checksum = "sha256:0f577efa34fd3edd3ab2cedf0b725fad5708c617e639ea1f7607036cadc91ba5"
+url = "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/793375172"
 provenance = "github-attestations"
 
 [tools.ty."platforms.windows-x64-baseline"]
-checksum = "sha256:8ec817c2b9700d382685f494dd3e707006ba56b75cae89a05eb59fa753bb867b"
-url = "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/790319003"
+checksum = "sha256:0f577efa34fd3edd3ab2cedf0b725fad5708c617e639ea1f7607036cadc91ba5"
+url = "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/793375172"
 provenance = "github-attestations"
 
 [[tools.uv]]
@@ -1166,7 +1516,7 @@ url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885003"
 provenance = "github-attestations"
 
 [[tools.vercel]]
-version = "66.6.0"
+version = "67.0.0"
 backend = "npm:vercel"
 
 [tools.vercel.options]
