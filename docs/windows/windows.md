@@ -152,6 +152,22 @@ What is tracked of Aether's settings:
 Not tracked: `~/.config/caelestia/<part>.json` (Aether regenerates them from `shell.json`), the rest of `user/`
 (shipped examples), `monitors\` (per machine) and `komorebi`/`hyprland*` in `windows.json` (set by the AetherWM build).
 
+### Full shell or only the window manager
+
+`desktop full|tiling|status` (`~/.config/desktop/desktop.ps1`, module `aether`):
+
+| Mode | Runs | Config |
+|------|------|--------|
+| `full` (default) | Aether's shell, which starts AetherWM | `hyprland.conf` |
+| `tiling` | AetherWM alone, with the Windows taskbar and Start menu | `hypr/tiling.conf`: `hyprland.conf` plus lock on `Super+Shift+L` |
+
+- Switching closes one and starts the other; the mode is saved per machine in `%LOCALAPPDATA%\dotfiles-desktop\mode`.
+- The logon entry `Desktop.lnk` (Startup folder) starts the saved mode. `run_onchange_after_11_windows-desktop`
+  registers it (modules `aether` and `startup`) and removes Aether's `Run\Caelestia`; do not turn "Start with
+  Windows" back on in Aether's settings.
+- Both modes need Aether installed with AetherWM. In `tiling` mode there is no wallpaper colouring: apps keep the
+  last colours.
+
 ### Colours from the wallpaper
 
 Aether themes other apps itself from `~/.config/caelestia/user/terminals.json`, every time the
