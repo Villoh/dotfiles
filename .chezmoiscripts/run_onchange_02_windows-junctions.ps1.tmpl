@@ -34,8 +34,10 @@ if (Test-Path "`$pkgDir\system\junctions.json") {
 
 foreach (`$j in `$junctions) {
     `$src    = "`$chezmoisrc\`$(`$j.src)"
+    # A template is linked to the file chezmoi renders in the home folder. Derived from the name: asking
+    # "chezmoi target-path" here, inside an apply, left the link pointing at a source file that does not exist.
     if (-not (Test-Path `$src) -and (Test-Path "`$src.tmpl")) {
-        `$src = (chezmoi target-path "`$src.tmpl").Replace('/', '\')
+        `$src = Join-Path `$HOME (`$j.src -replace '(?<=^|\\)(private_)?dot_', '.')
     }
     `$dst    = [System.Environment]::ExpandEnvironmentVariables(`$j.dst)
     `$parent = Split-Path `$dst
