@@ -115,20 +115,12 @@ curl -fsSL https://raw.githubusercontent.com/Villoh/dotfiles/main/install.sh | b
 curl -fsSL https://raw.githubusercontent.com/Villoh/dotfiles/main/install-gui.sh | bash
 ```
 
-## Wallpapers
-
-- [Gurjaka/Kanagawa-Wallpapers](https://github.com/Gurjaka/Kanagawa-Wallpapers)
-
 ## Credits
 
 The Windows desktop is [Aether](https://github.com/crszy/aether) (Caelestia on Quickshell, with AetherWM), a port of [Caelestia](https://github.com/caelestia-dots/shell). The header logos are Dux Shell's and Aether's own.
 
-Windows setup inspired by and borrowed from:
-
-- [jacquindev/windots](https://github.com/jacquindev/windots)
-- [ashish0kumar/windots](https://github.com/ashish0kumar/windots)
-- [ChrisTitusTech/powershell-profile](https://github.com/ChrisTitusTech/powershell-profile)
-- [SleepyCatHey/Ultimate-Win11-Setup](https://github.com/SleepyCatHey/Ultimate-Win11-Setup)
+The PowerShell profile comes from [Villoh/powershell-profile](https://github.com/Villoh/powershell-profile), a fork of
+[ChrisTitusTech/powershell-profile](https://github.com/ChrisTitusTech/powershell-profile).
 
 ## PowerShell functions
 
