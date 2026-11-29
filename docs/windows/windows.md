@@ -167,7 +167,7 @@ Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write 
 | `meiro.json.in` | `%APPDATA%\Meiro\colors.json` | Meiro (reloads live; light and dark get the same colours) |
 | `zed.json.in` | `%APPDATA%\Zed\themes\Aether.json` | Zed theme `Aether`, picked by the `windows` block of `settings.json` (`linux` keeps DankShell). Ignored by git and chezmoi: the folder is the Zed junction |
 | `nilesoft.nss.in` | `%LOCALAPPDATA%\aether-theme\nilesoft.nss` | Nilesoft Shell: `imports\theme.nss` (in Program Files) imports it; the deploy script seeds it with Vercel Geist |
-| `zapfast.json.in` | `%APPDATA%\paolino\zapfast\config\themes\Aether.json` | ZapFast: pick `Aether` in Settings, Appearance. Windows does not reload themes: `zapfast reload-themes` |
+| `zapfast.json.in` | `%APPDATA%\paolino\zapfast\config\themes\Aether.json` | ZapFast: `AppData/Roaming/paolino/zapfast/config/modify_settings.json` selects it on every apply (only that key). Windows does not reload themes: `zapfast reload-themes` |
 
 Zen is themed by Aether itself (`"zen": true`: `chrome/aether-colours.css` in the default profile; restart Zen).
 herdr needs nothing: its theme is `terminal`, the terminal's palette.

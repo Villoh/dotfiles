@@ -1,0 +1,12 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Pin only the custom theme, as on Linux (dot_config/zapfast): Aether writes themes/Aether.json and
+       the app owns the rest of settings.json (window geometry, lock hashes, palette cache). */ -}}
+{{- $settings := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $settings = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- if eq (dig "custom_theme" "" $settings | toString) "Aether.json" -}}
+{{-   .chezmoi.stdin -}}
+{{- else -}}
+{{-   $settings | setValueAtPath "custom_theme" "Aether.json" | toPrettyJson -}}
+{{- end -}}
