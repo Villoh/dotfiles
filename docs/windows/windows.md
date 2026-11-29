@@ -189,7 +189,7 @@ Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write 
 |----------|--------|---------|
 | `alacritty.toml.in` | `%LOCALAPPDATA%\aether-theme\alacritty.toml` | Alacritty `general.import`, after the static Vercel Geist file |
 | `btop.theme.in` | `%LOCALAPPDATA%\aether-theme\btop.theme` | btop `color_theme` |
-| `windows-terminal.json.in` | `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Aether\aether.json` | Windows Terminal: a fragment with the scheme `Aether`, the default `colorScheme` |
+| `windows-terminal.json.in` | `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Aether\aether.json` | Windows Terminal: a fragment with the scheme `Aether`, the default `colorScheme`. The terminal does not watch fragments: the mod `mods/WindowsTerminal.qml` runs `aether-theme/Reload-Terminal.ps1` to make it reload |
 | `yazi-flavor.toml.in`, `yazi-tmtheme.xml.in` | `%APPDATA%\yazi\config\flavors\DMS.yazi\` | Yazi flavor `DMS` (`theme.toml`, shared with Linux). The folder is the yazi junction, so it is in `.gitignore` and `.chezmoiignore` |
 | `pi.json.in` | `~\.pi\agent\themes\DMS.json` | pi theme `DMS` (`settings.json`, shared with Linux) |
 | `meiro.json.in` | `%APPDATA%\Meiro\colors.json` | Meiro (reloads live; light and dark get the same colours) |
