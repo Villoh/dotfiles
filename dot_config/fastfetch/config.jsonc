@@ -1,20 +1,18 @@
 {
-  // Colour names, so it follows the terminal's scheme (Aether themes it).
-  // Fixed Vercel Geist colours: fastfetch -c ~/.config/fastfetch/config-vercel-geist.jsonc
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
     "type": "file",
     "source": "~/.config/fastfetch/ascii.txt",
     "color": {
-      "1": "blue",
-      "2": "light_blue",
-      "3": "cyan",
-      "4": "green",
-      "5": "light_red",
-      "6": "yellow",
-      "7": "red",
-      "8": "white",
-      "9": "light_white"
+      "1": "#0072F5",
+      "2": "#52A8FF",
+      "3": "#12A594",
+      "4": "#45A557",
+      "5": "#FF990A",
+      "6": "#FFB224",
+      "7": "#E5484D",
+      "8": "#A1A1A1",
+      "9": "#EDEDED"
     },
     "padding": {
       "top": 1,
@@ -29,37 +27,37 @@
     {
       "type": "title",
       "color": {
-        "user": "blue",
-        "at": "white",
-        "host": "light_blue"
+        "user": "#0072F5",
+        "at": "#A1A1A1",
+        "host": "#52A8FF"
       }
     },
     "break",
     {
       "type": "os",
       "key": "",
-      "keyColor": "cyan"
+      "keyColor": "#12A594"
     },
     {
       "type": "cpu",
       "key": "",
-      "keyColor": "green"
+      "keyColor": "#45A557"
     },
     {
       "type": "board",
       "key": "󰚗",
-      "keyColor": "light_red"
+      "keyColor": "#FF990A"
     },
     {
       "type": "memory",
       "key": "",
-      "keyColor": "yellow",
+      "keyColor": "#FFB224",
       "format": "{used} / {total} ({percentage})"
     },
     {
       "type": "disk",
       "key": "",
-      "keyColor": "blue"
+      "keyColor": "#0072F5"
     },
     "break",
     {

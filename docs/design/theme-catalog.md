@@ -101,9 +101,9 @@ implementation progress.
 | Alacritty | `dot_config/alacritty/alacritty.toml`; `dot_config/alacritty/vercel-geist.toml` | Imports the local Vercel Geist file | Validate Windows deployment path; retire old Catppuccin file later |
 | btop | `dot_config/btop/btop.conf`; `dot_config/btop/themes/vercel_geist.theme` | Active theme `vercel_geist`; legacy bundled themes retained temporarily | Validate visually; replace with a Matugen theme later |
 | micro | `dot_config/micro/settings.json`; `dot_config/micro/colorschemes/kanagawa-dragon.micro` | Active `kanagawa-dragon`; legacy schemes retained temporarily | Validate visually; remove unused schemes later |
-| Starship | `dot_config/starship.toml` | Windows-only; palette `terminal` (the terminal's ANSI colours, themed by Aether); `vercel_geist` selectable | Validate prompt in Bash, Zsh, and PowerShell |
+| Starship | `dot_config/starship.toml` | Windows-only; active palette `vercel_geist` (Kanagawa Dragon removed) | Validate prompt in Bash, Zsh, and PowerShell |
 | Yazi | `dot_config/yazi/theme.toml`; `init.lua`; `package.toml`; `keymap.toml`; `yazi.toml.tmpl` | Migrated completely to Kanagawa Dragon; current plugins and previewers configured | Visual review optional; Piper is Linux-only because it requires `sh` |
-| Fastfetch | `dot_config/fastfetch/config.jsonc`; `config-vercel-geist.jsonc`; `ascii.txt`; `gengar*.txt`; `windows*.txt` | `config.jsonc` uses the terminal's ANSI colors; fixed Vercel Geist in the second file | Validate alternate logo files later |
+| Fastfetch | `dot_config/fastfetch/config.jsonc`; `ascii.txt`; `gengar*.txt`; `windows*.txt` | Module colors use Vercel Geist | Validate alternate logo files later |
 | ytm-player | `dot_config/ytm-player/config.toml`; `theme.toml` | Registered theme `ytm-dark` with active Kanagawa Dragon overrides; legacy Catppuccin theme retained temporarily | Validate visually; remove legacy theme later |
 
 ### Linux

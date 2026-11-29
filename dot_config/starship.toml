@@ -31,8 +31,7 @@ $time\
 [ ](fg:black6)"""
 
 add_newline = false
-# 'terminal' follows the terminal's colours (Aether themes them); 'vercel_geist' is fixed.
-palette = 'terminal'
+palette = 'vercel_geist'
 
 [username]
 show_always = true
@@ -159,32 +158,6 @@ format = '[  $time ]($style)'
 
 [character]
 disabled = true
-
-# The terminal's own 16 colours, under the same names. ANSI has no orange, and black6/text are white/black
-# so the last segment stays readable in light and dark schemes.
-[palettes.terminal]
-background = "black"
-black = "black"
-black1 = "black"
-black2 = "black"
-black3 = "bright-black"
-black4 = "bright-black"
-black5 = "bright-black"
-black6 = "white"
-base = "black"
-surface = "bright-black"
-surface_alt = "bright-black"
-border = "bright-black"
-text = "black"
-muted = "white"
-blue = "blue"
-cyan = "cyan"
-green = "green"
-yellow = "yellow"
-orange = "bright-red"
-red = "red"
-violet = "purple"
-pink = "bright-purple"
 
 # Vercel Geist palette (dark).
 [palettes.vercel_geist]
