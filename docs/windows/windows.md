@@ -200,6 +200,9 @@ Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write 
 | `yapfast.json.in` | `%LOCALAPPDATA%\aether-theme\yapfast\theme.json` | Yapfast nightly, started with `--theme-dev <folder>` (Start Menu and startup shortcuts): reloads live. Started without it (a `discord://` link with Yapfast closed) it shows the theme chosen in Settings; `Ctrl+Shift+T` turns this one off until the next start. A palette under 4.5:1 text contrast is rejected and the look before stays; danger colours are Yapfast's own |
 | `serein.json.in`, `serein-active.in` | `%LOCALAPPDATA%\serein\extensions\themes\aether\package.json`, `...\themes\active.json` | Serein theme `Aether`, selected again on every colour change. Serein reads it only at startup (and on an account switch): no live reload, the colours show after quitting and reopening it. `active.json` must stay without a trailing newline |
 
+AetherWM's window borders have no template (templates only give `#rrggbb`, a comment in `hyprland.conf`): the mod
+`mods/HyprlandColours.qml` writes `%LOCALAPPDATA%\aether-theme\hyprland.conf` (focused `primary`, the rest
+`outlineVariant`), which `hyprland.conf` sources, and applies it with `hyprctl keyword`.
 Zen is themed by Aether itself (`"zen": true`: `chrome/aether-colours.css` in the default profile; restart Zen).
 herdr needs nothing: its theme is `terminal`, the terminal's palette.
 The Windows Terminal tab row is not part of the fragment (fragments cannot carry UI themes): the `Aether`
