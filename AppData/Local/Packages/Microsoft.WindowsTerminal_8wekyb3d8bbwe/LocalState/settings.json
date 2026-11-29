@@ -358,6 +358,29 @@
                 "unfocusedFrame": null,
                 "useMica": false
             }
+        },
+        {
+            "name": "Vercel Geist",
+            "tab":
+            {
+                "background": "#1A1A1AFF",
+                "iconStyle": "default",
+                "showCloseButton": "always",
+                "unfocusedBackground": null
+            },
+            "tabRow":
+            {
+                "background": "#292929FF",
+                "unfocusedBackground": "#0A0A0AFF"
+            },
+            "window":
+            {
+                "applicationTheme": "dark",
+                "experimental.rainbowFrame": false,
+                "frame": null,
+                "unfocusedFrame": null,
+                "useMica": false
+            }
         }
     ]
 }

@@ -129,7 +129,7 @@ configuration. Do not create replacements for them.
 
 | Application/system | Files | Current state | Migration work |
 | --- | --- | --- | --- |
-| Windows Terminal | `AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json` | Default scheme `Aether` (fragment); UI theme `Aether` follows the terminal background; admin profile keeps `Vercel Geist` | Validate visually |
+| Windows Terminal | `AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json` | Default scheme `Aether` (fragment); UI theme `Aether` follows the terminal background (`Vercel Geist` still selectable); admin profile keeps the `Vercel Geist` scheme | Validate visually |
 | Warp | `AppData/Roaming/warp/Warp/data/themes/` | Only the legacy Catppuccin and `purpulish` themes remain | Pick a Warp theme by hand; Matugen later |
 | Nilesoft Shell | `dot_config/aether-theme/templates/nilesoft.nss.in`; `program_files/nilesoft/theme-vercel-geist.nss` | `modern` context-menu theme in Aether's colours, seeded with Vercel Geist | Reload Nilesoft Shell and validate context menus visually |
 | Alacritty | `dot_config/alacritty/alacritty.toml` | Imports the local Vercel Geist palette through the Windows deployment path | Validate deployed path and retire old Catppuccin file later |
