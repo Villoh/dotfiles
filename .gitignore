@@ -69,3 +69,6 @@ dot_config/herdr/*
 # Local Pi runtime state
 .atl/
 .pi-subagents/
+
+# Yazi flavor written by Aether on Windows (%APPDATA%\yazi\config is a junction to dot_config/yazi)
+dot_config/yazi/flavors/

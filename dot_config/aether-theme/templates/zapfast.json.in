@@ -1,0 +1,23 @@
+{
+  "base": "dark",
+  "colors": {
+    "window": "{{surface}}",
+    "panel": "{{surfaceContainerLow}}",
+    "surface": "{{surfaceContainer}}",
+    "surface_hover": "{{surfaceContainerHigh}}",
+    "surface_active": "{{surfaceContainerHighest}}",
+    "outline": "{{outlineVariant}}",
+    "text": "{{onSurface}}",
+    "secondary": "{{onSurfaceVariant}}",
+    "dim": "{{outline}}",
+    "accent": "{{primary}}",
+    "accent_hover": "{{primaryFixed}}",
+    "on_accent": "{{onPrimary}}",
+    "danger": "{{error}}",
+    "warning": "{{term3}}",
+    "overlay": "{{surfaceContainerHigh}}",
+    "bubble_in": "{{surfaceContainerHigh}}",
+    "bubble_out": "{{primaryContainer}}",
+    "link": "{{tertiary}}"
+  }
+}

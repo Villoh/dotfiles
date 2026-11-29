@@ -149,6 +149,18 @@ Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write 
 | `alacritty.toml.in` | `%LOCALAPPDATA%\aether-theme\alacritty.toml` | Alacritty `general.import`, after the static Vercel Geist file |
 | `btop.theme.in` | `%LOCALAPPDATA%\aether-theme\btop.theme` | btop `color_theme` |
 | `windows-terminal.json.in` | `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Aether\aether.json` | Windows Terminal: a fragment with the scheme `Aether`, the default `colorScheme` |
+| `yazi-flavor.toml.in`, `yazi-tmtheme.xml.in` | `%APPDATA%\yazi\config\flavors\DMS.yazi\` | Yazi flavor `DMS` (`theme.toml`, shared with Linux). The folder is the yazi junction, so it is in `.gitignore` and `.chezmoiignore` |
+| `pi.json.in` | `~\.pi\agent\themes\DMS.json` | pi theme `DMS` (`settings.json`, shared with Linux) |
+| `meiro.json.in` | `%APPDATA%\Meiro\colors.json` | Meiro (reloads live; light and dark get the same colours) |
+| `zapfast.json.in` | `%APPDATA%\paolino\zapfast\config\themes\Aether.json` | ZapFast: pick `Aether` in Settings, Appearance. Windows does not reload themes: `zapfast reload-themes` |
+
+Zen is themed by Aether itself (`"zen": true`: `chrome/aether-colours.css` in the default profile; restart Zen).
+herdr needs nothing: its theme is `terminal`, the terminal's palette.
+
+The Yazi, pi, Meiro and ZapFast templates are ports of `dot_config/matugen/dms/templates/` (Linux). Aether has
+only the current palette, so `.light`/`.dark` variants become the current colour, `is_dark_mode` blocks keep the
+dark branch, and matugen filters (`lighten`, `set_alpha`...) became the nearest Material tone. A change to a
+Linux template has to be ported by hand.
 
 - A `{{ name }}` placeholder is a scheme colour (`primary`, `onSurface`, `surfaceContainerHigh`,
   `term0`..`term15`) or a terminal colour (`foreground`, `background`, `cursor`, `red`, `brightBlue`...),

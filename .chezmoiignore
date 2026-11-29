@@ -54,6 +54,8 @@ scoop/
 # ── Cross-platform modules (ignored if disabled) ───────────────────────────────
 {{ if not .enable_zed }}.config/zed/**{{ end }}
 {{ if not .enable_yazi }}.config/yazi/**{{ end }}
+# Generated flavor (Aether on Windows writes it into the source dir through the yazi junction)
+.config/yazi/flavors/**
 {{ if not .enable_cava }}.config/cava/**{{ end }}
 {{ if not .enable_gh_dash }}.config/gh-dash/**{{ end }}
 {{ if not .enable_micro }}.config/micro/**{{ end }}
