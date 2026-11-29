@@ -1,0 +1,38 @@
+{{ if and (eq .chezmoi.os "windows") .enable_aether -}}
+# Aether derives its colours (from the wallpaper, or a named scheme) with a Python program run from
+# "Aether Shell\cli\venv". The release does not ship that environment, so every colour command exits 127 and the
+# desktop keeps its default palette. Aether's packaging script builds it the same way; Python 3.13 is the CLI's minimum.
+# run_onchange_ triggers when the pinned Aether version changes (after updating Aether by hand, delete cli\venv or
+# run this script again):
+# aether.json {{ include "packages/windows/system/aether.json" | sha256sum }}
+$env:PATH = [System.Environment]::GetEnvironmentVariable('PATH', 'Machine') + ';' +
+            [System.Environment]::GetEnvironmentVariable('PATH', 'User')
+# scoop's uv keeps its Pythons in its persist folder, through these user variables.
+foreach ($name in 'UV_PYTHON_INSTALL_DIR', 'UV_CACHE_DIR') {
+    $value = [System.Environment]::GetEnvironmentVariable($name, 'User')
+    if ($value) { Set-Item -Path "Env:$name" -Value $value }
+}
+
+$cli  = "$env:LOCALAPPDATA\Programs\Aether Shell\cli"
+$venv = "$cli\venv"
+if (-not (Test-Path "$cli\src")) {
+    Write-Host "  [SKIP] aether colours: Aether not installed" -ForegroundColor Yellow
+    return
+}
+if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
+    Write-Host "  [FAIL] aether colours: uv not found (scoop install uv)" -ForegroundColor Red
+    return
+}
+
+try {
+    if (-not (Test-Path "$venv\Scripts\pythonw.exe")) {
+        uv venv --quiet --python 3.13 $venv
+        if ($LASTEXITCODE) { throw "uv venv exited with code $LASTEXITCODE" }
+    }
+    uv pip install --quiet --python "$venv\Scripts\python.exe" --only-binary=:all: pillow materialyoucolor
+    if ($LASTEXITCODE) { throw "uv pip install exited with code $LASTEXITCODE" }
+    Write-Host "  [OK]   aether colours: $venv" -ForegroundColor Green
+} catch {
+    Write-Host "  [FAIL] aether colours - $($_.Exception.Message)" -ForegroundColor Red
+}
+{{ end -}}

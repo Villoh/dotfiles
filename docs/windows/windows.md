@@ -173,6 +173,12 @@ Not tracked: `~/.config/caelestia/<part>.json` (Aether regenerates them from `sh
 
 ### Colours from the wallpaper
 
+Aether computes them with a Python program in `Aether Shell\cli\venv`, which the release does not ship: without it
+every scheme command exits 127 and the shell keeps its default palette. `run_onchange_after_13_windows-aether-colours`
+creates it with uv (Python 3.13, `pillow`, `materialyoucolor`) and runs again when the pinned Aether version changes.
+Colours follow the wallpaper only with the `dynamic` scheme: `caelestia scheme set -n dynamic` (or `>scheme` in the
+launcher); `caelestia` creates its state with a fixed scheme.
+
 Aether themes other apps itself from `~/.config/caelestia/user/terminals.json`, every time the
 wallpaper, the mode or that file changes. Its built-in Alacritty and Windows Terminal writers are off
 (`"alacritty": false`, `"windowsTerminal": false`): they write into `alacritty.toml` and `settings.json`,
