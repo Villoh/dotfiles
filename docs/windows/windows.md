@@ -196,7 +196,7 @@ Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write 
 | `zed.json.in` | `%APPDATA%\Zed\themes\Aether.json` | Zed theme `Aether`, picked by the `windows` block of `settings.json` (`linux` keeps DankShell). Ignored by git and chezmoi: the folder is the Zed junction |
 | `nilesoft.nss.in` | `%LOCALAPPDATA%\aether-theme\nilesoft.nss` | Nilesoft Shell: `imports\theme.nss` (in Program Files) imports it; the deploy script seeds it with Vercel Geist |
 | `zapfast.json.in` | `%APPDATA%\paolino\zapfast\config\themes\Aether.json` | ZapFast: `AppData/Roaming/paolino/zapfast/config/modify_settings.json` selects it on every apply (only that key). Windows does not reload themes: `zapfast reload-themes` |
-| `yapfast.json.in` | `%LOCALAPPDATA%\aether-theme\yapfast.json` | Yapfast theme `Aether`: Aether's mod `mods/Yapfast.qml` runs `aether-theme/yapfast.ps1`, which merges it into `layout.json` and selects it. It waits for Yapfast to exit (closing to the tray is not exiting), so the colours show at its next start |
+| `yapfast.json.in` | `%LOCALAPPDATA%\aether-theme\yapfast\theme.json` | Yapfast nightly, started with `--theme-dev <folder>` (Start Menu and startup shortcuts): reloads live. Started without it (a `discord://` link with Yapfast closed) it shows the theme chosen in Settings; `Ctrl+Shift+T` turns this one off until the next start. A palette under 4.5:1 text contrast is rejected and the look before stays; danger colours are Yapfast's own |
 
 Zen is themed by Aether itself (`"zen": true`: `chrome/aether-colours.css` in the default profile; restart Zen).
 herdr needs nothing: its theme is `terminal`, the terminal's palette.

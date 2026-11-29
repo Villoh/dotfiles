@@ -102,6 +102,8 @@ if (Test-Path $file) {
             $shortcut.TargetPath       = $exe
             $shortcut.WorkingDirectory = Split-Path $exe
             $shortcut.IconLocation     = "$exe,0"
+            # Always set, so removing "args" clears them. Shortcuts do not expand %VARS% in arguments.
+            $shortcut.Arguments        = [System.Environment]::ExpandEnvironmentVariables([string]$entry.args)
             $shortcut.Save()
         }
     }
