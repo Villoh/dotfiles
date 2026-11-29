@@ -27,6 +27,46 @@
     "keybindings":
     [
         {
+            "id": "Terminal.SplitPaneDown",
+            "keys": "alt+enter"
+        },
+        {
+            "id": "Terminal.SplitPaneRight",
+            "keys": "alt+shift+enter"
+        },
+        {
+            "id": "Terminal.MoveFocusLeft",
+            "keys": "ctrl+alt+left"
+        },
+        {
+            "id": "Terminal.ResizePaneLeft",
+            "keys": "ctrl+alt+shift+left"
+        },
+        {
+            "id": "Terminal.MoveFocusRight",
+            "keys": "ctrl+alt+right"
+        },
+        {
+            "id": "Terminal.ResizePaneRight",
+            "keys": "ctrl+alt+shift+right"
+        },
+        {
+            "id": "Terminal.MoveFocusUp",
+            "keys": "ctrl+alt+up"
+        },
+        {
+            "id": "Terminal.ResizePaneUp",
+            "keys": "ctrl+alt+shift+up"
+        },
+        {
+            "id": "Terminal.MoveFocusDown",
+            "keys": "ctrl+alt+down"
+        },
+        {
+            "id": "Terminal.ResizePaneDown",
+            "keys": "ctrl+alt+shift+down"
+        },
+        {
             "id": "Terminal.MoveFocusLeft",
             "keys": "alt+h"
         },
@@ -35,7 +75,7 @@
             "keys": "ctrl+0"
         },
         {
-            "id": "Terminal.ResizePaneRight",
+            "id": "Terminal.MoveTabForward",
             "keys": "alt+shift+right"
         },
         {
@@ -135,7 +175,7 @@
             "keys": "alt+2"
         },
         {
-            "id": "Terminal.MoveFocusLeft",
+            "id": "Terminal.PrevTab",
             "keys": "alt+left"
         },
         {
@@ -151,7 +191,7 @@
             "keys": "alt+5"
         },
         {
-            "id": "Terminal.ResizePaneLeft",
+            "id": "Terminal.MoveTabBackward",
             "keys": "alt+shift+left"
         },
         {
@@ -203,7 +243,7 @@
             "keys": "alt+up"
         },
         {
-            "id": "Terminal.MoveFocusRight",
+            "id": "Terminal.NextTab",
             "keys": "alt+right"
         },
         {

@@ -277,16 +277,30 @@ config.keys = {
   { key = "D", mods = "ALT|SHIFT", action = act.EmitEvent "smart-split" },  -- BSP auto split (alt)
 
   -- ---------------------------------------------------------------------------
-  -- Pane navigation — Alt+hjkl y Alt+flechas
+  -- Pane navigation: Alt+hjkl, plus Ctrl+Alt+arrows as in herdr and tmux
   -- ---------------------------------------------------------------------------
-  { key = "h",          mods = "ALT", action = act.ActivatePaneDirection "Left"  },
-  { key = "j",          mods = "ALT", action = act.ActivatePaneDirection "Down"  },
-  { key = "k",          mods = "ALT", action = act.ActivatePaneDirection "Up"    },
-  { key = "l",          mods = "ALT", action = act.ActivatePaneDirection "Right" },
-  { key = "LeftArrow",  mods = "ALT", action = act.ActivatePaneDirection "Left"  },
-  { key = "DownArrow",  mods = "ALT", action = act.ActivatePaneDirection "Down"  },
-  { key = "UpArrow",    mods = "ALT", action = act.ActivatePaneDirection "Up"    },
-  { key = "RightArrow", mods = "ALT", action = act.ActivatePaneDirection "Right" },
+  { key = "h", mods = "ALT", action = act.ActivatePaneDirection "Left" },
+  { key = "j", mods = "ALT", action = act.ActivatePaneDirection "Down" },
+  { key = "k", mods = "ALT", action = act.ActivatePaneDirection "Up" },
+  { key = "l", mods = "ALT", action = act.ActivatePaneDirection "Right" },
+  { key = "LeftArrow", mods = "CTRL|ALT", action = act.ActivatePaneDirection "Left" },
+  { key = "DownArrow", mods = "CTRL|ALT", action = act.ActivatePaneDirection "Down" },
+  { key = "UpArrow", mods = "CTRL|ALT", action = act.ActivatePaneDirection "Up" },
+  { key = "RightArrow", mods = "CTRL|ALT", action = act.ActivatePaneDirection "Right" },
+
+  -- ---------------------------------------------------------------------------
+  -- herdr / tmux layout: Alt+arrows for tabs and workspaces, Alt+Enter splits
+  -- ---------------------------------------------------------------------------
+  { key = "LeftArrow",  mods = "ALT",       action = act.ActivateTabRelative(-1)       },  -- Prev tab
+  { key = "RightArrow", mods = "ALT",       action = act.ActivateTabRelative(1)        },  -- Next tab
+  { key = "LeftArrow",  mods = "ALT|SHIFT", action = act.MoveTabRelative(-1)           },  -- Move tab left
+  { key = "RightArrow", mods = "ALT|SHIFT", action = act.MoveTabRelative(1)            },  -- Move tab right
+  { key = "UpArrow",    mods = "ALT",       action = act.SwitchWorkspaceRelative(-1)   },  -- Prev workspace
+  { key = "DownArrow",  mods = "ALT",       action = act.SwitchWorkspaceRelative(1)    },  -- Next workspace
+  { key = "Enter",      mods = "ALT",       action = act.SplitVertical   { domain = "CurrentPaneDomain" } },  -- Split down
+  { key = "Enter",      mods = "ALT|SHIFT", action = act.SplitHorizontal { domain = "CurrentPaneDomain" } },  -- Split right
+  -- Windows reserves Alt+Esc, so this one only reaches WezTerm on Linux/Mac
+  { key = "Escape",     mods = "ALT",       action = act.CloseCurrentPane { confirm = false } },
 
   -- ---------------------------------------------------------------------------
   -- Pane management
@@ -295,20 +309,56 @@ config.keys = {
   { key = "w", mods = "ALT|SHIFT", action = act.CloseCurrentPane { confirm = false } },  -- Close pane (alt)
   { key = "z", mods = "ALT",       action = act.TogglePaneZoomState                 },  -- Zoom pane
 
-  -- Resize — Alt+Shift+hjkl y Alt+Shift+flechas
+  -- Resize: Alt+Shift+hjkl, plus Ctrl+Alt+Shift+arrows as in herdr and tmux
   { key = "h",          mods = "ALT|SHIFT", action = act.AdjustPaneSize { "Left",  5 } },
   { key = "j",          mods = "ALT|SHIFT", action = act.AdjustPaneSize { "Down",  5 } },
   { key = "k",          mods = "ALT|SHIFT", action = act.AdjustPaneSize { "Up",    5 } },
   { key = "l",          mods = "ALT|SHIFT", action = act.AdjustPaneSize { "Right", 5 } },
-  { key = "LeftArrow",  mods = "ALT|SHIFT", action = act.AdjustPaneSize { "Left",  5 } },
-  { key = "DownArrow",  mods = "ALT|SHIFT", action = act.AdjustPaneSize { "Down",  5 } },
-  { key = "UpArrow",    mods = "ALT|SHIFT", action = act.AdjustPaneSize { "Up",    5 } },
-  { key = "RightArrow", mods = "ALT|SHIFT", action = act.AdjustPaneSize { "Right", 5 } },
+  { key = "LeftArrow",  mods = "CTRL|ALT|SHIFT", action = act.AdjustPaneSize { "Left",  5 } },
+  { key = "DownArrow",  mods = "CTRL|ALT|SHIFT", action = act.AdjustPaneSize { "Down",  5 } },
+  { key = "UpArrow",    mods = "CTRL|ALT|SHIFT", action = act.AdjustPaneSize { "Up",    5 } },
+  { key = "RightArrow", mods = "CTRL|ALT|SHIFT", action = act.AdjustPaneSize { "Right", 5 } },
 
   -- ---------------------------------------------------------------------------
   -- Search
   -- ---------------------------------------------------------------------------
   { key = "F", mods = "CTRL|SHIFT", action = act.Search { CaseSensitiveString = "" } },
 }
+
+-- =============================================================================
+-- MULTIPLEXER PASS-THROUGH
+-- =============================================================================
+-- When herdr or tmux runs in the pane, send it the shared Alt keys.
+
+local multiplexers = { herdr = true, tmux = true, psmux = true, pmux = true }
+
+-- Walks up from the foreground process: on Windows it can be a shell spawned
+-- inside the multiplexer rather than the multiplexer itself.
+-- shortcut: local processes only, so tmux over SSH or inside WSL is not seen.
+local function runs_multiplexer(pane)
+  local info = pane:get_foreground_process_info()
+  for _ = 1, 10 do
+    if not info then return false end
+    -- Strips the Windows extension and the Nix wrapper affixes
+    local name = info.name:lower():gsub("%.exe$", ""):gsub("^%.", ""):gsub("%-wrapped$", "")
+    if multiplexers[name] then return true end
+    if name == "wezterm-gui" then return false end
+    info = wezterm.procinfo.get_info_for_pid(info.ppid)
+  end
+  return false
+end
+
+local shared_keys = { LeftArrow = true, RightArrow = true, UpArrow = true, DownArrow = true, Enter = true, Escape = true }
+for n = 1, 9 do shared_keys[tostring(n)] = true end
+
+for _, binding in ipairs(config.keys) do
+  if shared_keys[binding.key] and binding.mods:find("ALT") then
+    local own_action = binding.action
+    local send_key = act.SendKey { key = binding.key, mods = binding.mods }
+    binding.action = wezterm.action_callback(function(window, pane)
+      window:perform_action(runs_multiplexer(pane) and send_key or own_action, pane)
+    end)
+  end
+end
 
 return config
