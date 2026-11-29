@@ -5,7 +5,7 @@
   { "src": "dot_config\\yazi",                 "dst": "%APPDATA%\\yazi\\config",                        "type": "junction" },
   { "src": "dot_config\\zellij\\config.kdl",    "dst": "%APPDATA%\\Zellij\\config\\config.kdl",           "type": "file"    },
   { "src": "dot_config\\zellij\\layouts",      "dst": "%APPDATA%\\Zellij\\config\\layouts",               "type": "junction" },
-  { "src": "dot_config\\ytm-player",                        "dst": "%APPDATA%\\ytm-player",                                                                                   "type": "junction" },
+  { "src": "dot_config\\private_ytm-player",              "dst": "%APPDATA%\\ytm-player",                                                                                   "type": "junction" },
   { "src": "dot_config\\gitui",                            "dst": "%APPDATA%\\gitui",                                                                                "type": "junction" },
   { "src": "dot_config\\opencode",                          "dst": "%APPDATA%\\opencode",                                                                              "type": "junction" },
   { "src": "dot_config\\alacritty",                         "dst": "%APPDATA%\\alacritty",                                                                             "type": "junction" },

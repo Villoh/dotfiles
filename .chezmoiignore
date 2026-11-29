@@ -150,13 +150,8 @@ README.md
 AppData/Roaming/warp/**/previews/**
 .config/micro/backups/**
 .config/micro/buffers/**
-dot_config/ytm-player/auth.json
-dot_config/ytm-player/history.db
-dot_config/ytm-player/history.db-shm
-dot_config/ytm-player/history.db-wal
-dot_config/ytm-player/ipc_port
-dot_config/ytm-player/ipc_token
-dot_config/ytm-player/recent_playlists.json
-dot_config/ytm-player/session.json
-dot_config/ytm-player/ytm.pid
+.config/ytm-player/*
+!.config/ytm-player/config.toml
+!.config/ytm-player/theme.toml
+!.config/ytm-player/themes
 AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/*.tmp

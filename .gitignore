@@ -60,10 +60,10 @@ other_config/openvpn/
 Documents/PowerShell/LastExecutionTime.txt
 
 # ytm-player — only config.toml and themes/ are config, rest is runtime state
-dot_config/ytm-player/*
-!dot_config/ytm-player/config.toml
-!dot_config/ytm-player/theme.toml
-!dot_config/ytm-player/themes/
+dot_config/private_ytm-player/*
+!dot_config/private_ytm-player/config.toml
+!dot_config/private_ytm-player/theme.toml
+!dot_config/private_ytm-player/themes/
 
 # herdr — %APPDATA%\herdr\config.toml links to rendered config.toml; runtime state is live
 dot_config/herdr/*
