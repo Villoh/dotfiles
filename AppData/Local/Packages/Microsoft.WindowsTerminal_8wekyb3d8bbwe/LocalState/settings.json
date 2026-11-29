@@ -1,17 +1,17 @@
 {
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
-    "actions": 
+    "actions":
     [
         {
-            "command": 
+            "command":
             {
                 "action": "closeTab"
             },
             "id": "User.closeTab.0"
         },
         {
-            "command": 
+            "command":
             {
                 "action": "splitPane",
                 "split": "auto"
@@ -24,8 +24,16 @@
     "copyFormatting": "none",
     "copyOnSelect": false,
     "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
-    "keybindings": 
+    "keybindings":
     [
+        {
+            "id": "Terminal.MoveFocusLeft",
+            "keys": "alt+h"
+        },
+        {
+            "id": "Terminal.ResetFontSize",
+            "keys": "ctrl+0"
+        },
         {
             "id": "Terminal.ResizePaneRight",
             "keys": "alt+shift+right"
@@ -39,12 +47,12 @@
             "keys": "ctrl+shift+c"
         },
         {
-            "id": "Terminal.MoveFocusLeft",
-            "keys": "alt+h"
+            "id": "Terminal.ScrollUpPage",
+            "keys": "shift+pgup"
         },
         {
-            "id": "Terminal.ResetFontSize",
-            "keys": "ctrl+0"
+            "id": "Terminal.SwitchToTab6",
+            "keys": "alt+7"
         },
         {
             "id": "Terminal.PasteFromClipboard",
@@ -55,14 +63,6 @@
             "keys": "alt+z"
         },
         {
-            "id": "Terminal.SwitchToTab6",
-            "keys": "alt+7"
-        },
-        {
-            "id": "Terminal.ScrollUpPage",
-            "keys": "shift+pgup"
-        },
-        {
             "id": "Terminal.OpenNewWindow",
             "keys": "ctrl+shift+n"
         },
@@ -71,20 +71,20 @@
             "keys": "ctrl+shift+f"
         },
         {
-            "id": "Terminal.DecreaseFontSize",
-            "keys": "ctrl+minus"
-        },
-        {
-            "id": "Terminal.IncreaseFontSize",
-            "keys": "ctrl+plus"
+            "id": "User.splitPane.91AB55B1",
+            "keys": "alt+shift+d"
         },
         {
             "id": "User.splitPane.91AB55B1",
             "keys": "alt+n"
         },
         {
-            "id": "User.splitPane.91AB55B1",
-            "keys": "alt+shift+d"
+            "id": "Terminal.IncreaseFontSize",
+            "keys": "ctrl+plus"
+        },
+        {
+            "id": "Terminal.DecreaseFontSize",
+            "keys": "ctrl+minus"
         },
         {
             "id": "Terminal.ScrollDownPage",
@@ -115,12 +115,12 @@
             "keys": "alt+comma"
         },
         {
-            "id": "Terminal.NextTab",
-            "keys": "ctrl+tab"
-        },
-        {
             "id": "Terminal.ResizePaneDown",
             "keys": "alt+shift+down"
+        },
+        {
+            "id": "Terminal.NextTab",
+            "keys": "ctrl+tab"
         },
         {
             "id": "Terminal.PrevTab",
@@ -135,12 +135,12 @@
             "keys": "alt+2"
         },
         {
-            "id": "Terminal.SwitchToTab2",
-            "keys": "alt+3"
-        },
-        {
             "id": "Terminal.MoveFocusLeft",
             "keys": "alt+left"
+        },
+        {
+            "id": "Terminal.SwitchToTab2",
+            "keys": "alt+3"
         },
         {
             "id": "Terminal.SwitchToTab3",
@@ -151,28 +151,28 @@
             "keys": "alt+5"
         },
         {
-            "id": "Terminal.SwitchToTab5",
-            "keys": "alt+6"
-        },
-        {
             "id": "Terminal.ResizePaneLeft",
             "keys": "alt+shift+left"
+        },
+        {
+            "id": "Terminal.SwitchToTab5",
+            "keys": "alt+6"
         },
         {
             "id": "Terminal.SwitchToTab7",
             "keys": "alt+8"
         },
         {
-            "id": "Terminal.SwitchToTab8",
-            "keys": "alt+9"
+            "id": "Terminal.ResizePaneUp",
+            "keys": "alt+shift+k"
         },
         {
             "id": "Terminal.ClosePane",
             "keys": "alt+x"
         },
         {
-            "id": "Terminal.ResizePaneUp",
-            "keys": "alt+shift+k"
+            "id": "Terminal.SwitchToTab8",
+            "keys": "alt+9"
         },
         {
             "id": "Terminal.SplitPaneDown",
@@ -207,12 +207,12 @@
             "keys": "alt+right"
         },
         {
-            "id": "Terminal.ClosePane",
-            "keys": "alt+shift+w"
-        },
-        {
             "id": "Terminal.ResizePaneDown",
             "keys": "alt+shift+j"
+        },
+        {
+            "id": "Terminal.ClosePane",
+            "keys": "alt+shift+w"
         },
         {
             "id": "Terminal.ResizePaneLeft",
@@ -227,24 +227,24 @@
             "keys": "alt+shift+up"
         }
     ],
-    "newTabMenu": 
+    "newTabMenu":
     [
         {
             "type": "remainingProfiles"
         }
     ],
-    "profiles": 
+    "profiles":
     {
-        "defaults": 
+        "defaults":
         {
             "colorScheme": "Aether",
-            "font": 
+            "font":
             {
                 "face": "CaskaydiaCove Nerd Font"
             },
             "opacity": 95
         },
-        "list": 
+        "list":
         [
             {
                 "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
@@ -306,7 +306,7 @@
             }
         ]
     },
-    "schemes": 
+    "schemes":
     [
         {
             "background": "#0A0A0A",
@@ -382,5 +382,6 @@
                 "useMica": false
             }
         }
-    ]
+    ],
+    "warning.confirmCloseAllTabs": false
 }
