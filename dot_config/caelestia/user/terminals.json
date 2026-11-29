@@ -1,0 +1,37 @@
+{
+    "_help": "Your terminals in your colours. Aether rewrites them whenever your colours (wallpaper) or this file change. A colour: \"\" = from your scheme, \"#ff88cc\" = that colour, or a scheme colour name: primary, secondary, tertiary, onSurface, surface, primaryContainer, term0 ... term15. 'colours' is for every terminal; 'alacrittyColours' / 'windowsTerminalColours' / 'templatesColours' only for that one (they win). Set alacritty / windowsTerminal to false to leave that terminal alone.",
+
+    "alacritty": false,
+    "windowsTerminal": false,
+    "windowsTerminalDefault": false,
+
+    "colours": {
+        "foreground": "",
+        "background": "",
+        "cursor": "",
+        "cursorText": "",
+        "selectionText": "",
+        "selectionBackground": "",
+        "black": "", "red": "", "green": "", "yellow": "", "blue": "", "magenta": "", "cyan": "", "white": "",
+        "brightBlack": "", "brightRed": "", "brightGreen": "", "brightYellow": "", "brightBlue": "", "brightMagenta": "", "brightCyan": "", "brightWhite": ""
+    },
+
+    "alacrittyColours": {
+    },
+
+    "windowsTerminalColours": {
+    },
+
+    "_zenHelp": "Zen browser: set zen to true and Aether colours it (chrome/aether-colours.css in your Zen profile, imported from userChrome.css; your mods stay). Restart Zen to see changes. zenColours names: accent, accentContainer, onAccentContainer, secondary, background, surface, surfaceHigh, surfaceHighest, text, border.",
+    "zen": false,
+    "zenColours": {
+    },
+
+    "_templatesHelp": "Any other terminal or app: a file of yours with {{foreground}}, {{background}}, {{cursor}}, {{red}}, {{brightBlue}}, {{term4}}, {{m3primary}} ... and where to write it. ~ = your home, %APPDATA% / %LOCALAPPDATA% work too.",
+    "_dotfilesHelp": "Dotfiles: alacritty and windowsTerminal stay false because their configs are tracked in the repo (Aether would write into them). Templates write outside the repo: Alacritty imports aether-theme/alacritty.toml, Windows Terminal reads the scheme \"Aether\" from a fragment, btop's color_theme points at aether-theme/btop.theme.",
+    "templates": [
+        { "template": "~/.config/aether-theme/templates/alacritty.toml.in", "output": "%LOCALAPPDATA%/aether-theme/alacritty.toml" },
+        { "template": "~/.config/aether-theme/templates/btop.theme.in", "output": "%LOCALAPPDATA%/aether-theme/btop.theme" },
+        { "template": "~/.config/aether-theme/templates/windows-terminal.json.in", "output": "%LOCALAPPDATA%/Microsoft/Windows Terminal/Fragments/Aether/aether.json" }
+    ]
+}

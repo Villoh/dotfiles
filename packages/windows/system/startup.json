@@ -15,12 +15,6 @@
       "args": "/bye",
       "windowStyle": 7
     },
-    {
-      "name": "AetherTheme",
-      "path": "%ProgramFiles%\\PowerShell\\7\\pwsh.exe",
-      "args": "-NoProfile -WindowStyle Hidden -Command \"& (Join-Path $HOME '.config\\aether-theme\\Update-Theme.ps1') -Watch\"",
-      "windowStyle": 7
-    },
     { "name": "Hex", "tool": "github:anomalyco/hex", "exe": "hex.exe" },
     { "name": "Yapfast", "tool": "github:yapfast/yapfast", "exe": "yapfast.exe" },
     { "name": "ZapFast", "tool": "github:crmne/zapfast", "exe": "zapfast.exe" }

@@ -44,6 +44,7 @@ Apps that don't respect `$HOME` or need a folder-level link are handled via junc
 | `~/AppData/Roaming/yazi/config` | `dot_config/yazi` | Yazi file manager |
 | `~/AppData/Roaming/Zellij/config`    | `dot_config/zellij`           | Zellij terminal multiplexer      |
 | `~/AppData/Roaming/gitui`            | `dot_config/gitui`            | Gitui TUI git client             |
+| `~/AppData/Roaming/uv/uv.toml`       | `dot_config/uv/uv.toml`       | uv (file symlink: the folder holds uv's Pythons and tools, which must stay out of the repo) |
 
 All junctions are built using:
 ```powershell
@@ -132,23 +133,31 @@ installs and the `uv` calls mise makes for `pypi:` tools.
 Aether (Caelestia on Quickshell) is the Windows desktop: bar, launcher, dashboard, notifications,
 lock screen, wallpaper and colours. AetherWM, its Hyprland-compatible window manager, reads
 `~/.config/hypr/hyprland.conf` (`dot_config/hypr/`, Windows only; on Linux NixOS owns Hyprland).
-Aether's own settings live in `~/.config/caelestia` and are not tracked yet.
+Aether's own settings live in `~/.config/caelestia`; only `user/terminals.json` is tracked
+(`dot_config/caelestia/user/`).
 
 ### Colours from the wallpaper
 
-Caelestia rewrites `~/.local/state/caelestia/scheme.json` (Material colours plus `term0`..`term15`)
-whenever the wallpaper or the mode changes. `~/.config/aether-theme/Update-Theme.ps1` (`dot_config/aether-theme/`,
-only with Aether) fills every `templates/*.in` with it and writes the result to
-`%LOCALAPPDATA%\aether-theme\` (not in the repo). A `{{ name }}` placeholder is a key of `colours`
-in `scheme.json` and becomes `#rrggbb`. Without a `scheme.json`, or for a name it lacks, `default.json`
-(Vercel Geist) fills in; a template with a name neither has is skipped with a warning.
+Aether themes other apps itself from `~/.config/caelestia/user/terminals.json`, every time the
+wallpaper, the mode or that file changes. Its built-in Alacritty and Windows Terminal writers are off
+(`"alacritty": false`, `"windowsTerminal": false`): they write into `alacritty.toml` and `settings.json`,
+which are tracked here, and the Windows Terminal one re-serialises the whole file (comments lost).
+Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write the result outside the repo:
 
-- `Update-Theme.ps1` writes once; `-Watch` writes again on every change. The startup entry `AetherTheme`
-  (`packages/windows/system/startup.json`) runs it hidden at logon, with PowerShell 7 only.
-- Wired: Alacritty (`general.import`, after the static Vercel Geist file) and btop (`color_theme`).
-- A new app: add `templates/<file>.in`, point the app at `%LOCALAPPDATA%\aether-theme\<file>`. Starship,
-  fastfetch, Windows Terminal and Nilesoft are not done: Starship and fastfetch need the whole file
-  generated, Windows Terminal would dirty a tracked `settings.json`, and Nilesoft lives in Program Files.
+| Template | Output | Read by |
+|----------|--------|---------|
+| `alacritty.toml.in` | `%LOCALAPPDATA%\aether-theme\alacritty.toml` | Alacritty `general.import`, after the static Vercel Geist file |
+| `btop.theme.in` | `%LOCALAPPDATA%\aether-theme\btop.theme` | btop `color_theme` |
+| `windows-terminal.json.in` | `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Aether\aether.json` | Windows Terminal: a fragment with the scheme `Aether`, the default `colorScheme` |
+
+- A `{{ name }}` placeholder is a scheme colour (`primary`, `onSurface`, `surfaceContainerHigh`,
+  `term0`..`term15`) or a terminal colour (`foreground`, `background`, `cursor`, `red`, `brightBlue`...),
+  which follows the overrides in `terminals.json` (`colours`, `templatesColours`). An unknown name is left as is.
+- No fallback: until Aether writes, Alacritty shows Vercel Geist, btop its default theme and Windows
+  Terminal its default scheme.
+- A new app: add `templates/<file>.in` and an entry to `templates` in `terminals.json`, and point the app
+  at an output outside the repo. Starship and fastfetch need the whole file generated; Nilesoft lives in
+  Program Files.
 - Other shells: `scheme.json` is Caelestia's, so it matches Caelestia, end4 and DMS. noctalia and serp
   colour themselves.
 

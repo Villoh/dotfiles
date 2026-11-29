@@ -1,0 +1,28 @@
+{
+    "$comment": "Written by Aether (templates in ~/.config/caelestia/user/terminals.json) from your colours. Do not edit: edit templates/windows-terminal.json.in.",
+    "schemes": [
+        {
+            "name": "Aether",
+            "foreground": "{{foreground}}",
+            "background": "{{background}}",
+            "cursorColor": "{{cursor}}",
+            "selectionBackground": "{{selectionBackground}}",
+            "black": "{{black}}",
+            "red": "{{red}}",
+            "green": "{{green}}",
+            "yellow": "{{yellow}}",
+            "blue": "{{blue}}",
+            "purple": "{{magenta}}",
+            "cyan": "{{cyan}}",
+            "white": "{{white}}",
+            "brightBlack": "{{brightBlack}}",
+            "brightRed": "{{brightRed}}",
+            "brightGreen": "{{brightGreen}}",
+            "brightYellow": "{{brightYellow}}",
+            "brightBlue": "{{brightBlue}}",
+            "brightPurple": "{{brightMagenta}}",
+            "brightCyan": "{{brightCyan}}",
+            "brightWhite": "{{brightWhite}}"
+        }
+    ]
+}
