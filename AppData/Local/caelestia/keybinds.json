@@ -1,4 +1,7 @@
 {
   "extends": "defaults",
-  "binds": []
+  "binds": [
+    { "base": "global:caelestia:dashboard", "disabled": true },
+    { "keys": "Super+A", "action": "ipc", "target": "aether", "function": "dash", "args": ["home"] }
+  ]
 }
