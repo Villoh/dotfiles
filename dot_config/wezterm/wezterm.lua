@@ -112,6 +112,17 @@ config.colors = {
   },
 }
 
+-- Aether (Windows) renders the wallpaper's colours; they win over the theme above while the file exists
+local localappdata = os.getenv("LOCALAPPDATA") -- unset outside Windows
+if localappdata then
+  local aether = localappdata .. "/aether-theme/wezterm.toml"
+  local ok, colors = pcall(wezterm.color.load_scheme, aether)
+  if ok then
+    wezterm.add_to_config_reload_watch_list(aether)
+    config.colors = colors
+  end
+end
+
 -- =============================================================================
 -- FONT
 -- =============================================================================

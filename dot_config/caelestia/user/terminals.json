@@ -28,10 +28,11 @@
     },
 
     "_templatesHelp": "Any other terminal or app: a file of yours with {{foreground}}, {{background}}, {{cursor}}, {{red}}, {{brightBlue}}, {{term4}}, {{m3primary}} ... and where to write it. ~ = your home, %APPDATA% / %LOCALAPPDATA% work too.",
-    "_dotfilesHelp": "Dotfiles: alacritty and windowsTerminal stay false because their configs are tracked in the repo (Aether would write into them). Templates write outside the repo: Alacritty imports aether-theme/alacritty.toml, Windows Terminal reads the scheme \"Aether\" from a fragment, btop's color_theme points at aether-theme/btop.theme. Yazi and pi keep the theme name DMS that their shared (Linux + Windows) configs select; ZapFast's theme is picked in its Theme picker as Aether. Yapfast watches the folder aether-theme/yapfast (--theme-dev).",
+    "_dotfilesHelp": "Dotfiles: alacritty and windowsTerminal stay false because their configs are tracked in the repo (Aether would write into them). Templates write outside the repo: Alacritty imports aether-theme/alacritty.toml, WezTerm loads aether-theme/wezterm.toml, Windows Terminal reads the scheme \"Aether\" from a fragment, btop's color_theme points at aether-theme/btop.theme. Yazi and pi keep the theme name DMS that their shared (Linux + Windows) configs select; ZapFast's theme is picked in its Theme picker as Aether. Yapfast watches the folder aether-theme/yapfast (--theme-dev).",
     "templates": [
         { "template": "~/.config/aether-theme/templates/alacritty.toml.in", "output": "%LOCALAPPDATA%/aether-theme/alacritty.toml" },
-        { "template": "~/.config/aether-theme/templates/btop.theme.in", "output": "%LOCALAPPDATA%/aether-theme/btop.theme" },
+        { "template": "~/.config/aether-theme/templates/wezterm.toml.in", "output": "%LOCALAPPDATA%/aether-theme/wezterm.toml" },
+        { "template": "~/.config/aether-theme/templates/btop.theme.in","output": "%LOCALAPPDATA%/aether-theme/btop.theme" },
         { "template": "~/.config/aether-theme/templates/windows-terminal.json.in", "output": "%LOCALAPPDATA%/Microsoft/Windows Terminal/Fragments/Aether/aether.json" },
         { "template": "~/.config/aether-theme/templates/yazi-flavor.toml.in", "output": "%APPDATA%/yazi/config/flavors/DMS.yazi/flavor.toml" },
         { "template": "~/.config/aether-theme/templates/yazi-tmtheme.xml.in", "output": "%APPDATA%/yazi/config/flavors/DMS.yazi/tmtheme.xml" },

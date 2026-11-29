@@ -1,0 +1,36 @@
+# Written by Aether (templates in ~/.config/caelestia/user/terminals.json) from your colours. Do not edit: edit templates/wezterm.toml.in.
+
+[colors]
+background = "{{surface}}"
+foreground = "{{onSurface}}"
+cursor_bg = "{{primary}}"
+cursor_border = "{{primary}}"
+cursor_fg = "{{surface}}"
+selection_bg = "{{secondaryContainer}}"
+selection_fg = "{{onSecondaryContainer}}"
+ansi = ["{{term0}}", "{{term1}}", "{{term2}}", "{{term3}}", "{{term4}}", "{{term5}}", "{{term6}}", "{{term7}}"]
+brights = ["{{term8}}", "{{term9}}", "{{term10}}", "{{term11}}", "{{term12}}", "{{term13}}", "{{term14}}", "{{term15}}"]
+
+[colors.tab_bar]
+background = "{{surface}}"
+
+[colors.tab_bar.active_tab]
+bg_color = "{{surfaceContainerHigh}}"
+fg_color = "{{primary}}"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "{{surfaceContainerLow}}"
+fg_color = "{{onSurfaceVariant}}"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "{{surfaceContainerHighest}}"
+fg_color = "{{onSurface}}"
+
+[colors.tab_bar.new_tab]
+bg_color = "{{surface}}"
+fg_color = "{{outline}}"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "{{surfaceContainerHighest}}"
+fg_color = "{{onSurface}}"
