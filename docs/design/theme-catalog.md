@@ -48,7 +48,7 @@ implementation progress.
 
 ### Terminal, shell, and system information
 
-- [x] **WezTerm** — inline Kanagawa Dragon color scheme and tab palette.
+- [x] **WezTerm** — inline Vercel Geist scheme and tab palette; Aether's colours on top on Windows (no Kanagawa).
 - [x] **Alacritty** — Windows-only; imports `vercel-geist.toml` until Matugen colours the desktop.
 - [x] **Windows Terminal** — default profile, admin profile, scheme, and UI theme.
 - [x] **Starship** — powerline cards, OS, Git, runtimes, Docker/Conda/Pixi,
@@ -97,7 +97,7 @@ implementation progress.
 | Application | Files | Current state | Migration work |
 | --- | --- | --- | --- |
 | Zed | `dot_config/zed/settings.json` | Per-OS theme: `Aether` on Windows, `DankShell Dark`/`Light` on Linux; icons `Soft Charmed Icons` | Validate visually in Zed |
-| WezTerm | `dot_config/wezterm/wezterm.lua` | Migrated to inline Kanagawa Dragon scheme and tab palette | Validate visually; no Catppuccin dependency remains |
+| WezTerm | `dot_config/wezterm/wezterm.lua` | Inline Vercel Geist; loads `aether-theme/wezterm.toml` over it on Windows | Validate visually |
 | Alacritty | `dot_config/alacritty/alacritty.toml`; `dot_config/alacritty/vercel-geist.toml` | Imports the local Vercel Geist file | Validate Windows deployment path; retire old Catppuccin file later |
 | btop | `dot_config/btop/btop.conf`; `dot_config/btop/themes/vercel_geist.theme` | Active theme `vercel_geist`; legacy bundled themes retained temporarily | Validate visually; replace with a Matugen theme later |
 | micro | `dot_config/micro/settings.json`; `dot_config/micro/colorschemes/kanagawa-dragon.micro` | Active `kanagawa-dragon`; legacy schemes retained temporarily | Validate visually; remove unused schemes later |

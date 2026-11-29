@@ -13,27 +13,7 @@ local act     = wezterm.action
 -- HELPERS
 -- =============================================================================
 
---- Kanagawa Dragon palette.
-local dragon = {
-  background = "#0d0c0c",
-  base       = "#1d1c19",
-  surface    = "#282727",
-  surface_alt = "#393836",
-  border     = "#625e5a",
-  text       = "#c5c9c5",
-  muted      = "#a6a69c",
-  blue       = "#8ba4b0",
-  cyan       = "#8ea4a2",
-  green      = "#8a9a7b",
-  yellow     = "#c4b28a",
-  orange     = "#b6927b",
-  red        = "#c4746e",
-  violet     = "#8992a7",
-  pink       = "#a292a3",
-}
-
---- Vercel Geist palette (dark). Available as an alternate color_scheme,
---- not activated below — Kanagawa Dragon stays the active scheme.
+--- Vercel Geist palette (dark).
 local geist = {
   background = "#0a0a0a",
   base       = "#1a1a1a",
@@ -61,26 +41,10 @@ local geist = {
 local config = wezterm.config_builder and wezterm.config_builder() or {}
 
 -- =============================================================================
--- THEME — Kanagawa Dragon
+-- THEME — Vercel Geist, with Aether's colours on top (Windows)
 -- =============================================================================
 
 config.color_schemes = {
-  ["Kanagawa Dragon"] = {
-    background = dragon.background,
-    foreground = dragon.text,
-    cursor_bg = dragon.text,
-    cursor_fg = dragon.background,
-    selection_bg = dragon.surface_alt,
-    selection_fg = dragon.text,
-    ansi = {
-      dragon.background, dragon.red, dragon.green, dragon.yellow,
-      dragon.blue, dragon.pink, dragon.cyan, dragon.muted,
-    },
-    brights = {
-      dragon.border, dragon.red, dragon.green, dragon.yellow,
-      dragon.blue, dragon.violet, dragon.cyan, dragon.text,
-    },
-  },
   ["Vercel Geist"] = {
     background = geist.background,
     foreground = geist.text,
@@ -99,16 +63,16 @@ config.color_schemes = {
   },
 }
 
-config.color_scheme = "Kanagawa Dragon"
+config.color_scheme = "Vercel Geist"
 
 config.colors = {
   tab_bar = {
-    background         = dragon.background,
-    active_tab         = { bg_color = dragon.base,    fg_color = dragon.blue,   intensity = "Bold" },
-    inactive_tab       = { bg_color = dragon.surface, fg_color = dragon.muted  },
-    inactive_tab_hover = { bg_color = dragon.surface_alt, fg_color = dragon.text },
-    new_tab            = { bg_color = dragon.background, fg_color = dragon.border },
-    new_tab_hover      = { bg_color = dragon.surface_alt, fg_color = dragon.text },
+    background         = geist.background,
+    active_tab         = { bg_color = geist.base,    fg_color = geist.blue,   intensity = "Bold" },
+    inactive_tab       = { bg_color = geist.surface, fg_color = geist.muted  },
+    inactive_tab_hover = { bg_color = geist.surface_alt, fg_color = geist.text },
+    new_tab            = { bg_color = geist.background, fg_color = geist.border },
+    new_tab_hover      = { bg_color = geist.surface_alt, fg_color = geist.text },
   },
 }
 
