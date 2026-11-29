@@ -198,13 +198,14 @@ Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write 
 | `nilesoft.nss.in` | `%LOCALAPPDATA%\aether-theme\nilesoft.nss` | Nilesoft Shell: `imports\theme.nss` (in Program Files) imports it; the deploy script seeds it with Vercel Geist |
 | `zapfast.json.in` | `%APPDATA%\paolino\zapfast\config\themes\Aether.json` | ZapFast: `AppData/Roaming/paolino/zapfast/config/modify_settings.json` selects it on every apply (only that key). Windows does not reload themes: `zapfast reload-themes` |
 | `yapfast.json.in` | `%LOCALAPPDATA%\aether-theme\yapfast\theme.json` | Yapfast nightly, started with `--theme-dev <folder>` (Start Menu and startup shortcuts): reloads live. Started without it (a `discord://` link with Yapfast closed) it shows the theme chosen in Settings; `Ctrl+Shift+T` turns this one off until the next start. A palette under 4.5:1 text contrast is rejected and the look before stays; danger colours are Yapfast's own |
+| `serein.json.in`, `serein-active.in` | `%LOCALAPPDATA%\serein\extensions\themes\aether\package.json`, `...\themes\active.json` | Serein theme `Aether`, selected again on every colour change. Serein reads it only at startup (and on an account switch): no live reload, the colours show after quitting and reopening it. `active.json` must stay without a trailing newline |
 
 Zen is themed by Aether itself (`"zen": true`: `chrome/aether-colours.css` in the default profile; restart Zen).
 herdr needs nothing: its theme is `terminal`, the terminal's palette.
 The Windows Terminal tab row is not part of the fragment (fragments cannot carry UI themes): the `Aether`
 theme in `settings.json` sets it to `terminalBackground`, so it follows the active scheme.
 
-The Yazi, pi, Meiro, ZapFast and Yapfast templates are ports of `dot_config/matugen/dms/templates/` (Linux). Aether has
+The Yazi, pi, Meiro, ZapFast, Yapfast and Serein templates are ports of `dot_config/matugen/dms/templates/` (Linux). Aether has
 only the current palette, so `.light`/`.dark` variants become the current colour, `is_dark_mode` blocks keep the
 dark branch, and matugen filters (`lighten`, `set_alpha`...) became the nearest Material tone. A change to a
 Linux template has to be ported by hand.

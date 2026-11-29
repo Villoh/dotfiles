@@ -1,0 +1,65 @@
+{
+  "local_theme": true,
+  "grants": [],
+  "reviewed": false,
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "download_bytes": 1,
+  "package": {
+    "manifest": {
+      "api_version": 1,
+      "id": "aether",
+      "name": "Aether",
+      "version": "1.0.0",
+      "author": "dotfiles",
+      "license": "MIT",
+      "source": "",
+      "kind": "theme"
+    },
+    "theme": {
+      "dark": {
+        "colors": {
+          "base": "{{surfaceContainerLowest}}",
+          "sidebar": "{{surfaceContainerLow}}",
+          "chat": "{{surface}}",
+          "raised": "{{surfaceContainer}}",
+          "hover": "{{surfaceContainerHigh}}",
+          "selected": "{{surfaceContainerHighest}}",
+          "border": "{{outlineVariant}}",
+          "text_strong": "{{onSurface}}",
+          "text": "{{onSurfaceVariant}}",
+          "muted": "{{outline}}",
+          "link": "{{tertiary}}",
+          "accent": "{{primary}}",
+          "accent_text": "{{onPrimary}}",
+          "positive": "{{term2}}",
+          "warning": "{{term3}}",
+          "danger": "{{error}}",
+          "mention_bg": "{{primaryContainer}}",
+          "mention_text": "{{onPrimaryContainer}}"
+        }
+      },
+      "light": {
+        "colors": {
+          "base": "{{surfaceContainerLowest}}",
+          "sidebar": "{{surfaceContainerLow}}",
+          "chat": "{{surface}}",
+          "raised": "{{surfaceContainer}}",
+          "hover": "{{surfaceContainerHigh}}",
+          "selected": "{{surfaceContainerHighest}}",
+          "border": "{{outlineVariant}}",
+          "text_strong": "{{onSurface}}",
+          "text": "{{onSurfaceVariant}}",
+          "muted": "{{outline}}",
+          "link": "{{tertiary}}",
+          "accent": "{{primary}}",
+          "accent_text": "{{onPrimary}}",
+          "positive": "{{term2}}",
+          "warning": "{{term3}}",
+          "danger": "{{error}}",
+          "mention_bg": "{{primaryContainer}}",
+          "mention_text": "{{onPrimaryContainer}}"
+        }
+      }
+    }
+  }
+}
