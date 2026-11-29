@@ -4,6 +4,9 @@
     "defaultMode": "auto"
   },
   "model": "sonnet",
+  "env": {
+    "DISABLE_AUTOUPDATER": "1"
+  },
   "hooks": {
     "SessionStart": [
       {
