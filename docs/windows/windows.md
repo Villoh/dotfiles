@@ -137,8 +137,17 @@ installs and the `uv` calls mise makes for `pypi:` tools.
 Aether (Caelestia on Quickshell) is the Windows desktop: bar, launcher, dashboard, notifications,
 lock screen, wallpaper and colours. AetherWM, its Hyprland-compatible window manager, reads
 `~/.config/hypr/hyprland.conf` (`dot_config/hypr/`, Windows only; on Linux NixOS owns Hyprland).
-Aether's own settings live in `~/.config/caelestia`; only `user/terminals.json` is tracked
-(`dot_config/caelestia/user/`).
+What is tracked of Aether's settings:
+
+| File | In the repo | Why |
+|------|-------------|-----|
+| `%LOCALAPPDATA%\caelestia\shell.json` | `AppData/Local/caelestia/` (symlink) | The real store: only the options you changed. Settings changed in Aether show up in `git diff` |
+| `%LOCALAPPDATA%\caelestia\keybinds.json` | `AppData/Local/caelestia/` (symlink) | Shortcuts changed in Aether |
+| `~/.config/caelestia/user/terminals.json` | `dot_config/caelestia/user/` (symlink) | Colour templates (below) |
+| `~/.config/caelestia/windows.json` | `create_windows.json.tmpl`: written only if missing | Seed with the choices that differ from the defaults. Aether rewrites the file and it holds the PIN hash, so it is never tracked whole; the setup keeps an existing one. Copy a new choice there by hand |
+
+Not tracked: `~/.config/caelestia/<part>.json` (Aether regenerates them from `shell.json`), the rest of `user/`
+(shipped examples), `monitors\` (per machine) and `komorebi`/`hyprland*` in `windows.json` (set by the AetherWM build).
 
 ### Colours from the wallpaper
 
