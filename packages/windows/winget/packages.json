@@ -20,9 +20,6 @@
           "PackageIdentifier": "ONLYOFFICE.DesktopEditors"
         },
         {
-          "PackageIdentifier": "namazso.PawnIO"
-        },
-        {
           "PackageIdentifier": "Microsoft.GameInput"
         },
         {
@@ -189,9 +186,6 @@
         },
         {
           "PackageIdentifier": "cjpais.Handy"
-        },
-        {
-          "PackageIdentifier": "LibreHardwareMonitor.LibreHardwareMonitor"
         },
         {
           "PackageIdentifier": "ZedIndustries.Zed"

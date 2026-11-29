@@ -1,13 +1,7 @@
 {
   "registry": [],
   "msix": [],
-  "scheduler": [
-    {
-      "name": "LibreHardwareMonitor",
-      "path": "%LOCALAPPDATA%\\Microsoft\\WinGet\\Packages\\LibreHardwareMonitor.LibreHardwareMonitor_Microsoft.Winget.Source_8wekyb3d8bbwe\\LibreHardwareMonitor.exe",
-      "runLevel": "Highest"
-    }
-  ],
+  "scheduler": [],
   "folder": [
     {
       "name": "gpg-connect-agent",
