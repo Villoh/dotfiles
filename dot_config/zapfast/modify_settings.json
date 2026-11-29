@@ -1,0 +1,12 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Pin only the custom theme, as on Windows (AppData/Roaming/paolino): DMS writes themes/DMS.json and
+       the app owns the rest of settings.json (window geometry, last chat, palette cache). */ -}}
+{{- $settings := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $settings = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- if eq (dig "custom_theme" "" $settings | toString) "DMS.json" -}}
+{{-   .chezmoi.stdin -}}
+{{- else -}}
+{{-   $settings | setValueAtPath "custom_theme" "DMS.json" | toPrettyJson -}}
+{{- end -}}
