@@ -282,31 +282,3 @@ url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/74957652
 checksum = "sha256:76f5deb277306dc6f1585186facc3e37ef6d9059f6883abc352f7a3ea83029a7"
 url = "https://github.com/yapfast/yapfast/releases/download/v0.4.1/Yapfast-0.4.1-windows-x64.zip"
 url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/749576528"
-
-[[tools.node]]
-version = "24.22.3"
-backend = "core:node"
-
-[tools.node."platforms.windows-x64"]
-checksum = "sha256:e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f"
-url = "https://nodejs.org/dist/v24.22.3/node-v24.22.3-win-x64.zip"
-
-[tools.node."platforms.windows-x64-baseline"]
-checksum = "sha256:e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f"
-url = "https://nodejs.org/dist/v24.22.3/node-v24.22.3-win-x64.zip"
-
-[[tools.uv]]
-version = "0.13.10"
-backend = "aqua:astral-sh/uv"
-
-[tools.uv."platforms.windows-x64"]
-checksum = "sha256:297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885003"
-provenance = "github-attestations"
-
-[tools.uv."platforms.windows-x64-baseline"]
-checksum = "sha256:297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885003"
-provenance = "github-attestations"

@@ -41,6 +41,11 @@
             "Source": "main"
         },
         {
+            "Name": "bun",
+            "Version": "1.4.5",
+            "Source": "main"
+        },
+        {
             "Name": "cacert",
             "Updated": "2026-08-13T10:15:18.8920923+02:00",
             "Info": "",
@@ -447,6 +452,11 @@
             "Source": "main"
         },
         {
+            "Name": "nodejs24",
+            "Version": "24.22.3",
+            "Source": "versions"
+        },
+        {
             "Name": "oh-my-pi",
             "Updated": "2026-09-08T08:27:19.4130539+02:00",
             "Info": "",
@@ -470,6 +480,11 @@
             "Updated": "2026-09-03T09:35:17.3097597+02:00",
             "Info": "",
             "Version": "10.2.1",
+            "Source": "main"
+        },
+        {
+            "Name": "pi-coding-agent",
+            "Version": "1.7.0",
             "Source": "main"
         },
         {
@@ -618,6 +633,11 @@
             "Source": "villoh"
         },
         {
+            "Name": "uv",
+            "Version": "0.13.10",
+            "Source": "main"
+        },
+        {
             "Name": "warp-terminal",
             "Updated": "2026-09-06T17:35:38.378551+02:00",
             "Info": "",
@@ -688,6 +708,10 @@
         }
     ],
     "buckets": [
+        {
+            "Name": "versions",
+            "Source": "https://github.com/ScoopInstaller/Versions"
+        },
         {
             "Name": "main",
             "Source": "https://github.com/ScoopInstaller/Main.git",

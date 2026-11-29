@@ -84,15 +84,19 @@ Herdr's `-Plugin`, `-All`, and `-Yes` require `-Manager herdr` alone.
 
 ## mise tools
 
-mise is the only manager for global CLI tools (npm, PyPI, cargo and GitHub
-release binaries); npm/bun/pnpm/uv/bin/cargo are no longer installed, backed up,
+mise manages the global CLI tools (npm, PyPI, cargo and GitHub release
+binaries) that scoop does not ship. Runtimes and coding agents come from scoop:
+`nodejs24` (`versions` bucket, the major NixOS uses), `uv`, `bun`, `claude-code`,
+`codex`, `opencode`, `oh-my-pi`, `pi-coding-agent`. The `npm:` tools run on that
+node and the `pypi:` ones are installed with that uv. npm/bun/pnpm/uv/bin/cargo
+global installs are no longer installed, backed up,
 restored or updated by these scripts. Their old Windows inventories
 (`bin-packages.txt`, `cargo/`) were moved into mise configuration.
 
 Windows reads two chezmoi-managed files:
 
 - `dot_config/mise/config.toml` — the tools both systems share, plus the
-  settings. `config.windows.toml` (uv, GitHub release apps, cargo tools) and
+  settings. `config.windows.toml` (GitHub release apps, cargo tools) and
   `config.linux.toml` add the platform-specific ones. `miserc.toml.tmpl` selects
   one by OS (`env = ["windows"]`), so mise only loads its own.
 - Each file has its own lock: `mise.lock` (shared tools, both platforms),

@@ -1,11 +1,6 @@
 # Windows only: loaded by miserc.toml.tmpl, locked in mise.windows.lock; os = ["windows"] is a guard if another env loads it.
+# node (the npm: tools) and uv (the pypi: tools) come from scoop; NixOS provides them on Linux.
 [tools]
-# Node runs the install scripts of npm: tools (workerd, better-sqlite3...) and the tools themselves:
-# without it they fail with "'node' is not recognized". Linux gets it from NixOS (24, the same here:
-# a newer one may lack the prebuilt binaries those scripts download).
-node = { version = "24", os = ["windows"] }
-# Runs the pypi: tools (settings.pypi.uvx); without it they fail asking for pipx. Linux gets it from NixOS.
-uv = { version = "latest", os = ["windows"] }
 # Former `bin` inventory (GitHub release binaries).
 "github:cakama3a/Polling" = { version = "latest", os = ["windows"] }
 "github:vertopolkaLF/silence" = { version = "latest", os = ["windows"] }

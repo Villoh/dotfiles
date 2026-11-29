@@ -279,9 +279,7 @@ if ($selectedManagers -contains "mise") {
     }
     $selectedMiseTools = @(Select-WithFzf $miseOffer "mise>")
 }
-# Never node or uv: npm: tools need node and pypi: tools need uv, also those added to the config later.
-# An installer older than the config does not offer them, which would leave them out of its selection.
-$miseDisabled = @($allMiseTools | Where-Object { $_ -notin $selectedMiseTools -and $_ -notin @("node", "uv") }) -join ','
+$miseDisabled = @($allMiseTools | Where-Object { $_ -notin $selectedMiseTools }) -join ','
 [Environment]::SetEnvironmentVariable("MISE_DISABLE_TOOLS", $(if ($miseDisabled) { $miseDisabled } else { $null }), "User")
 Log "  mise: $($selectedMiseTools.Count) of $($allMiseTools.Count) tools" "Cyan"
 

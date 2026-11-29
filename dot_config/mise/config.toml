@@ -21,7 +21,6 @@ credential_command = "gh auth token"
 
 [tools]
 "npm:happy" = { version = "latest", allow_builds = ["happy"] }
-"npm:@earendil-works/pi-server" = "latest"
 "npm:@gsd-build/sdk" = { version = "latest", allow_low_downloads = true }
 "npm:@kaitranntt/ccs" = "latest"
 "npm:@playwright/cli" = "latest"
@@ -39,5 +38,4 @@ vercel = { version = "latest", allow_builds = ["esbuild"], trust_policy_excludes
 "pypi:serena-agent" = { version = "latest", uvx_args = "--python 3.13" }
 "pypi:trafilatura" = { version = "latest", uvx_args = "--python 3.14" }
 "pypi:wallapop-mcp" = { version = "latest", uvx_args = "--python 3.14" }
-bun = "latest"
 "npm:socket" = "latest"

@@ -2,6 +2,7 @@
 # Linux only: loaded by miserc.toml.tmpl, locked in mise.linux.lock; os = ["linux"] is a guard if another env loads it.
 # Windows installs these with scoop (packages/windows/scoop), so the two never
 # put the same command on PATH.
+bun = { version = "latest", os = ["linux"] }
 claude = { version = "latest", os = ["linux"] }
 codex = { version = "latest", os = ["linux"] }
 oh-my-pi = { version = "latest", rename_exe = "omp", os = ["linux"] }

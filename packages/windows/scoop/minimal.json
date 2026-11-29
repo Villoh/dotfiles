@@ -11,6 +11,10 @@
         {
             "Name": "nerd-fonts",
             "Source": "https://github.com/matthewjberger/scoop-nerd-fonts"
+        },
+        {
+            "Name": "versions",
+            "Source": "https://github.com/ScoopInstaller/Versions"
         }
     ],
     "apps": [
@@ -20,6 +24,8 @@
         { "Name": "starship",             "Source": "main"        },
         { "Name": "fastfetch",            "Source": "main"        },
         { "Name": "rustup",               "Source": "main"        },
+        { "Name": "nodejs24",             "Source": "versions"    },
+        { "Name": "uv",                   "Source": "main"        },
         { "Name": "mingw",                "Source": "main"        },
         { "Name": "nircmd",               "Source": "main"        },
         { "Name": "alacritty",            "Source": "extras"      },
