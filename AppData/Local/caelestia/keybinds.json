@@ -6,6 +6,7 @@
     { "base": "global:caelestia:nexus", "disabled": true },
     { "keys": "Super+Comma", "action": "ipc", "target": "aether", "function": "settings" },
     { "base": "global:caelestia:nexusAether", "disabled": true },
-    { "keys": "Super+Shift+Comma", "action": "ipc", "target": "nexus", "function": "open" }
+    { "keys": "Super+Shift+Comma", "action": "ipc", "target": "nexus", "function": "open" },
+    { "keys": "Super+Alt+Comma", "action": "ipc", "target": "aether", "function": "open", "args": ["overview"] }
   ]
 }
