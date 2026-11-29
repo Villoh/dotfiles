@@ -196,13 +196,14 @@ Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write 
 | `zed.json.in` | `%APPDATA%\Zed\themes\Aether.json` | Zed theme `Aether`, picked by the `windows` block of `settings.json` (`linux` keeps DankShell). Ignored by git and chezmoi: the folder is the Zed junction |
 | `nilesoft.nss.in` | `%LOCALAPPDATA%\aether-theme\nilesoft.nss` | Nilesoft Shell: `imports\theme.nss` (in Program Files) imports it; the deploy script seeds it with Vercel Geist |
 | `zapfast.json.in` | `%APPDATA%\paolino\zapfast\config\themes\Aether.json` | ZapFast: `AppData/Roaming/paolino/zapfast/config/modify_settings.json` selects it on every apply (only that key). Windows does not reload themes: `zapfast reload-themes` |
+| `yapfast.json.in` | `%LOCALAPPDATA%\aether-theme\yapfast.json` | Yapfast theme `Aether`: Aether's mod `mods/Yapfast.qml` runs `aether-theme/yapfast.ps1`, which merges it into `layout.json` and selects it. It waits for Yapfast to exit (closing to the tray is not exiting), so the colours show at its next start |
 
 Zen is themed by Aether itself (`"zen": true`: `chrome/aether-colours.css` in the default profile; restart Zen).
 herdr needs nothing: its theme is `terminal`, the terminal's palette.
 The Windows Terminal tab row is not part of the fragment (fragments cannot carry UI themes): the `Aether`
 theme in `settings.json` sets it to `terminalBackground`, so it follows the active scheme.
 
-The Yazi, pi, Meiro and ZapFast templates are ports of `dot_config/matugen/dms/templates/` (Linux). Aether has
+The Yazi, pi, Meiro, ZapFast and Yapfast templates are ports of `dot_config/matugen/dms/templates/` (Linux). Aether has
 only the current palette, so `.light`/`.dark` variants become the current colour, `is_dark_mode` blocks keep the
 dark branch, and matugen filters (`lighten`, `set_alpha`...) became the nearest Material tone. A change to a
 Linux template has to be ported by hand.

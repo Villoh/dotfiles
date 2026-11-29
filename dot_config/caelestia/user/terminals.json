@@ -28,7 +28,7 @@
     },
 
     "_templatesHelp": "Any other terminal or app: a file of yours with {{foreground}}, {{background}}, {{cursor}}, {{red}}, {{brightBlue}}, {{term4}}, {{m3primary}} ... and where to write it. ~ = your home, %APPDATA% / %LOCALAPPDATA% work too.",
-    "_dotfilesHelp": "Dotfiles: alacritty and windowsTerminal stay false because their configs are tracked in the repo (Aether would write into them). Templates write outside the repo: Alacritty imports aether-theme/alacritty.toml, Windows Terminal reads the scheme \"Aether\" from a fragment, btop's color_theme points at aether-theme/btop.theme. Yazi and pi keep the theme name DMS that their shared (Linux + Windows) configs select; ZapFast's theme is picked in its Theme picker as Aether.",
+    "_dotfilesHelp": "Dotfiles: alacritty and windowsTerminal stay false because their configs are tracked in the repo (Aether would write into them). Templates write outside the repo: Alacritty imports aether-theme/alacritty.toml, Windows Terminal reads the scheme \"Aether\" from a fragment, btop's color_theme points at aether-theme/btop.theme. Yazi and pi keep the theme name DMS that their shared (Linux + Windows) configs select; ZapFast's theme is picked in its Theme picker as Aether, and mods/Yapfast.qml merges Yapfast's into its layout.json.",
     "templates": [
         { "template": "~/.config/aether-theme/templates/alacritty.toml.in", "output": "%LOCALAPPDATA%/aether-theme/alacritty.toml" },
         { "template": "~/.config/aether-theme/templates/btop.theme.in", "output": "%LOCALAPPDATA%/aether-theme/btop.theme" },
@@ -38,6 +38,7 @@
         { "template": "~/.config/aether-theme/templates/pi.json.in", "output": "~/.pi/agent/themes/DMS.json" },
         { "template": "~/.config/aether-theme/templates/meiro.json.in", "output": "%APPDATA%/Meiro/colors.json" },
         { "template": "~/.config/aether-theme/templates/zapfast.json.in", "output": "%APPDATA%/paolino/zapfast/config/themes/Aether.json" },
+        { "template": "~/.config/aether-theme/templates/yapfast.json.in", "output": "%LOCALAPPDATA%/aether-theme/yapfast.json" },
         { "template": "~/.config/aether-theme/templates/zed.json.in", "output": "%APPDATA%/Zed/themes/Aether.json" },
         { "template": "~/.config/aether-theme/templates/nilesoft.nss.in", "output": "%LOCALAPPDATA%/aether-theme/nilesoft.nss" }
     ]

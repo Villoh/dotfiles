@@ -114,6 +114,7 @@ AppData/Local/pnpm/**{{ end }}
 packages/**
 program_files/**
 installer/**
+tests/**
 install.ps1
 install-gui.ps1
 install.sh
