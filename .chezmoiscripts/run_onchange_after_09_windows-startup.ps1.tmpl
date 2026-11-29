@@ -110,6 +110,18 @@ if (Test-Path "$pkgDir\system\startup.json") {
     }
 
     # -- Task Scheduler entries ---------------------------------------------------
+    $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
+        [Security.Principal.WindowsBuiltInRole]::Administrator)
+    $registerTask = {
+        param($name, $exe, $arguments, $runLevel, $user)
+        $ErrorActionPreference = 'Stop'
+        $action = @{ Execute = "`"$exe`"" }
+        if ($arguments) { $action.Argument = $arguments }   # -Argument rejects an empty string
+        Register-ScheduledTask -TaskName $name -Force -Action (New-ScheduledTaskAction @action) `
+            -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $user) `
+            -Principal (New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel $runLevel) `
+            -Settings (New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero)) | Out-Null
+    }
     foreach ($entry in $startup.scheduler) {
         $expanded = [System.Environment]::ExpandEnvironmentVariables($entry.path)
 
@@ -123,21 +135,23 @@ if (Test-Path "$pkgDir\system\startup.json") {
 
         if ($existing) {
             $currentExe = $existing.Actions[0].Execute.Trim('"')
-            $currentArgs = $existing.Actions[0].Arguments
-            $expectedArgs = if ($entry.args) { $entry.args } else { "" }
-            if ($currentExe -eq $expanded -and $currentArgs -eq $expectedArgs) {
+            # [string]: a task without arguments reports $null.
+            if ($currentExe -eq $expanded -and [string]$existing.Actions[0].Arguments -eq [string]$entry.args) {
                 LogSkip "scheduler: $($entry.name) (already registered)"
                 continue
             }
         }
 
         TryRun "scheduler: $($entry.name)" {
-            $action    = New-ScheduledTaskAction -Execute "`"$expanded`"" -Argument $(if ($entry.args) { $entry.args } else { "" })
-            $trigger   = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
-            $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel $runLevel
-            $settings  = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero)
-            Register-ScheduledTask -TaskName $entry.name -Action $action -Trigger $trigger `
-                -Principal $principal -Settings $settings -Force | Out-Null
+            $values = @($entry.name, $expanded, [string]$entry.args, $runLevel, $env:USERNAME)
+            if ($runLevel -ne "Highest" -or $isAdmin) { & $registerTask @values; return }
+            # Only an administrator can register a Highest task: do just that in an elevated process (UAC).
+            $quoted  = ($values | ForEach-Object { "'" + $_.Replace("'", "''") + "'" }) -join ' '
+            $command = "& {$registerTask} $quoted"
+            $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+            $process = Start-Process powershell.exe -Verb RunAs -WindowStyle Hidden -Wait -PassThru `
+                -ArgumentList "-NoProfile", "-EncodedCommand", $encoded
+            if ($process.ExitCode -ne 0) { throw "elevated registration exited with code $($process.ExitCode)" }
         }
     }
 
