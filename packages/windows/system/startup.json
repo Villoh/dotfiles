@@ -9,7 +9,7 @@
       "args": "/bye",
       "windowStyle": 7
     },
-    { "name": "Hex", "tool": "github:anomalyco/hex", "exe": "hex.exe" },
+    { "name": "Hex", "tool": "github:anomalyco/hex", "exe": "hex.exe", "args": "app --hidden" },
     { "name": "Yapfast", "tool": "github:yapfast/yapfast", "exe": "yapfast.exe", "args": "--background --theme-dev \"%LOCALAPPDATA%\\aether-theme\\yapfast\"" },
     { "name": "ZapFast", "tool": "github:crmne/zapfast", "exe": "zapfast.exe", "args": "--start-hidden" }
   ]
