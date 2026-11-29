@@ -282,3 +282,32 @@ url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/74957652
 checksum = "sha256:76f5deb277306dc6f1585186facc3e37ef6d9059f6883abc352f7a3ea83029a7"
 url = "https://github.com/yapfast/yapfast/releases/download/v0.4.1/Yapfast-0.4.1-windows-x64.zip"
 url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/749576528"
+
+[[tools."pypi:goopdl"]]
+version = "2.0.3"
+backend = "pypi:goopdl"
+
+[tools."pypi:goopdl".options]
+uvx_args = "--python 3.14"
+
+[[tools."pypi:holded-tt"]]
+version = "1.8.0"
+backend = "pypi:holded-tt"
+
+[tools."pypi:holded-tt".options]
+uvx_args = "--python 3.14"
+
+[[tools."pypi:masamune-tui"]]
+version = "1.1.3"
+backend = "pypi:masamune-tui"
+
+[tools."pypi:masamune-tui".options]
+uvx_args = "--python 3.14"
+
+[[tools."pypi:ytm-player"]]
+version = "2.3.0"
+backend = "pypi:ytm-player"
+
+[tools."pypi:ytm-player".options]
+extras = "discord"
+uvx_args = "--python 3.13"

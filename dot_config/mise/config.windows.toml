@@ -29,6 +29,12 @@
 "github:storytold/wordcraft" = { version = "latest", asset_pattern = "wordcraft-*-windows-x64-portable.zip", os = ["windows"] }
 "github:storytold/filmcraft" = { version = "latest", asset_pattern = "filmcraft-*-windows-x64-portable.zip", os = ["windows"] }
 "github:storytold/soundcraft" = { version = "latest", asset_pattern = "soundcraft-*-windows-x64-portable.zip", os = ["windows"] }
+# PyPI tools that NixOS provides on Linux. Python 3.13: wheels for every dependency on Windows.
+# ytm-player also needs libmpv-2.dll, which scoop's mpv does not ship (see docs/windows/windows.md).
+"pypi:ytm-player" = { version = "latest", extras = "discord", uvx_args = "--python 3.13", os = ["windows"] }
+"pypi:goopdl" = { version = "latest", uvx_args = "--python 3.14", os = ["windows"] }
+"pypi:holded-tt" = { version = "latest", uvx_args = "--python 3.14", os = ["windows"] }
+"pypi:masamune-tui" = { version = "latest", uvx_args = "--python 3.14", os = ["windows"] }
 # Former `cargo` inventory: my fork of agynio/pexels-cli (crate and binary `pexels`),
 # built from git with cargo from rustup (scoop).
 "cargo:https://github.com/Villoh/pexels-cli" = { version = "branch:main", os = ["windows"] }

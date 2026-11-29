@@ -103,6 +103,9 @@ Windows reads two chezmoi-managed files:
   `mise.windows.lock` and `mise.linux.lock`. A machine only rewrites the
   shared lock and its own, so Windows and Linux never conflict on the rest.
 
+`pypi:ytm-player` needs `libmpv-2.dll`, which scoop's `mpv` does not ship: take it from an `mpv-dev` archive and
+put it in `~/scoop/apps/mpv/current` (or any directory on `PATH`); `ytm doctor` checks it.
+
 Settings in `config.toml` use `locked = true`: after adding a tool run
 `mise lock --global` on Windows to record it (on Linux the same, for the
 shared lock keep `--platform linux-x64,windows-x64`). Restore with:
