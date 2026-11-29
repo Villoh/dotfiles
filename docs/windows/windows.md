@@ -158,13 +158,13 @@ Not tracked: `~/.config/caelestia/<part>.json` (Aether regenerates them from `sh
 
 | Mode | Runs | Config |
 |------|------|--------|
-| `full` (default) | Aether's shell, which starts AetherWM | `hyprland.conf` |
+| `full` (default) | AetherWM, then Aether's shell | `hyprland.conf` |
 | `tiling` | AetherWM alone, with the Windows taskbar and Start menu | `hypr/tiling.conf`: `hyprland.conf` plus lock on `Super+Shift+L` |
 
 - Switching closes one and starts the other; the mode is saved per machine in `%LOCALAPPDATA%\dotfiles-desktop\mode`.
-- The logon entry `Desktop.lnk` (Startup folder) starts the saved mode. `run_onchange_after_11_windows-desktop`
-  registers it (modules `aether` and `startup`) and removes Aether's `Run\Caelestia`; do not turn "Start with
-  Windows" back on in Aether's settings.
+- The logon task `Desktop` starts the saved mode. `run_onchange_after_11_windows-desktop` registers it (modules
+  `aether` and `startup`, one UAC prompt) and removes Aether's `Run\Caelestia`; do not turn "Start with Windows"
+  back on in Aether's settings. A Startup folder shortcut would run 40 s later, after every `Run` program.
 - Both modes need Aether installed with AetherWM. In `tiling` mode there is no wallpaper colouring: apps keep the
   last colours.
 
