@@ -79,7 +79,7 @@ implementation progress.
 
 - [x] **Warp** — no custom theme; the Kanagawa Dragon one was removed (Matugen later).
 - [x] **Aether** — the Windows desktop shell colours itself (dynamic scheme from the wallpaper), so GlazeWM, YASB, Rainmeter, Flow Launcher, Ditto, SecureUxTheme, the accent palette and the Kanagawa cursors were removed; see `docs/windows/windows.md`.
-- [x] **Nilesoft Shell** — context-menu theme uses Vercel Geist until Matugen colours the desktop.
+- [x] **Nilesoft Shell** — context-menu theme follows Aether (Vercel Geist until it writes).
 - [x] **Stylus** — 134 browser userstyles migrated to a shared Kanagawa Dragon LESS/CSS palette.
 - [ ] Confirm whether legacy Hyprlock theme tree is still deployed.
 
@@ -131,7 +131,7 @@ configuration. Do not create replacements for them.
 | --- | --- | --- | --- |
 | Windows Terminal | `AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json` | Default scheme `Aether` (fragment); UI theme `Aether` follows the terminal background; admin profile keeps `Vercel Geist` | Validate visually |
 | Warp | `AppData/Roaming/warp/Warp/data/themes/` | Only the legacy Catppuccin and `purpulish` themes remain | Pick a Warp theme by hand; Matugen later |
-| Nilesoft Shell | `program_files/nilesoft/imports/theme.nss` | Active `modern` context-menu theme uses Vercel Geist colors | Reload Nilesoft Shell and validate context menus visually |
+| Nilesoft Shell | `dot_config/aether-theme/templates/nilesoft.nss.in`; `program_files/nilesoft/theme-vercel-geist.nss` | `modern` context-menu theme in Aether's colours, seeded with Vercel Geist | Reload Nilesoft Shell and validate context menus visually |
 | Alacritty | `dot_config/alacritty/alacritty.toml` | Imports the local Vercel Geist palette through the Windows deployment path | Validate deployed path and retire old Catppuccin file later |
 | PowerShell module | `Documents/PowerShell/Modules/Catppuccin/` | Palette helper module present; no tracked callers found | Verify installed usage; likely cleanup candidate |
 

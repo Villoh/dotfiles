@@ -153,6 +153,7 @@ Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write 
 | `pi.json.in` | `~\.pi\agent\themes\DMS.json` | pi theme `DMS` (`settings.json`, shared with Linux) |
 | `meiro.json.in` | `%APPDATA%\Meiro\colors.json` | Meiro (reloads live; light and dark get the same colours) |
 | `zed.json.in` | `%APPDATA%\Zed\themes\Aether.json` | Zed theme `Aether`, picked by the `windows` block of `settings.json` (`linux` keeps DankShell). Ignored by git and chezmoi: the folder is the Zed junction |
+| `nilesoft.nss.in` | `%LOCALAPPDATA%\aether-theme\nilesoft.nss` | Nilesoft Shell: `imports\theme.nss` (in Program Files) imports it; the deploy script seeds it with Vercel Geist |
 | `zapfast.json.in` | `%APPDATA%\paolino\zapfast\config\themes\Aether.json` | ZapFast: pick `Aether` in Settings, Appearance. Windows does not reload themes: `zapfast reload-themes` |
 
 Zen is themed by Aether itself (`"zen": true`: `chrome/aether-colours.css` in the default profile; restart Zen).
@@ -169,10 +170,9 @@ Linux template has to be ported by hand.
   `term0`..`term15`) or a terminal colour (`foreground`, `background`, `cursor`, `red`, `brightBlue`...),
   which follows the overrides in `terminals.json` (`colours`, `templatesColours`). An unknown name is left as is.
 - No fallback: until Aether writes, Alacritty shows Vercel Geist, btop its default theme and Windows
-  Terminal its default scheme.
+  Terminal its default scheme. Nilesoft is the exception: its file is seeded with Vercel Geist.
 - A new app: add `templates/<file>.in` and an entry to `templates` in `terminals.json`, and point the app
-  at an output outside the repo. Starship and fastfetch need the whole file generated; Nilesoft lives in
-  Program Files.
+  at an output outside the repo. Starship and fastfetch need the whole file generated.
 - Other shells: `scheme.json` is Caelestia's, so it matches Caelestia, end4 and DMS. noctalia and serp
   colour themselves.
 

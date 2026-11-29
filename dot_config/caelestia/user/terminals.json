@@ -38,6 +38,7 @@
         { "template": "~/.config/aether-theme/templates/pi.json.in", "output": "~/.pi/agent/themes/DMS.json" },
         { "template": "~/.config/aether-theme/templates/meiro.json.in", "output": "%APPDATA%/Meiro/colors.json" },
         { "template": "~/.config/aether-theme/templates/zapfast.json.in", "output": "%APPDATA%/paolino/zapfast/config/themes/Aether.json" },
-        { "template": "~/.config/aether-theme/templates/zed.json.in", "output": "%APPDATA%/Zed/themes/Aether.json" }
+        { "template": "~/.config/aether-theme/templates/zed.json.in", "output": "%APPDATA%/Zed/themes/Aether.json" },
+        { "template": "~/.config/aether-theme/templates/nilesoft.nss.in", "output": "%LOCALAPPDATA%/aether-theme/nilesoft.nss" }
     ]
 }

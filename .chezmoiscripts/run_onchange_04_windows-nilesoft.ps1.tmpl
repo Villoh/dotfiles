@@ -3,9 +3,17 @@
 {{ range (glob "program_files/nilesoft/imports/*.nss") -}}
 # {{ . }} {{ include . | sha256sum }}
 {{ end -}}
+# theme-vercel-geist.nss {{ include "program_files/nilesoft/theme-vercel-geist.nss" | sha256sum }}
 $chezmoisrc = ("{{ .chezmoi.sourceDir }}").Replace('/', '\')
 $logFile    = "$env:TEMP\chezmoi-nilesoft-$(Get-Date -Format 'yyyyMMdd-HHmmss').log"
 $tmpScript  = "$env:TEMP\chezmoi-nilesoft.ps1"
+
+# imports\theme.nss imports this file; Aether rewrites it, so it is only seeded when missing.
+$theme = "$env:LOCALAPPDATA\aether-theme\nilesoft.nss"
+if (-not (Test-Path $theme)) {
+    New-Item -ItemType Directory -Force -Path (Split-Path $theme) | Out-Null
+    Copy-Item "$chezmoisrc\program_files\nilesoft\theme-vercel-geist.nss" $theme
+}
 
 # Copying into Program Files needs elevation, so the copy runs in an elevated child and logs to a file.
 @"

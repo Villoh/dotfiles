@@ -1,0 +1,80 @@
+// Written by Aether (templates in ~/.config/caelestia/user/terminals.json) from your colours. Do not edit: edit templates/nilesoft.nss.in.
+theme
+{
+	name = "modern"
+
+	view = view.small
+
+	background
+	{
+		color = {{surfaceContainer}}
+		opacity = 100
+		// effect = 2
+	}
+
+	item
+	{
+		opacity = 100
+
+		prefix = 1
+
+		text
+		{
+			normal = {{onSurface}}
+			select = {{onSurface}}
+			normal-disabled = {{outline}}
+			select-disabled = {{outline}}
+		}
+
+		back
+		{
+			select = {{surfaceContainerHighest}}
+			select-disabled = {{surfaceContainer}}
+		}
+	}
+
+	// font
+	// {
+	// 	size = 14
+	// 	name = "Segoe UI Variable Text"
+	// 	weight = 2
+	// 	italic = 0
+	// }
+
+	border
+	{
+		enabled = true
+		size = 1
+		color = {{primary}}
+		opacity = 100
+		radius = 2
+	}
+
+	shadow
+	{
+		enabled = true
+		size = 5
+		opacity = 5
+		color = {{shadow}}
+	}
+
+	separator
+	{
+		size = 1
+		color = {{outlineVariant}}
+	}
+
+	symbol
+	{
+		normal = {{primary}}
+		select = {{tertiary}}
+		normal-disabled = {{outline}}
+		select-disabled = {{outline}}
+	}
+
+	image
+	{
+		enabled = true
+		color = [{{onSurface}}, {{primary}}, {{surfaceContainer}}]
+	}
+}
