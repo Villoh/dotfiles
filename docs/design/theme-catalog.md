@@ -96,7 +96,7 @@ implementation progress.
 
 | Application | Files | Current state | Migration work |
 | --- | --- | --- | --- |
-| Zed | `dot_config/zed/settings.json` | Dark theme `Kanagawa Dragon`; icons use `Zed (Default)` | Validate visually in Zed |
+| Zed | `dot_config/zed/settings.json` | Per-OS theme: `Aether` on Windows, `DankShell Dark`/`Light` on Linux; icons `Soft Charmed Icons` | Validate visually in Zed |
 | WezTerm | `dot_config/wezterm/wezterm.lua` | Migrated to inline Kanagawa Dragon scheme and tab palette | Validate visually; no Catppuccin dependency remains |
 | Alacritty | `dot_config/alacritty/alacritty.toml`; `dot_config/alacritty/vercel-geist.toml` | Imports the local Vercel Geist file | Validate Windows deployment path; retire old Catppuccin file later |
 | btop | `dot_config/btop/btop.conf`; `dot_config/btop/themes/vercel_geist.theme` | Active theme `vercel_geist`; legacy bundled themes retained temporarily | Validate visually; replace with a Matugen theme later |
@@ -129,7 +129,7 @@ configuration. Do not create replacements for them.
 
 | Application/system | Files | Current state | Migration work |
 | --- | --- | --- | --- |
-| Windows Terminal | `AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json` | Only the `Vercel Geist` scheme and UI theme remain (default and admin profile) | Validate visually; replace with a Matugen scheme later |
+| Windows Terminal | `AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json` | Default scheme `Aether` (fragment); UI theme `Aether` follows the terminal background; admin profile keeps `Vercel Geist` | Validate visually |
 | Warp | `AppData/Roaming/warp/Warp/data/themes/` | Only the legacy Catppuccin and `purpulish` themes remain | Pick a Warp theme by hand; Matugen later |
 | Nilesoft Shell | `program_files/nilesoft/imports/theme.nss` | Active `modern` context-menu theme uses Vercel Geist colors | Reload Nilesoft Shell and validate context menus visually |
 | Alacritty | `dot_config/alacritty/alacritty.toml` | Imports the local Vercel Geist palette through the Windows deployment path | Validate deployed path and retire old Catppuccin file later |

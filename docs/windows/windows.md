@@ -152,10 +152,13 @@ Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write 
 | `yazi-flavor.toml.in`, `yazi-tmtheme.xml.in` | `%APPDATA%\yazi\config\flavors\DMS.yazi\` | Yazi flavor `DMS` (`theme.toml`, shared with Linux). The folder is the yazi junction, so it is in `.gitignore` and `.chezmoiignore` |
 | `pi.json.in` | `~\.pi\agent\themes\DMS.json` | pi theme `DMS` (`settings.json`, shared with Linux) |
 | `meiro.json.in` | `%APPDATA%\Meiro\colors.json` | Meiro (reloads live; light and dark get the same colours) |
+| `zed.json.in` | `%APPDATA%\Zed\themes\Aether.json` | Zed theme `Aether`, picked by the `windows` block of `settings.json` (`linux` keeps DankShell). Ignored by git and chezmoi: the folder is the Zed junction |
 | `zapfast.json.in` | `%APPDATA%\paolino\zapfast\config\themes\Aether.json` | ZapFast: pick `Aether` in Settings, Appearance. Windows does not reload themes: `zapfast reload-themes` |
 
 Zen is themed by Aether itself (`"zen": true`: `chrome/aether-colours.css` in the default profile; restart Zen).
 herdr needs nothing: its theme is `terminal`, the terminal's palette.
+The Windows Terminal tab row is not part of the fragment (fragments cannot carry UI themes): the `Aether`
+theme in `settings.json` sets it to `terminalBackground`, so it follows the active scheme.
 
 The Yazi, pi, Meiro and ZapFast templates are ports of `dot_config/matugen/dms/templates/` (Linux). Aether has
 only the current palette, so `.light`/`.dark` variants become the current colour, `is_dark_mode` blocks keep the

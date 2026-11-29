@@ -35,10 +35,17 @@
     "light": "Zed (Default)",
     "dark": "Soft Charmed Icons"
   },
-  "theme": {
-    "mode": "dark",
-    "light": "{{ if eq .chezmoi.os "windows" }}Kanagawa Lotus{{ else }}DankShell Light{{ end }}",
-    "dark": "{{ if eq .chezmoi.os "windows" }}Kanagawa Dragon{{ else }}DankShell Dark{{ end }}"
+  // The theme comes from the desktop shell, so each OS has its own (Zed per-platform overrides).
+  "linux": {
+    "theme": {
+      "mode": "dark",
+      "light": "DankShell Light",
+      "dark": "DankShell Dark"
+    }
+  },
+  // Written by Aether to themes/Aether.json (dot_config/aether-theme/templates/zed.json.in).
+  "windows": {
+    "theme": "Aether"
   },
   "theme_overrides": {
     "Aura Dark": {

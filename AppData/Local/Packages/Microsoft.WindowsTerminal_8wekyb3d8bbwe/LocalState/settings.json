@@ -333,22 +333,22 @@
         }
     ],
     "showTabsInTitlebar": true,
-    "theme": "Vercel Geist",
+    "theme": "Aether",
     "themes":
     [
         {
-            "name": "Vercel Geist",
+            "name": "Aether",
             "tab":
             {
-                "background": "#1A1A1AFF",
+                "background": "#80808040",
                 "iconStyle": "default",
                 "showCloseButton": "always",
                 "unfocusedBackground": null
             },
             "tabRow":
             {
-                "background": "#292929FF",
-                "unfocusedBackground": "#0A0A0AFF"
+                "background": "terminalBackground",
+                "unfocusedBackground": "terminalBackground"
             },
             "window":
             {
