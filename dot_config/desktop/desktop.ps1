@@ -7,10 +7,12 @@
 #   desktop.ps1 full|tiling     switch now and at the next logon
 #   desktop.ps1 start           start the saved mode (the logon task runs this)
 #   desktop.ps1 register        own the logon task, asks for UAC (replaces Aether's "Start with Windows")
+#   desktop.ps1 defender-on     opt in: Defender stops scanning what the shell opens (loads in 6 s, not 30); UAC
+#   desktop.ps1 defender-off    scan it again; UAC
 #
 # Both modes need Aether installed: its setup builds AetherWM. Windows PowerShell 5.1 and PowerShell 7.
 param(
-    [ValidateSet('status', 'full', 'tiling', 'start', 'register')]
+    [ValidateSet('status', 'full', 'tiling', 'start', 'register', 'defender-on', 'defender-off')]
     [string]$Command = 'status'
 )
 
@@ -181,7 +183,21 @@ function Register-Logon {
     Write-Host "Logon task: $task"
 }
 
+# Defender scans every file the shell opens, which makes it load in about 30 s instead of 6. Excluding its process
+# only (no folder) is enough; files other programs open are still scanned. Opt-in: it lowers protection.
+function Set-DefenderExclusion([string]$Verb) {
+    $process = "$aetherDir\qs\qsw.exe".Replace("'", "''")
+    $command = "`$ErrorActionPreference = 'Stop'; $Verb-MpPreference -ExclusionProcess '$process'"
+    $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+    $elevated = Start-Process powershell.exe -Verb RunAs -WindowStyle Hidden -Wait -PassThru `
+        -ArgumentList '-NoProfile', '-EncodedCommand', $encoded
+    if ($elevated.ExitCode -ne 0) { throw "Defender was not changed (exit code $($elevated.ExitCode))" }
+    Write-Host "Defender exclusion of qsw.exe: $Verb done"
+}
+
 switch ($Command) {
+    'defender-on' { Assert-Installed 'full'; Set-DefenderExclusion 'Add' }
+    'defender-off' { Set-DefenderExclusion 'Remove' }
     'status' {
         Write-Host "Mode:      $(Get-Mode)"
         foreach ($name in 'Caelestia', 'aetherwm') {
