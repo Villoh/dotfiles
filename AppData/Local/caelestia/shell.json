@@ -1,5 +1,8 @@
 {
     "background": {
         "wallpaperEnabled": true
+    },
+    "border": {
+        "rounding": 12
     }
 }
