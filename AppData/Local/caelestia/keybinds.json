@@ -2,6 +2,10 @@
   "extends": "defaults",
   "binds": [
     { "base": "global:caelestia:dashboard", "disabled": true },
-    { "keys": "Super+A", "action": "ipc", "target": "aether", "function": "dash", "args": ["home"] }
+    { "keys": "Super+A", "action": "ipc", "target": "aether", "function": "dash", "args": ["home"] },
+    { "base": "global:caelestia:nexus", "disabled": true },
+    { "keys": "Super+Comma", "action": "ipc", "target": "aether", "function": "settings" },
+    { "base": "global:caelestia:nexusAether", "disabled": true },
+    { "keys": "Super+Shift+Comma", "action": "ipc", "target": "nexus", "function": "open" }
   ]
 }
