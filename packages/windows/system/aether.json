@@ -1,6 +1,6 @@
 {
-  "version": "v2.2.0",
-  "url": "https://github.com/crszy/aether/releases/download/v2.2.0/AetherSetup.exe",
-  "sha256": "4b75c1e77d3c81bd237151c9ff5a53b2a3e8ed8d4ee9aa78e024641167a3ea95",
+  "version": "v2.3.1.1",
+  "url": "https://github.com/Villoh/Aether/releases/download/v2.3.1.1/AetherSetup.exe",
+  "sha256": "5617ad483d18b7d2a4796022abd7c91dd9635fbf805671d0397ef5071490622d",
   "installedExe": "%LOCALAPPDATA%\\Programs\\Aether Shell\\Caelestia.exe"
 }

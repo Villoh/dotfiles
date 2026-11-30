@@ -1,8 +1,8 @@
 <div align="center">
   <a href="https://duxlabs.dev/"><img src=".github/assets/dux-shell.svg" height="100" alt="Dux Shell logo"/></a>&ensp;&ensp;
-  <a href="https://github.com/crszy/aether"><img src=".github/assets/aether.png" height="100" alt="Aether logo"/></a>
+  <a href="https://github.com/Villoh/Aether"><img src=".github/assets/aether.png" height="100" alt="Aether logo"/></a>
   <h1>dotfiles</h1>
-  <p>Personal dotfiles for <strong>Linux</strong> (<a href="https://nixos.org/">NixOS</a> + <a href="https://duxlabs.dev/">Dux Shell</a> (<a href="https://danklinux.com/">Dank Material Shell</a>) + <a href="https://hypr.land/">Hyprland</a>) and <strong>Windows</strong> (<a href="https://atlasos.net/">AtlasOS</a> + <a href="https://github.com/crszy/aether">Aether</a>, the Caelestia shell for Windows), managed with <a href="https://www.chezmoi.io/">chezmoi</a>. Linux uses the Kanagawa Dragon theme.</p>
+  <p>Personal dotfiles for <strong>Linux</strong> (<a href="https://nixos.org/">NixOS</a> + <a href="https://duxlabs.dev/">Dux Shell</a> (<a href="https://danklinux.com/">Dank Material Shell</a>) + <a href="https://hypr.land/">Hyprland</a>) and <strong>Windows</strong> (<a href="https://atlasos.net/">AtlasOS</a> + <a href="https://github.com/Villoh/Aether">Aether</a>, the Caelestia shell for Windows), managed with <a href="https://www.chezmoi.io/">chezmoi</a>. Linux uses the Kanagawa Dragon theme.</p>
   <p>
     <a href="https://github.com/Villoh/dotfiles/commits/main"><img alt="Last Commit" src="https://img.shields.io/github/last-commit/Villoh/dotfiles?style=for-the-badge&logo=github&logoColor=C5C9C5&label=Last%20Commit&labelColor=1D1C19&color=8992A7"/></a>&nbsp;&nbsp;
     <a href="https://github.com/Villoh/dotfiles"><img src="https://img.shields.io/github/repo-size/Villoh/dotfiles?style=for-the-badge&logo=files&logoColor=C5C9C5&label=Size&labelColor=1D1C19&color=C4B28A" alt="Repo Size"/></a>&nbsp;&nbsp;
@@ -45,7 +45,7 @@
 
 | Category | Tool | Config |
 | ---------- | ------ | -------- |
-| Desktop Shell | [Aether](https://github.com/crszy/aether) (Caelestia on Quickshell) | [⚙️](packages/windows/system/aether.json) |
+| Desktop Shell | [Aether](https://github.com/Villoh/Aether) (Caelestia on Quickshell) | [⚙️](packages/windows/system/aether.json) |
 | Window Manager | AetherWM (Hyprland-compatible) | [⚙️](dot_config/hypr/) |
 | Shell | PowerShell 7 | [⚙️](Documents/PowerShell/) |
 | Prompt | [Starship](https://starship.rs/) · [Oh My Posh](https://ohmyposh.dev/) | [⚙️](dot_config/starship.toml) · [⚙️](dot_config/ohmyposh/) |
@@ -117,7 +117,7 @@ curl -fsSL https://raw.githubusercontent.com/Villoh/dotfiles/main/install-gui.sh
 
 ## Credits
 
-The Windows desktop is [Aether](https://github.com/crszy/aether) (Caelestia on Quickshell, with AetherWM), a port of [Caelestia](https://github.com/caelestia-dots/shell). The header logos are Dux Shell's and Aether's own.
+The Windows desktop is [Aether](https://github.com/Villoh/Aether) (Caelestia on Quickshell, with AetherWM), a port of [Caelestia](https://github.com/caelestia-dots/shell). The header logos are Dux Shell's and Aether's own.
 
 The PowerShell profile comes from [Villoh/powershell-profile](https://github.com/Villoh/powershell-profile), a fork of
 [ChrisTitusTech/powershell-profile](https://github.com/ChrisTitusTech/powershell-profile).
