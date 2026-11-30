@@ -1,8 +1,8 @@
-# Server-side filter for hi@mikelvillota.com on Purelymail (ManageSieve).
+# Server-side filter for <your purelymail address> on Purelymail (ManageSieve).
 # Source of truth lives here. Deploy (password = gpg file, never on the CLI):
 #   gpg -dq ~/.config/mail/purelymail.asc | nix shell nixpkgs#sieve-connect -c \
 #     sieve-connect --server mailserver.purelymail.com --port 4190 \
-#       --user hi@mikelvillota.com --passwordfd 0 \
+#       --user <your purelymail address> --passwordfd 0 \
 #       --upload --localsieve ~/.config/sieve/purelymail.sieve --remotesieve github
 #   (same command with --activate --remotesieve github to switch it on)
 #

@@ -15,6 +15,24 @@
 {{- $minimalOff := list "ai_agents" "mail" "nchat" "freetube" "concord" "nilesoft" "warp" "startup" -}}
 {{- $active := concat $common (ternary $windowsOnly $linuxOnly $isWindows) -}}
 {{- $inactive := ternary $linuxOnly $windowsOnly $isWindows -}}
+{{- /* mail is decided here, not in the loop below, because its accounts are asked only when it is on */ -}}
+{{- $mailOn := false -}}
+{{- if not $isWindows -}}
+{{- if eq $profile "full" -}}
+{{- $mailOn = true -}}
+{{- else if eq $profile "custom" -}}
+{{- $mailDefault := true -}}
+{{- if hasKey . "enable_mail" }}{{ $mailDefault = .enable_mail }}{{ end -}}
+{{- $mailOn = promptBool "Enable mail" $mailDefault -}}
+{{- end -}}
+{{- end -}}
+{{- /* Typed here, kept in ~/.config/chezmoi/chezmoi.toml: the addresses never go in the repo */ -}}
+{{- $mailGmail := "" -}}
+{{- $mailAccounts := "" -}}
+{{- if $mailOn -}}
+{{- $mailGmail = promptStringOnce . "mail_gmail" "Gmail address (empty: none)" "" -}}
+{{- $mailAccounts = promptStringOnce . "mail_accounts" "Other accounts as name:email:Display name (several: separate with commas; empty: none)" "" -}}
+{{- end -}}
 encryption = "gpg"
 mode = "symlink"
 
@@ -37,6 +55,12 @@ mode = "symlink"
 [data]
     isWindows = {{ $isWindows }}
     install_profile = {{ $profile | quote }}
+{{- if $mailOn }}
+
+    # ── Mail accounts (typed at init; edit here to change them) ──────────────
+    mail_gmail = {{ $mailGmail | quote }}
+    mail_accounts = {{ $mailAccounts | quote }}
+{{- end }}
 
     # ── Owner-only — do NOT enable unless you are Villoh ─────────────────────
     enable_secrets = {{ promptBool "Enable personal secrets (owner only — requires Bitwarden)" false }}
@@ -50,7 +74,7 @@ mode = "symlink"
 {{- else if eq $profile "custom" }}
 {{- $default := true }}
 {{- if hasKey $ $key }}{{ $default = get $ $key }}{{ end }}
-{{- $val = promptBool (printf "Enable %s" .) $default }}
+{{- if eq . "mail" }}{{ $val = $mailOn }}{{ else }}{{ $val = promptBool (printf "Enable %s" .) $default }}{{ end }}
 {{- end }}
     {{ $key }} = {{ $val }}
 {{- end }}

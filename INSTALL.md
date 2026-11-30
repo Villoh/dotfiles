@@ -266,7 +266,10 @@ before `chezmoi apply` to change one without re-running init. The Windows deskto
 `enable_package_managers` covers the bun, uv and pnpm configs, and `enable_tmux` includes workmux.
 btop, fastfetch, starship and alacritty are Windows modules: NixOS/Home Manager owns their Linux
 configs. On Linux, `enable_mail` covers the mail clients (himalaya, meli) and the sieve filters;
-minimal turns it off.
+minimal turns it off. The addresses are not in the repo: with mail on, `chezmoi init` asks for the Gmail
+address and for the other accounts as `name:email:Display name`, comma separated (`name` picks the
+password file `~/.config/mail/<name>.asc`), and keeps them in `~/.config/chezmoi/chezmoi.toml`
+(`mail_gmail`, `mail_accounts`). An empty answer leaves that account out.
 Re-running `chezmoi init` keeps the stored profile; to pick another, edit `install_profile`.
 
 The shell, PowerShell profile and functions, mise, GnuPG and SSH have no toggle: the rest of

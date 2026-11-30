@@ -1,19 +1,27 @@
 # Himalaya CLI + himalaya-tui share this file.
+# The addresses are not in the repo: `chezmoi init` asks for them and keeps them in
+# ~/.config/chezmoi/chezmoi.toml (mail_gmail, mail_accounts). An empty answer leaves that account out.
 # Passwords are gpg-encrypted in ~/.config/mail/ (created by hand, NOT tracked
 # by chezmoi); gpg-agent caches the passphrase, so you are only prompted once
 # per agent session. Password file = ~/.config/mail/<file>.asc
+{{- $gmail := index . "mail_gmail" | default "" }}
 {{- $gmailPass := printf "%s/.config/mail/gmail.asc" .chezmoi.homeDir }}
-{{- $purelymail := list
-      (dict "name" "purelymail" "email" "hi@mikelvillota.com"    "display" "Mikel Villota")
-      (dict "name" "bh-info"    "email" "info@beyondhumane.com"  "display" "Beyond Humane")
-      (dict "name" "bh-admin"   "email" "admin@beyondhumane.com" "display" "Beyond Humane")
-      (dict "name" "bh-mikel"   "email" "mikel@beyondhumane.com" "display" "Mikel Villota") }}
+{{- /* mail_accounts = "name:email:Display name,name:email:Display name"; name picks the password file */ -}}
+{{- $accounts := list }}
+{{- range splitList "," (index . "mail_accounts" | default "") }}
+{{- $p := splitList ":" (trim .) }}
+{{- if ge (len $p) 2 }}
+{{- $display := index $p 1 }}
+{{- if ge (len $p) 3 }}{{ $display = index $p 2 }}{{ end }}
+{{- $accounts = append $accounts (dict "name" (index $p 0) "email" (index $p 1) "display" $display) }}
+{{- end }}
+{{- end }}
 
 display-name = "Mikel Villota"
-
+{{ if $gmail }}
 [accounts.gmail]
 default = true
-email = "mikelvillotatic@gmail.com"
+email = "{{ $gmail }}"
 
 # Gmail files sent mail by itself, so message.send.save-copy stays unset.
 mailbox.alias.inbox = "INBOX"
@@ -22,17 +30,21 @@ mailbox.alias.drafts = "[Gmail]/Drafts"
 mailbox.alias.trash = "[Gmail]/Trash"
 
 imap.server = "imaps://imap.gmail.com:993"
-imap.sasl.plain.username = "mikelvillotatic@gmail.com"
+imap.sasl.plain.username = "{{ $gmail }}"
 imap.sasl.plain.password.command = "gpg --quiet --decrypt {{ $gmailPass }}"
 
 smtp.server = "smtps://smtp.gmail.com:465"
-smtp.sasl.plain.username = "mikelvillotatic@gmail.com"
+smtp.sasl.plain.username = "{{ $gmail }}"
 smtp.sasl.plain.password.command = "gpg --quiet --decrypt {{ $gmailPass }}"
-{{ range $purelymail }}
-{{- $pass := printf "%s/.config/mail/%s.asc" $.chezmoi.homeDir .name }}
-[accounts.{{ .name }}]
-email = "{{ .email }}"
-display-name = "{{ .display }}"
+{{ end }}
+{{- range $i, $a := $accounts }}
+{{- $pass := printf "%s/.config/mail/%s.asc" $.chezmoi.homeDir $a.name }}
+[accounts.{{ $a.name }}]
+{{- if and (not $gmail) (eq $i 0) }}
+default = true
+{{- end }}
+email = "{{ $a.email }}"
+display-name = "{{ $a.display }}"
 
 # Purelymail does not file sent mail itself: keep a copy in Sent.
 message.send.save-copy = "sent"
@@ -40,10 +52,10 @@ mailbox.alias.inbox = "INBOX"
 mailbox.alias.sent = "Sent"
 
 imap.server = "imaps://imap.purelymail.com:993"
-imap.sasl.plain.username = "{{ .email }}"
+imap.sasl.plain.username = "{{ $a.email }}"
 imap.sasl.plain.password.command = "gpg --quiet --decrypt {{ $pass }}"
 
 smtp.server = "smtps://smtp.purelymail.com:465"
-smtp.sasl.plain.username = "{{ .email }}"
+smtp.sasl.plain.username = "{{ $a.email }}"
 smtp.sasl.plain.password.command = "gpg --quiet --decrypt {{ $pass }}"
 {{ end }}
