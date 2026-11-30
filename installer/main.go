@@ -766,7 +766,9 @@ func (a *app) packagesView(c *ui.Context) {
 					p.off[id] = !on
 				}
 			}
-			if len(shown) == 0 {
+			if len(a.items(a.pkgTab)) == 0 {
+				a.muted(c, "The "+a.variant()+" profile offers none.")
+			} else if len(shown) == 0 {
 				a.muted(c, "No packages match.")
 			}
 		})

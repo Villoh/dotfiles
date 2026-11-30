@@ -50,7 +50,7 @@ func TestLoadRepo(t *testing.T) {
 }
 
 // mise: full is every tool for Windows (os-less or os = ["windows"]); minimal
-// only the desktop apps, those with a Start Menu shortcut.
+// offers none, since they are personal apps and CLIs.
 func TestMiseTools(t *testing.T) {
 	r, err := loadRepo("..", "windows")
 	if err != nil {
@@ -67,8 +67,8 @@ func TestMiseTools(t *testing.T) {
 			t.Errorf("mise full has the Linux-only %s", tool)
 		}
 	}
-	if !slices.Contains(minimal, "github:ViceVerse-cz/Serein") || slices.Contains(minimal, "npm:tokscale") || len(minimal) >= len(full) {
-		t.Errorf("mise minimal %v", minimal)
+	if len(minimal) != 0 {
+		t.Errorf("mise minimal must offer none, got %v", minimal)
 	}
 }
 

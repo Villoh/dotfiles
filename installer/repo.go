@@ -24,7 +24,7 @@ type repoInfo struct {
 
 	Winget   map[string][]string // "minimal"/"full" -> winget package IDs
 	Scoop    map[string][]string // "minimal"/"full" -> scoop app names
-	Mise     map[string][]string // "minimal"/"full" -> mise tools that run on Windows
+	Mise     map[string][]string // "full" -> mise tools that run on Windows; "minimal" has none
 	Elevated []string            // winget IDs installed elevated
 }
 
@@ -111,9 +111,7 @@ func loadRepo(src, goos string) (repoInfo, error) {
 	if r.Mise["full"], err = miseTools(filepath.Join(src, "dot_config", "mise", "config.toml"), filepath.Join(src, "dot_config", "mise", "config.windows.toml")); err != nil {
 		return r, err
 	}
-	if r.Mise["minimal"], err = desktopTools(filepath.Join(pkg, "system", "shortcuts.json"), r.Mise["full"]); err != nil {
-		return r, err
-	}
+	// minimal installs no mise tools: they are personal apps and CLIs, and Aether needs none
 	for _, v := range []string{"minimal", "full"} {
 		file := map[string]string{"minimal": "minimal.json", "full": "packages.json"}[v]
 		if r.Winget[v], err = wingetIDs(filepath.Join(pkg, "winget", file)); err != nil {
@@ -199,23 +197,6 @@ func miseTools(paths ...string) ([]string, error) {
 	}
 	slices.Sort(tools)
 	return tools, nil
-}
-
-// desktopTools are the mise tools with a Start Menu shortcut: the apps the
-// minimal profile offers, since minimal is the dotfiles plus the desktop.
-func desktopTools(shortcuts string, tools []string) ([]string, error) {
-	var f struct{ Shortcuts []struct{ Tool string } }
-	if err := readJSON(shortcuts, &f); err != nil {
-		return nil, err
-	}
-	var out []string
-	for _, s := range f.Shortcuts {
-		if slices.Contains(tools, s.Tool) {
-			out = append(out, s.Tool)
-		}
-	}
-	slices.Sort(out)
-	return out, nil
 }
 
 func readJSON(path string, v any) error {
