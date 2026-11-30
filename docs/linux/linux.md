@@ -56,8 +56,6 @@ All scripts use `$(chezmoi source-path)` instead of hardcoded paths.
 | `cleanup` | System cleanup (cache, logs, orphan packages) |
 | `prune` | Gum-interactive cache cleanup for mise/go/dotnet/docker |
 | `update-packages` | Interactive updater for user-level tools; do not use it to replace NixOS updates |
-| `plymouth-themes` | Install/switch Plymouth boot themes from `other_config/plymouth/themes/` |
-| `sddm-themes` | Install/switch SDDM login themes from `other_config/sddm/themes/` |
 | `fontman` | Font manager helper |
 | `migrate-aur` / `migrate-flatpak` | Legacy Arch/Flatpak migration helpers; not part of the NixOS workflow |
 | `post-hyde-install` / `pre-hyde-install` | HyDE desktop environment install hooks |
@@ -292,8 +290,6 @@ Not deployed by chezmoi — installed manually via scripts.
 
 | Path | Description |
 | ------ | ------------- |
-| `other_config/plymouth/themes/` | Boot splash themes (4 submodules). Managed by `plymouth-themes` script |
-| `other_config/sddm/themes/` | SDDM login themes (1 submodule). Managed by `sddm-themes` script |
 | `other_config/system/` | Legacy/reference system configuration; NixOS owns the active system configuration |
 | `other_config/system/sdboot/` | Systemd-boot config reference |
 | `other_config/linux-cachyos-pollrate.toml` | USB polling rate config |

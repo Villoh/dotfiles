@@ -39,7 +39,6 @@
 - **Theme:** Kanagawa Dragon on the Linux surfaces; on Windows Aether colours the shell itself
 - **Manager:** chezmoi with `mode = "symlink"` — every managed file is a symlink to the chezmoi source, so edits take effect immediately without re-adding
 - **Secrets scanning:** gitleaks via pre-commit hook
-- **Submodules:** sddm and plymouth themes (run `git submodule update --init --recursive` after cloning)
 
 ### Windows
 
