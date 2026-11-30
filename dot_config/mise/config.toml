@@ -37,5 +37,5 @@ vercel = { version = "latest", allow_builds = ["esbuild"], trust_policy_excludes
 # 3.13: serena-agent pins pyyaml 6.0.2, which has no 3.14 wheel for Windows and would need MSVC to build.
 "pypi:serena-agent" = { version = "latest", uvx_args = "--python 3.13" }
 "pypi:trafilatura" = { version = "latest", uvx_args = "--python 3.14" }
-"pypi:wallapop-mcp" = { version = "latest", uvx_args = "--python 3.14" }
+"github:Microck/wallapop-cli" = "latest"
 "npm:socket" = "latest"
