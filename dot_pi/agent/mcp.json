@@ -33,7 +33,8 @@
       "description": "Wallapop: search, manage and publish listings (unofficial; installed via mise, v0.3.0 audited; log in with `wallapop login`)",
       "toolExposure": {
         "delete*": "hidden"
-      }
+      },
+      "enabled": false
     }
   }
 }
