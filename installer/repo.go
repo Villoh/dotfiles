@@ -16,6 +16,8 @@ type repoInfo struct {
 	ProfilePrompt string   // promptChoiceOnce text of install_profile
 	SecretsPrompt string   // promptBool text of enable_secrets
 	ModuleFormat  string   // printf format of the per-module promptBool, e.g. "Enable %s"
+	MailGmail     string   // promptStringOnce text of mail_gmail; "" when the template has none
+	MailAccounts  string   // the same for mail_accounts
 	Modules       []string // modules that exist on this OS ($common and $windowsOnly or $linuxOnly)
 	MinimalOff    []string // modules the minimal profile turns off
 	Recipient     string   // GPG recipient of the encrypted files
@@ -32,6 +34,8 @@ var (
 	profileRe   = regexp.MustCompile(`promptChoiceOnce \. "install_profile" "([^"]+)"`)
 	secretsRe   = regexp.MustCompile(`promptBool "([^"]*secrets[^"]*)"`)
 	moduleRe    = regexp.MustCompile(`promptBool \(printf "([^"]*%s[^"]*)" \.\)`)
+	gmailRe     = regexp.MustCompile(`promptStringOnce \. "mail_gmail" "([^"]+)"`)
+	accountsRe  = regexp.MustCompile(`promptStringOnce \. "mail_accounts" "([^"]+)"`)
 	recipientRe = regexp.MustCompile(`recipient = "([^"]+)"`)
 )
 
@@ -61,6 +65,13 @@ func parseConfigTemplate(src, goos string) (repoInfo, error) {
 	}
 	if r.ModuleFormat, err = one(moduleRe, "module prompt"); err != nil {
 		return r, err
+	}
+	// optional: a template without the mail prompts still works
+	if m := gmailRe.FindStringSubmatch(src); m != nil {
+		r.MailGmail = m[1]
+	}
+	if m := accountsRe.FindStringSubmatch(src); m != nil {
+		r.MailAccounts = m[1]
 	}
 	if r.Recipient, err = one(recipientRe, "gpg recipient"); err != nil {
 		return r, err

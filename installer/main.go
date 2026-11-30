@@ -72,6 +72,8 @@ type app struct {
 	profile            string
 	secrets            bool
 	modules            map[string]bool
+	mailGmail          string // typed in the Profile page, kept by chezmoi in chezmoi.toml
+	mailAccounts       string // name:email:Display name, comma separated
 	pkgVariant         string // package lists for the custom profile
 	pkgTab             int
 	pkgs               []*pkgList
@@ -680,6 +682,21 @@ func (a *app) profileView(c *ui.Context) {
 				}
 			}
 		})
+	})
+	a.mailCard(c)
+}
+
+// mailCard asks for the mail addresses, which the repo does not hold. Linux only: the mail module has no Windows side.
+func (a *app) mailCard(c *ui.Context) {
+	if a.repo.MailGmail == "" || !slices.Contains(a.repo.Modules, "mail") || !a.moduleOn("mail") {
+		return
+	}
+	a.card(c, func() {
+		a.sectionTitle(c, "Mail accounts")
+		a.muted(c, "Kept on this PC (chezmoi.toml), never in the repo. Leave a field empty to skip it.")
+		ui.TextInput(c.Key("mail-gmail"), &a.mailGmail).Label("Gmail address").Placeholder("you@gmail.com").Height(40).Radius(8)
+		ui.TextInput(c.Key("mail-accounts"), &a.mailAccounts).Label("Other accounts: name:email:Display name, comma separated").
+			Placeholder("work:me@example.com:My Name").Height(40).Radius(8)
 	})
 }
 

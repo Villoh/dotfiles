@@ -280,14 +280,44 @@ func TestLogWindowView(t *testing.T) {
 
 func TestInitArgs(t *testing.T) {
 	r := repoInfo{ProfilePrompt: "Install profile", SecretsPrompt: "Enable secrets", ModuleFormat: "Enable %s", Modules: []string{"zed", "warp"}}
-	got := strings.Join(initArgs(r, "custom", false, map[string]bool{"zed": true}), "|")
+	got := strings.Join(initArgs(r, "custom", false, map[string]bool{"zed": true}, "", ""), "|")
 	want := "init|--no-tty|--promptChoice|Install profile=custom|--promptBool|Enable secrets=false|--promptBool|Enable zed=true|--promptBool|Enable warp=false"
 	if got != want {
 		t.Errorf("got  %s\nwant %s", got, want)
 	}
-	if got := initArgs(r, "full", true, nil); len(got) != 6 {
+	if got := initArgs(r, "full", true, nil, "", ""); len(got) != 6 {
 		t.Errorf("full profile asks no modules: %q", got)
 	}
+	// the mail prompts are always answered, empty or not: without a terminal an unanswered one fails init
+	r.MailGmail, r.MailAccounts = "Gmail", "Others"
+	got = strings.Join(initArgs(r, "full", false, nil, "g@x.test", ""), "|")
+	if !strings.HasSuffix(got, "|--promptString|Gmail=g@x.test|--promptString|Others=") {
+		t.Errorf("mail answers missing: %s", got)
+	}
+}
+
+func TestMailPromptsFollowTemplate(t *testing.T) {
+	r, err := loadRepo("..", "linux")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.MailGmail == "" || r.MailAccounts == "" {
+		t.Errorf("mail prompts not read from .chezmoi.toml.tmpl: %q %q", r.MailGmail, r.MailAccounts)
+	}
+	// a template from before the mail prompts must keep loading
+	old, err := parseConfigTemplate(strings.ReplaceAll(readTemplate(t), "promptStringOnce", "other"), "linux")
+	if err != nil || old.MailGmail != "" {
+		t.Errorf("template without the prompts: %v %q", err, old.MailGmail)
+	}
+}
+
+func readTemplate(t *testing.T) string {
+	t.Helper()
+	b, err := os.ReadFile("../.chezmoi.toml.tmpl")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(b)
 }
 
 // Runs the console script with a fake chezmoi: the exit code must come back
@@ -372,6 +402,30 @@ func TestModulesFollowProfile(t *testing.T) {
 	}
 	if a.modules["zed"] || !a.modules["git"] || a.modules["aether"] {
 		t.Errorf("modules %v", a.modules)
+	}
+}
+
+// The mail card exists only where the mail module does, and only while the profile turns it on.
+func TestMailCard(t *testing.T) {
+	repo := repoInfo{Modules: []string{"zed", "mail"}, MinimalOff: []string{"mail"}, MailGmail: "Gmail", MailAccounts: "Others"}
+	shown := func(goos, profile string, r repoInfo) bool {
+		a := newAppFor(goos)
+		a.setRepo(r)
+		a.goTo("profile")
+		a.profile = profile
+		return ui.NewTester(a.view, 1000, 900).HasText("Mail accounts")
+	}
+	if !shown("linux", "full", repo) {
+		t.Error("full on Linux hides the mail card")
+	}
+	if shown("linux", "minimal", repo) {
+		t.Error("minimal turns mail off but the card shows")
+	}
+	if shown("windows", "full", repoInfo{Modules: []string{"zed"}, MailGmail: "Gmail", MailAccounts: "Others"}) {
+		t.Error("the card shows on Windows, which has no mail module")
+	}
+	if shown("linux", "full", repoInfo{Modules: []string{"zed", "mail"}}) {
+		t.Error("a template without the prompts shows the card")
 	}
 }
 

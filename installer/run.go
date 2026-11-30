@@ -344,17 +344,24 @@ type plan struct {
 
 func (a *app) makePlan() plan {
 	p := plan{src: a.sourceDir, chezmoi: a.depPath("chezmoi"), personal: a.mode == modePersonal, secrets: a.secrets}
-	p.initArgs = initArgs(a.repo, a.profile, a.secrets, a.modules)
+	p.initArgs = initArgs(a.repo, a.profile, a.secrets, a.modules, a.mailGmail, a.mailAccounts)
 	p.selection = a.selection()
 	return p
 }
 
 // initArgs answers every prompt of .chezmoi.toml.tmpl, so chezmoi init needs
 // no terminal.
-func initArgs(r repoInfo, profile string, secrets bool, modules map[string]bool) []string {
+func initArgs(r repoInfo, profile string, secrets bool, modules map[string]bool, gmail, accounts string) []string {
 	args := []string{"init", "--no-tty",
 		"--promptChoice", r.ProfilePrompt + "=" + profile,
 		"--promptBool", fmt.Sprintf("%s=%t", r.SecretsPrompt, secrets),
+	}
+	// asked only when mail is on, but always answered: an unanswered prompt makes init fail without a terminal
+	if r.MailGmail != "" {
+		args = append(args, "--promptString", r.MailGmail+"="+gmail)
+	}
+	if r.MailAccounts != "" {
+		args = append(args, "--promptString", r.MailAccounts+"="+accounts)
 	}
 	if profile == "custom" {
 		for _, m := range r.Modules {
