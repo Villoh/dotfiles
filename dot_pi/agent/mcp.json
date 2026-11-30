@@ -15,7 +15,8 @@
         "shadcn@latest",
         "mcp"
       ],
-      "inheritEnv": false
+      "inheritEnv": false,
+      "enabled": false
     },
     "wealthfolio": {
       "type": "http",
