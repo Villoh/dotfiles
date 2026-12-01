@@ -59,7 +59,7 @@ All scripts use `$(chezmoi source-path)` instead of hardcoded paths.
 | `fontman` | Font manager helper |
 | `migrate-aur` / `migrate-flatpak` | Legacy Arch/Flatpak migration helpers; not part of the NixOS workflow |
 | `post-hyde-install` / `pre-hyde-install` | HyDE desktop environment install hooks |
-| `ovpn` / `ikev2` | VPN management with `start`, `stop`, `status`, and `help` |
+| `ovpn` / `ikev2` | VPN management with `start`, `stop`, `status`, `list`, and `help` |
 
 ## VPN commands
 
@@ -68,6 +68,7 @@ ovpn start                          # Interactive provider/country/city selectio
 ovpn start es123 udp nordvpn        # Explicit NordVPN profile
 ovpn stop                           # Select an active VPN
 ovpn status
+ovpn list --all                     # Profiles (active, imported, available local .ovpn); used by the DMS plugin (Super+Alt+V)
 ovpn login                          # Store service credentials for --auth file
 ovpn creds list                     # Profiles and their usernames (never passwords)
 ovpn creds set --provider nordvpn   # Set username/password on a profile, a provider, or --all

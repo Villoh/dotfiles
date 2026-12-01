@@ -47,7 +47,7 @@ Custom binds are additive: none of them overrides a DMS default.
 | `Super + M` | Process list |
 | `Super + ,` | DMS settings |
 | `Super + N` | Notification center |
-| `Super + Shift + N` | Notepad |
+| `Super + Alt + E` | Notepad: expand (`Super + N` toggles it) |
 | `Super + Y` | Dash (wallpaper tab) |
 | `Super + Tab` / `Super + O` | Workspace overview |
 | `Super + X` | Power menu |
@@ -58,6 +58,8 @@ Custom binds are additive: none of them overrides a DMS default.
 | Hotkey | Function |
 | ------ | -------- |
 | `Super + Alt + L` | Lock screen |
+| `Super + Alt + N` | Night mode |
+| `Super + Alt + V` | OpenVPN: search and connect a profile (DMS plugin `ovpn`) |
 | `Super + Shift + E` | Exit Hyprland |
 | `Ctrl + Alt + Delete` | Process list |
 
