@@ -165,9 +165,10 @@ Not tracked: `~/.config/caelestia/<part>.json` (Aether regenerates them from `sh
 - The logon task `Desktop` starts the saved mode. `run_onchange_after_11_windows-desktop` registers it (modules
   `aether` and `startup`, one UAC prompt) and removes Aether's `Run\Caelestia`; do not turn "Start with Windows"
   back on in Aether's settings. A Startup folder shortcut would run 40 s later, after every `Run` program.
-- **Slow shell load:** Defender scans every file the shell opens (about 30 s instead of 6). `desktop defender-on`
-  excludes the `qsw.exe` process only, `desktop defender-off` undoes it. It lowers protection, so it is opt-in:
-  `run_once_after_12_windows-aether-defender` asks once, with No as the default.
+- **Slow shell load:** Defender scans every file the shell opens. Aether's own setup offers to exclude its process
+  (`qsw.exe` only; on by default, one UAC prompt), and Aether settings > Performance > "Start-up speed" turns it
+  on or off later. It lowers protection a little. `desktop defender-off` still removes the exclusion from a
+  terminal, whatever Aether's settings say.
 - Both modes need Aether installed with AetherWM. In `tiling` mode there is no wallpaper colouring: apps keep the
   last colours.
 
