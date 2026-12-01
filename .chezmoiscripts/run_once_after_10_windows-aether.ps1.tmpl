@@ -6,9 +6,8 @@
 # AetherSetup.exe has no silent mode: it opens its own setup window, so this step waits for you.
 # In that window tick "I agree to the license ... build AetherWM after installing": AetherWM is
 # opt-in, it is built from source on this PC (it installs Rust if missing) and is personal-use only.
-# Aether 2.2.0: that build stops with "gnu-as\as.exe is missing next to this script": the release
-# does not ship the gnu-as folder that its own build script requires (checked in its portable zip).
-# Aether itself installs fine; only the tiling is missing until upstream fixes the package.
+# Upstream's 2.2.0 to 2.3.1 packages fail that build ("gnu-as\as.exe is missing", and with another MinGW on PATH
+# "cannot find crt2.o"); the fork's releases from v2.3.1.3 carry the fixed build script (crszy/Aether#9).
 #
 # This is the last script (10), after mise (08): it ends with a person's window, so nothing
 # unattended waits behind it.
