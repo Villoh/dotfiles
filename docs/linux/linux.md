@@ -68,7 +68,9 @@ ovpn start                          # Interactive provider/country/city selectio
 ovpn start es123 udp nordvpn        # Explicit NordVPN profile
 ovpn stop                           # Select an active VPN
 ovpn status
-ovpn list --all                     # Profiles (active, imported, available local .ovpn); used by the DMS plugin (Super+Alt+V)
+ovpn list --all                     # Active/imported profiles + every online NordVPN server (API, cached a day)
+ovpn servers --refresh              # Refresh that cached server list
+ovpn creds delete <profile> --yes   # Non-interactive delete (the DMS plugin uses it)
 ovpn login                          # Store service credentials for --auth file
 ovpn creds list                     # Profiles and their usernames (never passwords)
 ovpn creds set --provider nordvpn   # Set username/password on a profile, a provider, or --all
@@ -76,6 +78,7 @@ ovpn creds delete <profile>         # Delete profiles (and the credentials store
 ovpn import --countries es,de       # Preload the least-loaded server per country into NetworkManager
 ovpn import --countries all --yes   # One per country (about 155 profiles)
 ovpn import --servers es114,de920   # Specific servers
+ovpn import --servers es114 --protocol both   # udp and tcp profiles
 ovpn --backend systemd start ...    # Legacy systemd-run backend (needs sudo, not shown in DMS)
 ikev2 start                            # Interactive NordVPN country/server selection
 ikev2 start es123.nordvpn.com
@@ -84,8 +87,10 @@ ikev2 status
 ```
 
 These replace `openvpn-{start,stop,status}` and `ikev2-{start,stop,status}`.
-`ovpn` reads NordVPN profiles from `~/.config/openvpn/nordvpn/ovpn_{udp,tcp}/`
-and vpnd profiles from `~/.config/openvpn/vpnd/{udp,tcp}/`.
+`ovpn` keeps NordVPN profiles in `~/.config/openvpn/nordvpn/ovpn_{udp,tcp}/` and downloads
+the missing ones from NordVPN on demand (no ZIP needed). vpnd profiles are read from
+`~/.config/openvpn/vpnd/{udp,tcp}/`. The DMS plugin (`Super + Alt + V`) searches the NordVPN
+server list and imports, connects, disconnects and deletes profiles through this script.
 
 `--backend nm|systemd` (or `OVPN_BACKEND`) selects how it connects:
 
