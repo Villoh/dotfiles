@@ -15,5 +15,6 @@ export GPG_TTY=$(tty)
 # Keep pnpm for projects; global CLI tools are managed by mise.
 export PNPM_HOME="$HOME/.local/share/pnpm"
 
-# Make mise tools available to login sessions and desktop applications.
-export PATH="${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims:$PATH"
+# Make mise tools available to login sessions and desktop applications. Appended, not prepended:
+# NixOS owns every tool it declares, so a stale shim (java, claude, ...) must never shadow it.
+export PATH="$PATH:${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims"

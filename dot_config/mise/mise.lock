@@ -76,13 +76,6 @@ backend = "npm:gitquarry"
 allow_builds = '["gitquarry"]'
 allow_low_downloads = "true"
 
-[[tools."npm:happy"]]
-version = "1.2.7"
-backend = "npm:happy"
-
-[tools."npm:happy".options]
-allow_builds = '["happy"]'
-
 [[tools."npm:ocx"]]
 version = "2.0.15"
 backend = "npm:ocx"
@@ -100,10 +93,6 @@ allow_builds = '["better-sqlite3"]'
 [[tools."npm:socket"]]
 version = "1.16.1"
 backend = "npm:socket"
-
-[[tools."npm:tokscale"]]
-version = "4.23.1"
-backend = "npm:tokscale"
 
 [[tools."pypi:harlequin"]]
 version = "2.18.0"
@@ -135,7 +124,7 @@ backend = "pypi:trafilatura"
 uvx_args = "--python 3.14"
 
 [[tools.vercel]]
-version = "67.0.0"
+version = "68.0.0"
 backend = "npm:vercel"
 
 [tools.vercel.options]

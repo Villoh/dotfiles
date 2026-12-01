@@ -20,7 +20,6 @@ credential_command = "gh auth token"
 [settings.upgrade]
 
 [tools]
-"npm:happy" = { version = "latest", allow_builds = ["happy"] }
 "npm:@gsd-build/sdk" = { version = "latest", allow_low_downloads = true }
 "npm:@kaitranntt/ccs" = "latest"
 "npm:@playwright/cli" = "latest"
@@ -29,7 +28,6 @@ credential_command = "gh auth token"
 "npm:gitquarry" = { version = "latest", allow_low_downloads = true, allow_builds = ["gitquarry"] }
 "npm:ocx" = { version = "latest", allow_low_downloads = true }
 "npm:openwiki" = { version = "latest", allow_builds = ["better-sqlite3"] }
-"npm:tokscale" = "latest"
 vercel = { version = "latest", allow_builds = ["esbuild"], trust_policy_excludes = [] }
 "pypi:harlequin" = { version = "latest", extras = "mysql", uvx_args = "--python 3.13" }
 # Preserve the excluded ast-grep-cli releases during installation and upgrades.

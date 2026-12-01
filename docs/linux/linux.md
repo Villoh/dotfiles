@@ -179,8 +179,7 @@ with Windows. Linux-only tools live in `config.linux.toml` and
 selects the OS config. `npm:` tools use mise's embedded aube
 (`npm.package_manager = "aube"`), the only installer that verifies provenance, which `paranoid`
 requires; Python tools use uv through `pypi:`.
-Nix still provides Node, uv, and pnpm. Bun is declared in mise for tools such
-as ocx. Zsh activates mise, and the login profile exposes shims to desktop apps;
+Nix still provides Node, uv, and pnpm. Bun comes from Nix too. Zsh activates mise, and the login profile appends the shims to `PATH` for desktop apps (after the Nix paths, so a stale shim never shadows a Nix tool);
 pnpm's former global bin directory is no longer added to PATH.
 
 Prefer mise registry names only when they resolve to the same tool and version.
@@ -190,11 +189,11 @@ for tools without equivalent registry entries. Do not replace `npm:cf` with
 `cf` (Cloud Foundry, not Cloudflare), OpenCode v2 with the registry's v1 route,
 or `npm:@playwright/cli` with `playwright` (a different npm package).
 
-Claude, Codex, Pi, and OMP use native binaries from their mise registry entries
-(`claude`, `codex`, `pi`, `oh-my-pi`). Happy uses `npm:happy`, the upstream rename
-of `happy-coder`; only its reviewed binary-unpacking postinstall is allowed.
-Nix CLI copies remain as fallback until explicitly retired. Herdr and auxiliary
-tools remain in Nix. Project Java is not declared in the
+On Linux, Claude, Codex, OMP, OpenCode v2, CLIProxyAPI, prime-agent, Happy,
+tokscale, bun and git-filter-repo come from Nix (`llm-agents` input and
+nixpkgs, `modules/home/development/packages.nix` in nixos-config); `config.linux.toml`
+is empty. `npm:happy` and `npm:tokscale` stay in `config.windows.toml`. Herdr and
+auxiliary tools remain in Nix. Project Java is not declared in the
 global mise configuration; do not upgrade inactive tools or prune it as part
 of global maintenance. New shells select mise agents; existing Pi sessions
 keep running their original executable.

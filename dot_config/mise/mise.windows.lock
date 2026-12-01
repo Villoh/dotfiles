@@ -308,6 +308,17 @@ checksum_source = "mise-versions"
 url = "https://github.com/yapfast/yapfast/releases/download/v0.5.0-nightly.20261128.22/Yapfast-0.5.0-nightly.20261128.22-windows-x64.zip"
 url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/803184207"
 
+[[tools."npm:happy"]]
+version = "1.2.7"
+backend = "npm:happy"
+
+[tools."npm:happy".options]
+allow_builds = '["happy"]'
+
+[[tools."npm:tokscale"]]
+version = "4.23.1"
+backend = "npm:tokscale"
+
 [[tools."pypi:goopdl"]]
 version = "2.0.3"
 backend = "pypi:goopdl"
