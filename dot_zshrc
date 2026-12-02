@@ -48,5 +48,5 @@ if command -v mise >/dev/null 2>&1; then
 fi
 
 # Load Wannme/HSQL environment.
-wannme-env() { source "$HOME/development/work/wannme/keys/credentials.sh" "$@"; }
-[[ -r "$HOME/development/work/wannme/keys/credentials.sh" ]] && wannme-env
+wannme-env() { source "$HOME/Development/work/wannme/keys/credentials.sh" "$@"; }
+[[ -r "$HOME/Development/work/wannme/keys/credentials.sh" ]] && wannme-env
