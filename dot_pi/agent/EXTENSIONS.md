@@ -17,7 +17,7 @@ This is an inventory of the packages declared in `settings.json`. Local paths re
 | `pi-web-access` | Web search and content extraction. |
 | `pi-computer-use` | Desktop and browser UI automation. |
 | `pi-mermaid` | Mermaid diagrams. |
-| `pi-zentui` | Modular TUI: editor, user messages, footer. |
+| `pi-slate` | TUI: composer, sidebar and tool cards. Replaces `read`, `edit` and `write`. |
 | `@quintinshaw/pi-dynamic-workflows` | Scripted multi-agent workflows. |
 | `rpiv-todo` | Task-list tool. |
 | `pi-rewind-hook` | Rewind/checkpoint workflow. |
@@ -30,6 +30,14 @@ This is an inventory of the packages declared in `settings.json`. Local paths re
 | `pi-permission-system` | Tool permission controls. |
 | `pi-codex-conversion` | Codex-related conversion helpers. |
 | `@villoh/pi-skills-manager` | Skill management. |
+
+## Reserve
+
+Tried and liked, not installed. Only one UI package at a time: they patch the same components.
+
+| Package | Notes |
+| --- | --- |
+| `pi-cc-extensions` | Claude Code-style TUI (tool summaries, rich diffs, `/context`, one-line footer). Favourite alternative to `pi-slate`. Swap with `pi remove npm:pi-slate` then `pi install npm:pi-cc-extensions`, then `/reload`. It re-registers only `write`, adds no tools, and does not touch the theme. Config lives in `~/.pi/agent/pi-cc-extensions.json` (not tracked yet). The `pi-claude-code` fork adds `/undo`, `/statusline`, a startup mascot and double-Esc clear, but trails upstream fixes. |
 
 ## Disabled
 
