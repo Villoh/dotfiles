@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "surfaces": [
+    "editor",
+    "sidebar",
+    "tool-cards",
+    "transcript"
+  ],
+  "composerMetadata": "standard",
+  "focused": false,
+  "sidebarPercent": 21,
+  "footer": "standard",
+  "sidebarSections": {
+    "prompts": false,
+    "skills": true,
+    "mcp": false
+  },
+  "logo": "original"
+}
