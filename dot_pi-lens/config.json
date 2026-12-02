@@ -1,5 +1,6 @@
 {
   "format": { "enabled": false },
   "autofix": { "enabled": false },
-  "widget": { "visible": false }
+  "widget": { "visible": false },
+  "ui": { "hideLspStatus": true }
 }
