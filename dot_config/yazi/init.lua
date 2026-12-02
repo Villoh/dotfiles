@@ -1,5 +1,5 @@
--- Colours come from the flavor DMS/matugen generates
--- (~/.config/yazi/flavors/DMS.yazi); nothing here hardcodes a palette.
+-- Colours come from the `shell` flavor the desktop shell generates (matugen/DMS on Linux, Aether on Windows)
+-- (~/.config/yazi/flavors/shell.yazi); nothing here hardcodes a palette.
 
 -- ── UI ────────────────────────────────────────────────────────────────────
 
@@ -59,6 +59,16 @@ require("session"):setup({ sync_yanked = true })
 
 -- Places and bookmarks menu (`b`, fuzzy `B`). The first group mirrors Strata's
 -- sidebar; hops are fixed here and tabs/ephemeral hops are added on the fly.
+local is_windows = package.config:sub(1, 1) == "\\"
+local os_hops = is_windows
+	and { { key = "t", path = os.getenv("TEMP") or "~", desc = "Temp" } }
+	or {
+		{ key = "n", path = "~/development/personal/projects/nixos-config", desc = "nixos-config" },
+		{ key = "N", path = "/nix/store", desc = "Nix store" },
+		{ key = "t", path = "/tmp", desc = "Temp" },
+		{ key = "/", path = "/", desc = "Root" },
+	}
+
 require("bunny"):setup({
 	hops = {
 		{ key = "h", path = "~", desc = "Home" },
@@ -70,11 +80,8 @@ require("bunny"):setup({
 		{ key = "v", path = "~/Videos", desc = "Videos" },
 		{ key = "D", path = "~/development", desc = "Development" },
 		{ key = "c", path = "~/.config", desc = "Config" },
-		{ key = "n", path = "~/development/personal/projects/nixos-config", desc = "nixos-config" },
 		{ key = "s", path = "~/.local/share/chezmoi", desc = "Chezmoi source" },
-		{ key = "N", path = "/nix/store", desc = "Nix store" },
-		{ key = "t", path = "/tmp", desc = "Temp" },
-		{ key = "/", path = "/", desc = "Root" },
+		table.unpack(os_hops),
 	},
 	desc_strategy = "path",
 	ephemeral = true,
