@@ -1,6 +1,7 @@
 {
   "voiceFeaturesOnly": true,
   "ui": {
+    "backgroundShellToggleShortcut": "alt+]",
     "backgroundShellPrevShortcut": "alt+["
   },
   "voice": {
