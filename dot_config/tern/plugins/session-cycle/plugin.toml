@@ -1,0 +1,7 @@
+schema = 1
+id = "session-cycle"
+name = "Session cycle"
+version = "0.1.0"
+description = "Next and previous session, like tmux's prefix N and P."
+icon = "layers"
+window = "window.luau"
