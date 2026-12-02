@@ -2,7 +2,7 @@
   "base": "dark",
   "colors": {
     "window": "#000000",
-    "panel": "#0a0a0a",
+    "panel": "#111111",
     "surface": "#1a1a1a",
     "surface_hover": "#1f1f1f",
     "surface_active": "#2e2e2e",
