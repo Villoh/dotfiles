@@ -1,0 +1,3 @@
+[templates.warp]
+input_path = '/home/mikel/.config/matugen/dms/templates/warp.yaml'
+output_path = '/home/mikel/.local/share/warp-terminal/themes/dms.yaml'

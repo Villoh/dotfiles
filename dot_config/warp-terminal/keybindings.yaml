@@ -1,0 +1,35 @@
+---
+# Same keys as WezTerm, Windows Terminal and herdr (see the Windows copy in AppData/Local/warp).
+# Warp takes one key per action and has no prefix, so herdr's ctrl+space chords are left out.
+# Alt+. is the tab key, so the default "insert last word" moves off it.
+"editor:insert_last_word_previous_command": ctrl-.
+
+# Tabs
+"workspace:new_tab": alt-t
+"workspace:activate_next_tab": alt-.
+"workspace:activate_prev_tab": "alt-,"
+"workspace:move_tab_right": alt-shift-right
+"workspace:move_tab_left": alt-shift-left
+"workspace:activate_first_tab": alt-1
+"workspace:activate_second_tab": alt-2
+"workspace:activate_third_tab": alt-3
+"workspace:activate_fourth_tab": alt-4
+"workspace:activate_fifth_tab": alt-5
+"workspace:activate_sixth_tab": alt-6
+"workspace:activate_seventh_tab": alt-7
+"workspace:activate_eighth_tab": alt-8
+"workspace:activate_last_tab": alt-9
+
+# Panes
+"pane_group:add_down": alt-d
+"pane_group:add_right": alt-e
+"pane_group:navigate_left": alt-h
+"pane_group:navigate_down": alt-j
+"pane_group:navigate_up": alt-k
+"pane_group:navigate_right": alt-l
+"pane_group:resize_left": alt-shift-H
+"pane_group:resize_down": alt-shift-J
+"pane_group:resize_up": alt-shift-K
+"pane_group:resize_right": alt-shift-L
+"pane_group:close_current_session": alt-x
+"pane_group:toggle_maximize_pane": alt-z
