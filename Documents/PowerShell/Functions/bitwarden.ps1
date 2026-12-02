@@ -1145,7 +1145,7 @@ function bwattachment {
 function bwfolder {
     param(
         [Alias('a')][switch]$All,
-        [string]$Id,
+        [Parameter(Position = 0)][string]$Id,
         [switch]$Add,
         [switch]$Delete
     )
@@ -1190,7 +1190,7 @@ function bwfolder {
 function bwcollection {
     param(
         [Alias('a')][switch]$All,
-        [string]$Id,
+        [Parameter(Position = 0)][string]$Id,
         [switch]$Add
     )
 
@@ -1214,7 +1214,7 @@ function bwcollection {
 function bwtemplate {
     param(
         [Alias('a')][switch]$All,
-        [string]$Name
+        [Parameter(Position = 0)][string]$Name
     )
 
     $validTemplates = @(
@@ -1402,6 +1402,69 @@ function bwrestore {
     param([Parameter(Mandatory)][string]$Id)
     bw restore item $Id
     Write-Host 'OK Item restored'
+}
+
+#endregion
+
+#region ── bwp (entrada unica, igual que Linux) ───────────────────────────────
+
+<#
+.SYNOPSIS
+    Punto de entrada unico, clon de `bwp` de Linux: bwp <comando> [argumentos].
+    Acepta los flags al estilo Linux (--name, --list-trash, -y...) y los traduce a
+    los parametros de las funciones bw*, que siguen disponibles por separado.
+.EXAMPLE
+    bwp unlock
+    bwp find --name github --copy username
+    bwp list --folder "id" --trash
+    bwp delete -y folder "id"
+#>
+function bwp {
+    $map = @{
+        unlock = 'bwu'; start = 'bwstart'; login = 'bwlogin'; lock = 'bwlock'; sync = 'bwsync'
+        status = '_bw_status'; pass = 'bwpass'; config = 'bwconfig'; list = 'bwls'; ls = 'bwls'
+        find = 'bwfind'; item = 'bwitem'; edit = 'bwedit'; move = 'bwmv'; mv = 'bwmv'
+        attachment = 'bwattachment'; folder = 'bwfolder'; collection = 'bwcollection'
+        template = 'bwtemplate'; add = 'bwadd'; generate = 'bwgen'; gen = 'bwgen'
+        trash = 'bwtrash'; delete = 'bwdelete'; empty = 'bwempty'; restore = 'bwrestore'
+    }
+    $cmd = "$($args[0])"
+    if (-not $cmd -or $cmd -in 'help', '-h', '--help') {
+        Write-Host "Usage: bwp <command> [arguments]`nCommands: $(($map.Keys | Sort-Object) -join ', ')"
+        return
+    }
+    if (-not $map.ContainsKey($cmd)) { Write-Error "bwp: unknown command: $cmd"; return }
+    $fn = Get-Command $map[$cmd] -CommandType Function
+    $rest = @($args | Select-Object -Skip 1)
+
+    $short = @{ y = 'Yes'; a = 'All' }
+    $pos = [System.Collections.Generic.List[string]]::new()
+    $named = @{}
+    for ($i = 0; $i -lt $rest.Count; $i++) {
+        $a = "$($rest[$i])"
+        if ($a -notmatch '^--?([A-Za-z][\w-]*)$') { $pos.Add($a); continue }
+        $key = $Matches[1] -replace '-', ''
+        if ($short.ContainsKey($key)) { $key = $short[$key] }
+        $p = $fn.Parameters.Values | Where-Object { $_.Name -eq $key } | Select-Object -First 1
+        if (-not $p) { $p = $fn.Parameters.Values | Where-Object { $_.Aliases -contains $key } | Select-Object -First 1 }
+        if (-not $p) { Write-Error "bwp ${cmd}: unknown option $a"; return }
+
+        $hasNext = ($i + 1 -lt $rest.Count) -and ("$($rest[$i + 1])" -notmatch '^-')
+        if ($p.SwitchParameter) {
+            $named[$p.Name] = $true
+            # bwp find --show|--copy [field] (+ attachment name and path): field is optional
+            if ($fn.Name -eq 'bwfind' -and $p.Name -in 'Show', 'Copy' -and $hasNext) {
+                $named.Field = "$($rest[++$i])"
+                if ($p.Name -eq 'Copy' -and $named.Field -eq 'attachment') {
+                    if (($i + 1 -lt $rest.Count) -and "$($rest[$i + 1])" -notmatch '^-') { $named.AttachmentName = "$($rest[++$i])" }
+                    if (($i + 1 -lt $rest.Count) -and "$($rest[$i + 1])" -notmatch '^-') { $named.AttachmentOutput = "$($rest[++$i])" }
+                }
+            }
+        }
+        elseif ($hasNext) { $named[$p.Name] = "$($rest[++$i])" }
+        else { Write-Error "bwp ${cmd}: $a needs a value"; return }
+    }
+    & $fn @pos @named
 }
 
 #endregion
