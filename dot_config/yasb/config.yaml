@@ -205,9 +205,9 @@ widgets:
   komorebi_workspaces:
     type: "komorebi.workspaces.WorkspaceWidget"
     options:
-      label_workspace_btn: "{index}"
-      label_workspace_populated_btn: "{index}"
-      label_workspace_active_btn: "{index}"
+      label_workspace_btn: ""
+      label_workspace_populated_btn: ""
+      label_workspace_active_btn: ""
       label_offline: "komorebi offline"
       hide_empty_workspaces: false
       enable_scroll_switching: true
