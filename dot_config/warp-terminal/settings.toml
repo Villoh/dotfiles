@@ -11,6 +11,9 @@ enabled = true
 notebook_font_size = 14.0
 font_size = 13.0
 
+[appearance.window]
+override_opacity = 70
+
 [general]
 default_session_mode = "agent"
 
