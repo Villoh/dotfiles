@@ -1,12 +1,12 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Pin only the custom theme, as on Linux (dot_config/zapfast): Aether writes themes/shell.json and
+{{- /* Pin only the custom theme, as on Linux (dot_config/zapfast): the repo ships themes/Vercel Geist.json (static, Windows only) and
        the app owns the rest of settings.json (window geometry, lock hashes, palette cache). */ -}}
 {{- $settings := dict -}}
 {{- if .chezmoi.stdin -}}
 {{-   $settings = fromJson .chezmoi.stdin -}}
 {{- end -}}
-{{- if eq (dig "custom_theme" "" $settings | toString) "shell.json" -}}
+{{- if eq (dig "custom_theme" "" $settings | toString) "Vercel Geist.json" -}}
 {{-   .chezmoi.stdin -}}
 {{- else -}}
-{{-   $settings | setValueAtPath "custom_theme" "shell.json" | toPrettyJson -}}
+{{-   $settings | setValueAtPath "custom_theme" "Vercel Geist.json" | toPrettyJson -}}
 {{- end -}}
