@@ -28,17 +28,24 @@
     "ref": null
   },
   {
+    "id": "herdr-tsk",
+    "enabled": true,
+    "kind": "github",
+    "source": "smarzban/tsk",
+    "ref": null
+  },
+  {
+    "id": "herdr.auto-title",
+    "enabled": true,
+    "kind": "github",
+    "source": "kryptamine/herdr-auto-title",
+    "ref": "stable"
+  },
+  {
     "id": "nicosuave.memex",
     "enabled": true,
     "kind": "github",
     "source": "nicosuave/memex",
-    "ref": null
-  },
-  {
-    "id": "osolmaz.pi-workflows",
-    "enabled": true,
-    "kind": "local",
-    "source": ".pi/agent/npm/node_modules/@osolmaz/pi-workflows",
     "ref": null
   },
   {
@@ -49,10 +56,17 @@
     "ref": null
   },
   {
-    "id": "tab-smart-rename",
+    "id": "ttt.editor",
     "enabled": true,
     "kind": "github",
-    "source": "iurysza/herdr-tab-smart-rename",
+    "source": "eugenioenko/ttt/herdr-plugin",
+    "ref": null
+  },
+  {
+    "id": "zenbu-labs.terminal-browser",
+    "enabled": true,
+    "kind": "github",
+    "source": "zenbu-labs/terminal-browser/herdr-plugin",
     "ref": null
   }
 ]
