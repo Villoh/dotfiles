@@ -21,8 +21,10 @@ AppData/Roaming/FlowLauncher/Settings/MultipleTopMostRecord.json.bak
 {{ if or (ne .chezmoi.os "windows") (not .enable_windows_terminal) }}AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/caelestia/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/hypr/**{{ end }}
-{{ if ne .chezmoi.os "windows" }}.config/komorebi/**
+{{ if ne .chezmoi.os "windows" }}.config/yasb/**
+.config/komorebi/**
 .config/whkdrc{{ end }}
+.config/yasb/yasb.log
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/aether-theme/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/desktop/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}AppData/Local/caelestia/**{{ end }}
