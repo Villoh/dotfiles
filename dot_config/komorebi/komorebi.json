@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.41/schema.json",
+  "window_hiding_behaviour": "Cloak",
+  "cross_monitor_move_behaviour": "Insert",
+  "default_workspace_padding": 4,
+  "default_container_padding": 4,
+  "focus_follows_mouse": "Komorebi",
+  "mouse_follows_focus": false,
+  "border": true,
+  "border_width": 2,
+  "border_offset": -1,
+  "border_style": "System",
+  "border_colours": {
+    "single": "#52a8ff",
+    "stack": "#00ac3a",
+    "monocle": "#9440d5",
+    "unfocused": "#2e2e2e"
+  },
+  "floating_applications": [
+    { "kind": "Exe", "id": "CalculatorApp.exe", "matching_strategy": "Equals" },
+    { "kind": "Exe", "id": "Taskmgr.exe", "matching_strategy": "Equals" }
+  ],
+  "ignore_rules": [
+    { "kind": "Exe", "id": "SnippingTool.exe", "matching_strategy": "Equals" }
+  ],
+  "monitors": [
+    {
+      "workspaces": [
+        { "name": "1", "layout": "BSP" },
+        { "name": "2", "layout": "BSP" },
+        { "name": "3", "layout": "BSP" },
+        { "name": "4", "layout": "BSP" },
+        { "name": "5", "layout": "BSP" },
+        { "name": "6", "layout": "BSP" },
+        { "name": "7", "layout": "BSP" },
+        { "name": "8", "layout": "BSP" },
+        { "name": "9", "layout": "BSP" }
+      ]
+    }
+  ]
+}

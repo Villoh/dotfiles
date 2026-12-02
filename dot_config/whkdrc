@@ -1,0 +1,114 @@
+# whkd hotkeys for komorebi (replaces the binds of hypr/hyprland.conf). Run with: komorebic start --whkd
+.shell pwsh
+
+# Apps. launch.ps1 opens an app by its Start Menu name (kept from the AetherWM setup).
+win + return : wt.exe
+win + alt + return : wt.exe tmux
+win + shift + return : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" Zen
+win + shift + b : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" Zen
+win + shift + m : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" "Flectar Mail"
+win + shift + c : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" "Flectar Mail"
+win + shift + q : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" Qalculate
+win + shift + a : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" Claude
+win + shift + g : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" Telegram
+win + shift + z : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" ZapFast
+win + shift + y : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" Meiro
+win + shift + v : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" Bitwarden
+win + shift + d : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" Yapfast
+win + shift + e : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" Zed
+win + alt + shift + m : conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\hypr\launch.ps1" MailCraft
+win + shift + f : explorer.exe $env:USERPROFILE
+win + shift + t : wt.exe btop
+win + shift + l : rundll32.exe user32.dll,LockWorkStation
+win + alt + o : nircmd mutesysvolume 2
+win + alt + i : nircmd mutesysvolume 2 default_record
+
+# Windows
+win + q : komorebic close
+win + t : komorebic toggle-float
+win + f : komorebic toggle-monocle
+win + alt + f : komorebic toggle-maximize
+win + r : komorebic flip-layout horizontal
+win + alt + l : komorebic change-layout columns
+win + alt + shift + l : komorebic change-layout bsp
+
+# Focus and move (arrows and h/j/k; l stays free as in Hyprland: win + l locks Windows)
+win + left : komorebic focus left
+win + right : komorebic focus right
+win + up : komorebic focus up
+win + down : komorebic focus down
+win + h : komorebic focus left
+win + j : komorebic focus down
+win + k : komorebic focus up
+win + shift + left : komorebic move left
+win + shift + right : komorebic move right
+win + shift + up : komorebic move up
+win + shift + down : komorebic move down
+win + shift + h : komorebic move left
+win + shift + j : komorebic move down
+win + shift + k : komorebic move up
+
+# Resize
+win + oem_minus : komorebic resize-axis horizontal decrease
+win + oem_plus : komorebic resize-axis horizontal increase
+win + shift + oem_minus : komorebic resize-axis vertical decrease
+win + shift + oem_plus : komorebic resize-axis vertical increase
+
+# Monitors: focus, move the window, move the workspace (left/up = previous, right/down = next)
+win + ctrl + alt + left : komorebic cycle-monitor previous
+win + ctrl + alt + up : komorebic cycle-monitor previous
+win + ctrl + alt + h : komorebic cycle-monitor previous
+win + ctrl + alt + k : komorebic cycle-monitor previous
+win + ctrl + alt + right : komorebic cycle-monitor next
+win + ctrl + alt + down : komorebic cycle-monitor next
+win + ctrl + alt + j : komorebic cycle-monitor next
+win + ctrl + alt + l : komorebic cycle-monitor next
+win + shift + ctrl + left : komorebic cycle-move-to-monitor previous
+win + shift + ctrl + up : komorebic cycle-move-to-monitor previous
+win + shift + ctrl + h : komorebic cycle-move-to-monitor previous
+win + shift + ctrl + k : komorebic cycle-move-to-monitor previous
+win + shift + ctrl + right : komorebic cycle-move-to-monitor next
+win + shift + ctrl + down : komorebic cycle-move-to-monitor next
+win + shift + ctrl + j : komorebic cycle-move-to-monitor next
+win + shift + ctrl + l : komorebic cycle-move-to-monitor next
+win + shift + alt + left : komorebic cycle-move-workspace-to-monitor previous
+win + shift + alt + right : komorebic cycle-move-workspace-to-monitor next
+win + shift + alt + up : komorebic cycle-move-workspace-to-monitor previous
+win + shift + alt + down : komorebic cycle-move-workspace-to-monitor next
+
+# Workspaces (komorebi counts from 0): focus, move and follow, send and stay
+win + 1 : komorebic focus-workspace 0
+win + 2 : komorebic focus-workspace 1
+win + 3 : komorebic focus-workspace 2
+win + 4 : komorebic focus-workspace 3
+win + 5 : komorebic focus-workspace 4
+win + 6 : komorebic focus-workspace 5
+win + 7 : komorebic focus-workspace 6
+win + 8 : komorebic focus-workspace 7
+win + 9 : komorebic focus-workspace 8
+win + shift + 1 : komorebic move-to-workspace 0
+win + shift + 2 : komorebic move-to-workspace 1
+win + shift + 3 : komorebic move-to-workspace 2
+win + shift + 4 : komorebic move-to-workspace 3
+win + shift + 5 : komorebic move-to-workspace 4
+win + shift + 6 : komorebic move-to-workspace 5
+win + shift + 7 : komorebic move-to-workspace 6
+win + shift + 8 : komorebic move-to-workspace 7
+win + shift + 9 : komorebic move-to-workspace 8
+win + shift + alt + 1 : komorebic send-to-workspace 0
+win + shift + alt + 2 : komorebic send-to-workspace 1
+win + shift + alt + 3 : komorebic send-to-workspace 2
+win + shift + alt + 4 : komorebic send-to-workspace 3
+win + shift + alt + 5 : komorebic send-to-workspace 4
+win + shift + alt + 6 : komorebic send-to-workspace 5
+win + shift + alt + 7 : komorebic send-to-workspace 6
+win + shift + alt + 8 : komorebic send-to-workspace 7
+win + shift + alt + 9 : komorebic send-to-workspace 8
+win + next : komorebic cycle-workspace next
+win + prior : komorebic cycle-workspace previous
+win + shift + next : komorebic cycle-move-to-workspace next
+win + shift + prior : komorebic cycle-move-to-workspace previous
+win + ctrl + down : komorebic cycle-move-to-workspace next
+win + ctrl + up : komorebic cycle-move-to-workspace previous
+
+# Not carried over: overview (SUPER+O), scratchpad (SUPER+S) and the mouse binds (wheel, drag); whkd has no mouse and komorebi no such features.
