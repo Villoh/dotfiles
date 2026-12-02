@@ -21,6 +21,9 @@ override_opacity = 70
 [appearance.panes]
 focus_pane_on_hover = true
 
+[appearance.input]
+input_mode = "waterfall"
+
 [general]
 default_session_mode = "agent"
 restore_session = false
