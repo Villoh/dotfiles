@@ -4,7 +4,6 @@
   "cross_monitor_move_behaviour": "Insert",
   "default_workspace_padding": 4,
   "default_container_padding": 4,
-  "focus_follows_mouse": "Komorebi",
   "mouse_follows_focus": false,
   "border": true,
   "border_width": 2,

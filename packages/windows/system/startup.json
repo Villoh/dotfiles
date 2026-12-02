@@ -15,7 +15,7 @@
       "args": "/bye",
       "windowStyle": 7
     },
-    {"name": "komorebi", "path": "%ProgramFiles%\\komorebi\\bin\\komorebic.exe", "args": "start --whkd --config \"%USERPROFILE%\\.config\\komorebi\\komorebi.json\"", "windowStyle": 7},
+    {"name": "komorebi", "path": "%ProgramFiles%\\komorebi\\bin\\komorebic.exe", "args": "start --whkd --masir --config \"%USERPROFILE%\\.config\\komorebi\\komorebi.json\"", "windowStyle": 7},
     { "name": "Hex", "tool": "github:anomalyco/hex", "exe": "hex.exe", "args": "app --hidden" },
     { "name": "Yapfast", "tool": "github:yapfast/yapfast", "exe": "yapfast.exe", "args": "--background" },
     { "name": "ZapFast", "tool": "github:crmne/zapfast", "exe": "zapfast.exe", "args": "--start-hidden" }
