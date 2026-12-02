@@ -1,8 +1,8 @@
 {
   "base": "dark",
   "colors": {
-    "window": "#0a0a0a",
-    "panel": "#000000",
+    "window": "#000000",
+    "panel": "#0a0a0a",
     "surface": "#1a1a1a",
     "surface_hover": "#1f1f1f",
     "surface_active": "#2e2e2e",
