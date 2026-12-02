@@ -28,7 +28,6 @@ This is an inventory of the packages declared in `settings.json`. Local paths re
 | `pi-pwsh-adapter` | PowerShell command adapter. |
 | `pi-cliproxy-usage` | Cliproxy usage display. |
 | `pi-permission-system` | Tool permission controls. |
-| `pi-codex-conversion` | Codex-related conversion helpers. |
 | `@villoh/pi-skills-manager` | Skill management. |
 
 ## Reserve
@@ -47,3 +46,4 @@ Tried and liked, not installed. Only one UI package at a time: they patch the sa
 | `@tintinweb/pi-tasks` | Untested and more than the simple todo workflow needs. |
 | `pi-interactive-shell` | Its overlay interferes with terminal UX. |
 | `pi-sandbox` | No Windows support; also requires `rg`. |
+| `@howaboua/pi-codex-conversion` | Codex-style tools, prompt, background shells and voice for GPT models. Only useful with GPT as the main model; voice needs Codex Live (404 on the Go plan) and `alsa-lib` in nix-ld. Dictation moved to Handy. Reinstall with `pi install npm:@howaboua/pi-codex-conversion`. |
