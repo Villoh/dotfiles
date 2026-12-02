@@ -25,7 +25,6 @@
 	--ansi15: {{dank16.color15.default.hex}};
 
 	/* Interface. */
-	--page: {{colors.surface_container_lowest.default.hex}};
 	--accent: {{colors.primary.default.hex}};
 	--ink: {{colors.on_surface.default.hex}};
 	--t1: {{colors.on_surface.default.hex}};
