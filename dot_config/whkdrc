@@ -76,34 +76,37 @@ win + shift + alt + right : komorebic cycle-move-workspace-to-monitor next
 win + shift + alt + up : komorebic cycle-move-workspace-to-monitor previous
 win + shift + alt + down : komorebic cycle-move-workspace-to-monitor next
 
-# Workspaces (komorebi counts from 0): focus, move and follow, send and stay
-win + 1 : komorebic focus-workspace 0
-win + 2 : komorebic focus-workspace 1
-win + 3 : komorebic focus-workspace 2
-win + 4 : komorebic focus-workspace 3
-win + 5 : komorebic focus-workspace 4
-win + 6 : komorebic focus-workspace 5
-win + 7 : komorebic focus-workspace 6
-win + 8 : komorebic focus-workspace 7
-win + 9 : komorebic focus-workspace 8
-win + shift + 1 : komorebic move-to-workspace 0
-win + shift + 2 : komorebic move-to-workspace 1
-win + shift + 3 : komorebic move-to-workspace 2
-win + shift + 4 : komorebic move-to-workspace 3
-win + shift + 5 : komorebic move-to-workspace 4
-win + shift + 6 : komorebic move-to-workspace 5
-win + shift + 7 : komorebic move-to-workspace 6
-win + shift + 8 : komorebic move-to-workspace 7
-win + shift + 9 : komorebic move-to-workspace 8
-win + shift + alt + 1 : komorebic send-to-workspace 0
-win + shift + alt + 2 : komorebic send-to-workspace 1
-win + shift + alt + 3 : komorebic send-to-workspace 2
-win + shift + alt + 4 : komorebic send-to-workspace 3
-win + shift + alt + 5 : komorebic send-to-workspace 4
-win + shift + alt + 6 : komorebic send-to-workspace 5
-win + shift + alt + 7 : komorebic send-to-workspace 6
-win + shift + alt + 8 : komorebic send-to-workspace 7
-win + shift + alt + 9 : komorebic send-to-workspace 8
+# Workspaces as in DMS: 1-5 on monitor 2 (left), 6-0 on monitor 3 (right); the keys act on a monitor and workspace of their own
+win + 1 : komorebic focus-monitor-workspace 0 0
+win + 2 : komorebic focus-monitor-workspace 0 1
+win + 3 : komorebic focus-monitor-workspace 0 2
+win + 4 : komorebic focus-monitor-workspace 0 3
+win + 5 : komorebic focus-monitor-workspace 0 4
+win + 6 : komorebic focus-monitor-workspace 1 0
+win + 7 : komorebic focus-monitor-workspace 1 1
+win + 8 : komorebic focus-monitor-workspace 1 2
+win + 9 : komorebic focus-monitor-workspace 1 3
+win + 0 : komorebic focus-monitor-workspace 1 4
+win + shift + 1 : komorebic move-to-monitor-workspace 0 0
+win + shift + 2 : komorebic move-to-monitor-workspace 0 1
+win + shift + 3 : komorebic move-to-monitor-workspace 0 2
+win + shift + 4 : komorebic move-to-monitor-workspace 0 3
+win + shift + 5 : komorebic move-to-monitor-workspace 0 4
+win + shift + 6 : komorebic move-to-monitor-workspace 1 0
+win + shift + 7 : komorebic move-to-monitor-workspace 1 1
+win + shift + 8 : komorebic move-to-monitor-workspace 1 2
+win + shift + 9 : komorebic move-to-monitor-workspace 1 3
+win + shift + 0 : komorebic move-to-monitor-workspace 1 4
+win + shift + alt + 1 : komorebic send-to-monitor-workspace 0 0
+win + shift + alt + 2 : komorebic send-to-monitor-workspace 0 1
+win + shift + alt + 3 : komorebic send-to-monitor-workspace 0 2
+win + shift + alt + 4 : komorebic send-to-monitor-workspace 0 3
+win + shift + alt + 5 : komorebic send-to-monitor-workspace 0 4
+win + shift + alt + 6 : komorebic send-to-monitor-workspace 1 0
+win + shift + alt + 7 : komorebic send-to-monitor-workspace 1 1
+win + shift + alt + 8 : komorebic send-to-monitor-workspace 1 2
+win + shift + alt + 9 : komorebic send-to-monitor-workspace 1 3
+win + shift + alt + 0 : komorebic send-to-monitor-workspace 1 4
 win + next : komorebic cycle-workspace next
 win + prior : komorebic cycle-workspace previous
 win + shift + next : komorebic cycle-move-to-workspace next
