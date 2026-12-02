@@ -8,7 +8,9 @@
         { "PackageIdentifier": "AltSnap.AltSnap" },
         { "PackageIdentifier": "LGUG2Z.komorebi" },
         { "PackageIdentifier": "LGUG2Z.whkd" },
-        { "PackageIdentifier": "LGUG2Z.masir" }
+        { "PackageIdentifier": "LGUG2Z.masir" },
+        { "PackageIdentifier": "AmN.yasb" },
+        { "PackageIdentifier": "Flow-Launcher.Flow-Launcher" }
       ],
       "SourceDetails": {
         "Argument": "https://cdn.winget.microsoft.com/cache",

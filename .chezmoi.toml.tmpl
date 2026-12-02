@@ -9,7 +9,7 @@
 {{- $linuxOnly := list "zsh" "mail" "nchat" "freetube" "concord" "dms" -}}
 {{- /* aether = the desktop shell (Aether: Caelestia on Quickshell + AetherWM) and its ~/.config/{caelestia,hypr} */ -}}
 {{- /* btop, fastfetch, starship, alacritty: NixOS/Home Manager owns their Linux configs */ -}}
-{{- $windowsOnly := list "aether" "nilesoft" "altsnap" "warp" "windows_terminal" "junctions" "startup" "btop" "fastfetch" "starship" "alacritty" -}}
+{{- $windowsOnly := list "aether" "nilesoft" "altsnap" "flow_launcher" "warp" "windows_terminal" "junctions" "startup" "btop" "fastfetch" "starship" "alacritty" -}}
 {{- /* Modules turned off by the minimal profile; everything else stays on */ -}}
 {{- /* Off in minimal: personal apps and extras. Aether stays on: new users get the desktop. */ -}}
 {{- $minimalOff := list "ai_agents" "mail" "nchat" "freetube" "concord" "nilesoft" "altsnap" "warp" "startup" -}}
