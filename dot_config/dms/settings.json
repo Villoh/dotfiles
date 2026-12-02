@@ -388,7 +388,7 @@
     "apps": "list"
   },
   "keybindsFloatingWindow": true,
-  "networkPreference": "wifi",
+  "networkPreference": "auto",
   "cursorSettings": {
     "theme": "Bibata-Modern-Classic",
     "size": 24,

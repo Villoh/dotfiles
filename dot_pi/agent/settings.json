@@ -39,7 +39,7 @@
     "npm"
   ],
   "hideThinkingBlock": false,
-  "theme": "DMS",
+  "theme": "system",
   "modelRoles": {
     "steward": "cliproxyapi/gpt-6-luna",
     "expert": "cliproxyapi/claude-opus-5-5",
