@@ -1,6 +1,7 @@
 {
   "version": 1,
   "surfaces": [
+    "header",
     "editor",
     "sidebar",
     "tool-cards",
