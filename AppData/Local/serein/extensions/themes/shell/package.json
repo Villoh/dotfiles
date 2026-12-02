@@ -1,0 +1,65 @@
+{
+  "local_theme": true,
+  "grants": [],
+  "reviewed": false,
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "download_bytes": 1,
+  "package": {
+    "manifest": {
+      "api_version": 1,
+      "id": "shell",
+      "name": "shell",
+      "version": "1.0.0",
+      "author": "dotfiles",
+      "license": "MIT",
+      "source": "",
+      "kind": "theme"
+    },
+    "theme": {
+      "dark": {
+        "colors": {
+          "base": "#0a0a0a",
+          "sidebar": "#111111",
+          "chat": "#0a0a0a",
+          "raised": "#171717",
+          "hover": "#1f1f1f",
+          "selected": "#292929",
+          "border": "#2e2e2e",
+          "text_strong": "#ededed",
+          "text": "#a1a1a1",
+          "muted": "#454545",
+          "link": "#8e4ec6",
+          "accent": "#52a8ff",
+          "accent_text": "#0a0a0a",
+          "positive": "#45a557",
+          "warning": "#ffb224",
+          "danger": "#e5484d",
+          "mention_bg": "#0f2a4a",
+          "mention_text": "#cfe5ff"
+        }
+      },
+      "light": {
+        "colors": {
+          "base": "#0a0a0a",
+          "sidebar": "#111111",
+          "chat": "#0a0a0a",
+          "raised": "#171717",
+          "hover": "#1f1f1f",
+          "selected": "#292929",
+          "border": "#2e2e2e",
+          "text_strong": "#ededed",
+          "text": "#a1a1a1",
+          "muted": "#454545",
+          "link": "#8e4ec6",
+          "accent": "#52a8ff",
+          "accent_text": "#0a0a0a",
+          "positive": "#45a557",
+          "warning": "#ffb224",
+          "danger": "#e5484d",
+          "mention_bg": "#0f2a4a",
+          "mention_text": "#cfe5ff"
+        }
+      }
+    }
+  }
+}

@@ -8,8 +8,8 @@ $chezmoisrc = ("{{ .chezmoi.sourceDir }}").Replace('/', '\')
 $logFile    = "$env:TEMP\chezmoi-nilesoft-$(Get-Date -Format 'yyyyMMdd-HHmmss').log"
 $tmpScript  = "$env:TEMP\chezmoi-nilesoft.ps1"
 
-# imports\theme.nss imports this file; Aether rewrites it, so it is only seeded when missing.
-$theme = "$env:LOCALAPPDATA\aether-theme\nilesoft.nss"
+# imports\theme.nss imports this file; it is only seeded when missing, so a local edit survives.
+$theme = "$env:LOCALAPPDATA\nilesoft-theme\theme.nss"
 if (-not (Test-Path $theme)) {
     New-Item -ItemType Directory -Force -Path (Split-Path $theme) | Out-Null
     Copy-Item "$chezmoisrc\program_files\nilesoft\theme-vercel-geist.nss" $theme

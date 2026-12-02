@@ -277,7 +277,7 @@
     {
         "defaults":
         {
-            "colorScheme": "Aether",
+            "colorScheme": "Vercel Geist",
             "font":
             {
                 "face": "CaskaydiaCove Nerd Font"
@@ -373,11 +373,11 @@
         }
     ],
     "showTabsInTitlebar": true,
-    "theme": "Aether",
+    "theme": "Geist",
     "themes":
     [
         {
-            "name": "Aether",
+            "name": "Geist",
             "tab":
             {
                 "background": "#80808040",

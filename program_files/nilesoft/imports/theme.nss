@@ -1,3 +1,3 @@
-// The theme lives outside Program Files so Aether can rewrite it with the wallpaper's colours
-// (dot_config/aether-theme/templates/nilesoft.nss.in); Vercel Geist until it does.
-import '@user.localappdata\aether-theme\nilesoft.nss'
+// The theme lives outside Program Files so it can change without elevation; the chezmoi script seeds it with
+// Vercel Geist (program_files/nilesoft/theme-vercel-geist.nss) when missing.
+import '@user.localappdata\nilesoft-theme\theme.nss'

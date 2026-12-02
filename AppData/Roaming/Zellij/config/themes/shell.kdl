@@ -1,0 +1,129 @@
+// Static Vercel Geist theme (rendered once from the old aether-theme template, now edited by hand): zellij.kdl.in, ported from matugen/dms/templates/zellij.kdl.
+themes {
+    shell {
+        text_unselected {
+            base "#ededed"
+            background "#0a0a0a"
+            emphasis_0 "#ffb224"
+            emphasis_1 "#12a594"
+            emphasis_2 "#45a557"
+            emphasis_3 "#ea3e83"
+        }
+        text_selected {
+            base "#ededed"
+            background "#1f1f1f"
+            emphasis_0 "#ffb224"
+            emphasis_1 "#12a594"
+            emphasis_2 "#45a557"
+            emphasis_3 "#ea3e83"
+        }
+        ribbon_selected {
+            base "#0a0a0a"
+            background "#52a8ff"
+            emphasis_0 "#e5484d"
+            emphasis_1 "#ffb224"
+            emphasis_2 "#ea3e83"
+            emphasis_3 "#12a594"
+        }
+        ribbon_unselected {
+            base "#ededed"
+            background "#1f1f1f"
+            emphasis_0 "#e5484d"
+            emphasis_1 "#ededed"
+            emphasis_2 "#0072f5"
+            emphasis_3 "#ea3e83"
+        }
+        table_title {
+            base "#52a8ff"
+            background "#0a0a0a"
+            emphasis_0 "#ffb224"
+            emphasis_1 "#12a594"
+            emphasis_2 "#0072f5"
+            emphasis_3 "#ea3e83"
+        }
+        table_cell_selected {
+            base "#ededed"
+            background "#1f1f1f"
+            emphasis_0 "#ffb224"
+            emphasis_1 "#12a594"
+            emphasis_2 "#45a557"
+            emphasis_3 "#ea3e83"
+        }
+        table_cell_unselected {
+            base "#ededed"
+            background "#0a0a0a"
+            emphasis_0 "#ffb224"
+            emphasis_1 "#12a594"
+            emphasis_2 "#45a557"
+            emphasis_3 "#ea3e83"
+        }
+        list_selected {
+            base "#ededed"
+            background "#1f1f1f"
+            emphasis_0 "#ffb224"
+            emphasis_1 "#12a594"
+            emphasis_2 "#45a557"
+            emphasis_3 "#ea3e83"
+        }
+        list_unselected {
+            base "#ededed"
+            background "#0a0a0a"
+            emphasis_0 "#ffb224"
+            emphasis_1 "#12a594"
+            emphasis_2 "#45a557"
+            emphasis_3 "#ea3e83"
+        }
+        frame_selected {
+            base "#52a8ff"
+            background "#0a0a0a"
+            emphasis_0 "#ffb224"
+            emphasis_1 "#12a594"
+            emphasis_2 "#ffb224"
+            emphasis_3 "#ea3e83"
+        }
+        frame_unselected {
+            base "#454545"
+            background "#0a0a0a"
+            emphasis_0 "#ffb224"
+            emphasis_1 "#12a594"
+            emphasis_2 "#ffb224"
+            emphasis_3 "#ea3e83"
+        }
+        frame_highlight {
+            base "#ffb224"
+            background "#0a0a0a"
+            emphasis_0 "#ffb224"
+            emphasis_1 "#52a8ff"
+            emphasis_2 "#45a557"
+            emphasis_3 "#e5484d"
+        }
+        exit_code_success {
+            base "#45a557"
+            background "#0a0a0a"
+            emphasis_0 "#12a594"
+            emphasis_1 "#0a0a0a"
+            emphasis_2 "#ea3e83"
+            emphasis_3 "#454545"
+        }
+        exit_code_error {
+            base "#e5484d"
+            background "#0a0a0a"
+            emphasis_0 "#ffb224"
+            emphasis_1 "#0a0a0a"
+            emphasis_2 "#0a0a0a"
+            emphasis_3 "#0a0a0a"
+        }
+        multiplayer_user_colors {
+            player_1 "#52a8ff"
+            player_2 "#0072f5"
+            player_3 "#8e4ec6"
+            player_4 "#ffb224"
+            player_5 "#12a594"
+            player_6 "#ea3e83"
+            player_7 "#e5484d"
+            player_8 "#45a557"
+            player_9 "#8e4ec6"
+            player_10 "#12a594"
+        }
+    }
+}

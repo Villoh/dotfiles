@@ -1,7 +1,7 @@
 {
   "shortcuts": [
     { "name": "ZapFast", "tool": "github:crmne/zapfast", "exe": "zapfast.exe" },
-    { "name": "Yapfast", "tool": "github:yapfast/yapfast", "exe": "yapfast.exe", "args": "--theme-dev \"%LOCALAPPDATA%\\aether-theme\\yapfast\"" },
+    { "name": "Yapfast", "tool": "github:yapfast/yapfast", "exe": "yapfast.exe", "args": "--theme-dev \"%LOCALAPPDATA%\\yapfast-theme\"" },
     { "name": "Serein", "tool": "github:ViceVerse-cz/Serein", "exe": "serein.exe" },
     { "name": "Flectar Mail", "tool": "github:flectar/mail", "exe": "flectar-mail.exe" },
     { "name": "MailCraft", "tool": "github:UCSLabs/mailcraft", "exe": "mailcraft.exe" },

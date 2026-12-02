@@ -23,10 +23,9 @@ dot_config/micro/buffers/
 
 # Yazi plugins/flavors — managed via ya pack install
 dot_config/yazi/plugins/
-dot_config/yazi/flavors/
+dot_config/yazi/flavors/*
+!dot_config/yazi/flavors/shell.yazi/
 
-# Zed theme written by Aether (%APPDATA%\Zed is a junction to dot_config/zed)
-dot_config/zed/themes/Aether.json
 
 # OpenCode — runtime deps, not config
 dot_config/opencode/node_modules/

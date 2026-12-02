@@ -1,0 +1,50 @@
+/* Static Vercel Geist theme (rendered once from the old aether-theme template, now edited by hand): tern.css.in, ported from matugen/dms/templates/tern.css (dark only). */
+:root {
+	color-scheme: dark;
+
+	/* Terminal (also what programs get from OSC 4/10/11/12). */
+	--tv-bg: #0a0a0a;
+	--tv-fg: #ededed;
+	--tv-cur: #52a8ff;
+	--tv-cur-ink: #0a0a0a;
+	--ansi0: #0a0a0a;
+	--ansi1: #e5484d;
+	--ansi2: #45a557;
+	--ansi3: #ffb224;
+	--ansi4: #0072f5;
+	--ansi5: #ea3e83;
+	--ansi6: #12a594;
+	--ansi7: #a1a1a1;
+	--ansi8: #454545;
+	--ansi9: #e5484d;
+	--ansi10: #62c073;
+	--ansi11: #ffb224;
+	--ansi12: #52a8ff;
+	--ansi13: #8e4ec6;
+	--ansi14: #12a594;
+	--ansi15: #ededed;
+
+	/* Interface. */
+	--accent: #52a8ff;
+	--ink: #ededed;
+	--t1: #ededed;
+	--t2: #a1a1a1;
+	--t3: #454545;
+	--t4: #2e2e2e;
+	--ok: #45a557;
+	--bad: #e5484d;
+	--warn: #ffb224;
+
+	/* Highlighted code and omp's chats. */
+	--tk-comment: #454545;
+	--tk-keyword: #ea3e83;
+	--tk-function: #0072f5;
+	--tk-string: #45a557;
+	--tk-number: #ffb224;
+	--tk-type: #12a594;
+	--tk-tag: #e5484d;
+	--tk-heading: #52a8ff;
+	--tk-link: #8e4ec6;
+	--omp-mdHeading: #52a8ff;
+	--omp-mdLink: #8e4ec6;
+}

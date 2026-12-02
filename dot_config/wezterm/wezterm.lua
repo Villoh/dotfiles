@@ -41,7 +41,7 @@ local geist = {
 local config = wezterm.config_builder and wezterm.config_builder() or {}
 
 -- =============================================================================
--- THEME — Vercel Geist, with Aether's colours on top (Windows)
+-- THEME — Vercel Geist
 -- =============================================================================
 
 config.color_schemes = {
@@ -75,17 +75,6 @@ config.colors = {
     new_tab_hover      = { bg_color = geist.surface_alt, fg_color = geist.text },
   },
 }
-
--- Aether (Windows) renders the wallpaper's colours; they win over the theme above while the file exists
-local localappdata = os.getenv("LOCALAPPDATA") -- unset outside Windows
-if localappdata then
-  local aether = localappdata .. "/aether-theme/wezterm.toml"
-  local ok, colors = pcall(wezterm.color.load_scheme, aether)
-  if ok then
-    wezterm.add_to_config_reload_watch_list(aether)
-    config.colors = colors
-  end
-end
 
 -- =============================================================================
 -- FONT

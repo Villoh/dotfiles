@@ -1,0 +1,24 @@
+# Static Vercel Geist theme (rendered once from the old aether-theme template, now edited by hand): sheprd.conf.in, ported from matugen/dms/templates/sheprd.conf.
+background = #0a0a0a
+foreground = #ededed
+cursor-color = #52a8ff
+cursor-text = #0a0a0a
+selection-background = #0f2a4a
+selection-foreground = #cfe5ff
+
+palette = 0=#0a0a0a
+palette = 1=#e5484d
+palette = 2=#45a557
+palette = 3=#ffb224
+palette = 4=#0072f5
+palette = 5=#ea3e83
+palette = 6=#12a594
+palette = 7=#a1a1a1
+palette = 8=#454545
+palette = 9=#e5484d
+palette = 10=#62c073
+palette = 11=#ffb224
+palette = 12=#52a8ff
+palette = 13=#8e4ec6
+palette = 14=#12a594
+palette = 15=#ededed

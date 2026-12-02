@@ -1,0 +1,25 @@
+# Static Vercel Geist theme (rendered once from the old aether-theme template, now edited by hand): warp.yaml.in, ported from matugen/dms/templates/warp.yaml.
+background: "#0a0a0a"
+foreground: "#ededed"
+accent: "#52a8ff"
+cursor: "#52a8ff"
+details: darker
+terminal_colors:
+  normal:
+    black: "#0a0a0a"
+    red: "#e5484d"
+    green: "#45a557"
+    yellow: "#ffb224"
+    blue: "#0072f5"
+    magenta: "#ea3e83"
+    cyan: "#12a594"
+    white: "#a1a1a1"
+  bright:
+    black: "#454545"
+    red: "#e5484d"
+    green: "#62c073"
+    yellow: "#ffb224"
+    blue: "#52a8ff"
+    magenta: "#8e4ec6"
+    cyan: "#12a594"
+    white: "#ededed"

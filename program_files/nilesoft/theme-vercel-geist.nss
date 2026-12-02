@@ -1,4 +1,5 @@
-// Vercel Geist palette (dark): the theme until Aether writes its own (run_onchange_after_06 seeds it).
+// Vercel Geist palette (dark): seeded into %LOCALAPPDATA%
+ilesoft-theme	heme.nss when missing
 theme
 {
 	name = "modern"

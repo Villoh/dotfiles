@@ -6,10 +6,9 @@
 # =============================================================================
 
 # -----------------------------------------------------------------------------
-# IMPORTS - Vercel Geist theme, then Aether's colours over it (written by Aether from
-# ~/.config/aether-theme/templates/alacritty.toml.in; an import that does not exist yet is ignored)
+# IMPORTS - Vercel Geist theme
 # -----------------------------------------------------------------------------
-general.import = ["~\\AppData\\Roaming\\alacritty\\vercel-geist.toml", "~\\AppData\\Local\\aether-theme\\alacritty.toml"]
+general.import = ["~\\AppData\\Roaming\\alacritty\\vercel-geist.toml"]
 
 # -----------------------------------------------------------------------------
 # SHELL - PowerShell 7+

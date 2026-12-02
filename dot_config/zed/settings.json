@@ -61,9 +61,8 @@
       }
     }
   },
-  // Written by Aether to themes/Aether.json (dot_config/aether-theme/templates/zed.json.in).
   "windows": {
-    "theme": "Aether"
+    "theme": "Vercel Dark"
   },
   "theme_overrides": {
     "Aura Dark": {

@@ -1,0 +1,47 @@
+{
+  "theme_api": 1,
+  "id": "local.dotfiles.shell",
+  "name": "shell",
+  "version": "1.0.0",
+  "description": "Vercel Geist.",
+  "authors": ["dotfiles"],
+  "license": "CC0-1.0",
+  "variants": {
+    "dark": {
+      "base": "yap",
+      "colours": {
+        "rail": "#0a0a0a",
+        "sidebar": "#111111",
+        "panel": "#0a0a0a",
+        "chat": "#0a0a0a",
+        "stage": "#0a0a0a",
+        "raised": "#171717",
+        "field": "#1f1f1f",
+        "sunken": "#0a0a0a",
+        "hover": "#1f1f1f",
+        "active": "#292929",
+        "row-hover": "#111111",
+        "line": "#2e2e2e",
+        "edge": "#0a0a0a",
+        "text": "#ededed",
+        "secondary": "#a1a1a1",
+        "muted": "#a1a1a1",
+        "faint": "#454545b3",
+        "accent": "#52a8ff",
+        "accent-hover": "#d3e6ff",
+        "on-accent": "#0a0a0a",
+        "accent-soft": "#52a8ff26",
+        "live": "#45a557",
+        "loud": "#ffb224",
+        "link": "#8e4ec6",
+        "button-default": "#292929",
+        "button-default-hover": "#2e2e2e",
+        "overlay": "#ffffff",
+        "shimmer": "#ffffff10",
+        "reply-spine": "#2e2e2e",
+        "tooltip": "#0a0a0a",
+        "avatar": "#454545"
+      }
+    }
+  }
+}
