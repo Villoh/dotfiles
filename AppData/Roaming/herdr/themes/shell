@@ -1,24 +1,24 @@
-# Static Vercel Geist theme (rendered once from the old aether-theme template, now edited by hand): sheprd.conf.in, ported from matugen/dms/templates/sheprd.conf.
+# Static Vercel Geist theme (palette of the Vercel Dark theme in zed/themes/vercel-theme.json): sheprd.conf.in, ported from matugen/dms/templates/sheprd.conf.
 background = #0a0a0a
 foreground = #ededed
 cursor-color = #52a8ff
 cursor-text = #0a0a0a
-selection-background = #0f2a4a
-selection-foreground = #cfe5ff
+selection-background = #182a3b
+selection-foreground = #ededed
 
-palette = 0=#0a0a0a
-palette = 1=#e5484d
-palette = 2=#45a557
-palette = 3=#ffb224
-palette = 4=#0072f5
-palette = 5=#ea3e83
-palette = 6=#12a594
-palette = 7=#a1a1a1
-palette = 8=#454545
-palette = 9=#e5484d
-palette = 10=#62c073
-palette = 11=#ffb224
+palette = 0=#000000
+palette = 1=#f32e40
+palette = 2=#00ac3a
+palette = 3=#ffae00
+palette = 4=#52a8ff
+palette = 5=#9440d5
+palette = 6=#00aa95
+palette = 7=#a0a0a0
+palette = 8=#676767
+palette = 9=#f32e40
+palette = 10=#00ac3a
+palette = 11=#ffae00
 palette = 12=#52a8ff
-palette = 13=#8e4ec6
-palette = 14=#12a594
+palette = 13=#9440d5
+palette = 14=#00aa95
 palette = 15=#ededed

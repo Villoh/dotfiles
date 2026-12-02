@@ -1,4 +1,4 @@
-# Static Vercel Geist theme (rendered once from the old aether-theme template, now edited by hand): yazi-flavor.toml.in, ported from matugen/dms/templates/yazi-flavor.toml.
+# Static Vercel Geist theme (palette of the Vercel Dark theme in zed/themes/vercel-theme.json): yazi-flavor.toml.in, ported from matugen/dms/templates/yazi-flavor.toml.
 # Yazi flavor generated from the DMS Material palette. Do not edit the output:
 # ~/.config/yazi/flavors/shell.yazi/flavor.toml is rewritten on every
 # wallpaper/theme change. Layout follows yazi-config/preset/theme-dark.toml.
@@ -8,58 +8,58 @@
 [mgr]
 cwd = { fg = "#52a8ff", bold = true }
 
-find_keyword  = { fg = "#8e4ec6", bold = true, italic = true, underline = true }
-find_position = { fg = "#12a594", bg = "reset", bold = true, italic = true }
+find_keyword  = { fg = "#c472fb", bold = true, italic = true, underline = true }
+find_position = { fg = "#00aa95", bg = "reset", bold = true, italic = true }
 
-symlink_target = { fg = "#454545", italic = true }
+symlink_target = { fg = "#676767", italic = true }
 
-marker_copied   = { fg = "#45a557", bg = "#45a557" }
-marker_cut      = { fg = "#e5484d", bg = "#e5484d" }
-marker_marked   = { fg = "#8e4ec6", bg = "#8e4ec6" }
-marker_selected = { fg = "#ffb224", bg = "#ffb224" }
+marker_copied   = { fg = "#00ac3a", bg = "#00ac3a" }
+marker_cut      = { fg = "#f32e40", bg = "#f32e40" }
+marker_marked   = { fg = "#c472fb", bg = "#c472fb" }
+marker_selected = { fg = "#ffae00", bg = "#ffae00" }
 
-count_copied   = { fg = "#0a0a0a", bg = "#45a557", bold = true }
-count_cut      = { fg = "#0a0a0a", bg = "#e5484d", bold = true }
-count_selected = { fg = "#0a0a0a", bg = "#ffb224", bold = true }
+count_copied   = { fg = "#0a0a0a", bg = "#00ac3a", bold = true }
+count_cut      = { fg = "#0a0a0a", bg = "#f32e40", bold = true }
+count_selected = { fg = "#0a0a0a", bg = "#ffae00", bold = true }
 
 border_style = { fg = "#2e2e2e" }
 
 [tabs]
 active   = { fg = "#0a0a0a", bg = "#52a8ff", bold = true }
-inactive = { fg = "#a1a1a1", bg = "#1f1f1f" }
+inactive = { fg = "#a0a0a0", bg = "#1f1f1f" }
 
 [mode]
 normal_main = { fg = "#0a0a0a", bg = "#52a8ff", bold = true }
 normal_alt  = { fg = "#52a8ff", bg = "#1f1f1f" }
 
-select_main = { fg = "#ededed", bg = "#8e4ec6", bold = true }
-select_alt  = { fg = "#8e4ec6", bg = "#1f1f1f" }
+select_main = { fg = "#0a0a0a", bg = "#c472fb", bold = true }
+select_alt  = { fg = "#c472fb", bg = "#1f1f1f" }
 
-unset_main = { fg = "#0a0a0a", bg = "#e5484d", bold = true }
-unset_alt  = { fg = "#e5484d", bg = "#1f1f1f" }
+unset_main = { fg = "#ededed", bg = "#f32e40", bold = true }
+unset_alt  = { fg = "#f32e40", bg = "#1f1f1f" }
 
 [indicator]
 parent  = { bg = "#1f1f1f" }
-current = { fg = "#cfe5ff", bg = "#0f2a4a", bold = true }
+current = { fg = "#ededed", bg = "#182a3b", bold = true }
 preview = { bg = "#1f1f1f" }
 
 [status]
-overall = { fg = "#a1a1a1" }
+overall = { fg = "#a0a0a0" }
 
 perm_sep   = { fg = "#2e2e2e" }
-perm_type  = { fg = "#45a557" }
-perm_read  = { fg = "#ffb224" }
-perm_write = { fg = "#e5484d" }
-perm_exec  = { fg = "#12a594" }
+perm_type  = { fg = "#00ac3a" }
+perm_read  = { fg = "#ffae00" }
+perm_write = { fg = "#f32e40" }
+perm_exec  = { fg = "#00aa95" }
 
 progress_label  = { fg = "#ededed", bold = true }
 progress_normal = { fg = "#52a8ff", bg = "#1f1f1f" }
-progress_error  = { fg = "#0a0a0a", bg = "#e5484d" }
+progress_error  = { fg = "#ededed", bg = "#f32e40" }
 
 [which]
 border          = { fg = "#52a8ff" }
-cand            = { fg = "#12a594", bold = true }
-rest            = { fg = "#454545" }
+cand            = { fg = "#00aa95", bold = true }
+rest            = { fg = "#676767" }
 desc            = { fg = "#ededed" }
 separator_style = { fg = "#2e2e2e" }
 
@@ -67,76 +67,76 @@ separator_style = { fg = "#2e2e2e" }
 border  = { fg = "#52a8ff" }
 title   = { fg = "#52a8ff", bold = true }
 btn_yes = { fg = "#0a0a0a", bg = "#52a8ff", bold = true }
-btn_no  = { fg = "#a1a1a1" }
+btn_no  = { fg = "#a0a0a0" }
 
 [spot]
 border   = { fg = "#52a8ff" }
 title    = { fg = "#52a8ff", bold = true }
 tbl_col  = { fg = "#52a8ff" }
-tbl_cell = { fg = "#cfe5ff", bg = "#0f2a4a" }
+tbl_cell = { fg = "#ededed", bg = "#182a3b" }
 
 [notify]
 title_info  = { fg = "#52a8ff", bold = true }
-title_warn  = { fg = "#ffb224", bold = true }
-title_error = { fg = "#e5484d", bold = true }
+title_warn  = { fg = "#ffae00", bold = true }
+title_error = { fg = "#f32e40", bold = true }
 
 [pick]
 border   = { fg = "#52a8ff" }
-active   = { fg = "#cfe5ff", bg = "#0f2a4a", bold = true }
+active   = { fg = "#ededed", bg = "#182a3b", bold = true }
 inactive = { fg = "#ededed" }
 
 [input]
 border   = { fg = "#52a8ff" }
 title    = { fg = "#52a8ff", bold = true }
 value    = { fg = "#ededed" }
-selected = { fg = "#cfe5ff", bg = "#0f2a4a" }
+selected = { fg = "#ededed", bg = "#182a3b" }
 
 [cmp]
 border   = { fg = "#52a8ff" }
-active   = { fg = "#cfe5ff", bg = "#0f2a4a", bold = true }
+active   = { fg = "#ededed", bg = "#182a3b", bold = true }
 inactive = { fg = "#ededed" }
 
 [tasks]
 border  = { fg = "#52a8ff" }
 title   = { fg = "#52a8ff", bold = true }
-hovered = { fg = "#cfe5ff", bg = "#0f2a4a", bold = true }
+hovered = { fg = "#ededed", bg = "#182a3b", bold = true }
 
 [help]
 border  = { fg = "#52a8ff" }
-chord   = { fg = "#12a594", bold = true }
+chord   = { fg = "#00aa95", bold = true }
 action  = { fg = "#ededed" }
-hovered = { fg = "#cfe5ff", bg = "#0f2a4a", bold = true }
+hovered = { fg = "#ededed", bg = "#182a3b", bold = true }
 
 # Git signs (git.yazi): same dank16 mapping Strata uses for diffs.
 [git]
-unknown   = { fg = "#454545" }
+unknown   = { fg = "#676767" }
 ignored   = { fg = "#2e2e2e" }
-untracked = { fg = "#12a594" }
-unstaged  = { fg = "#ffb224" }
-staged    = { fg = "#45a557" }
-added     = { fg = "#45a557" }
-deleted   = { fg = "#e5484d", bold = true }
-updated   = { fg = "#0072f5" }
-clean     = { fg = "#45a557" }
+untracked = { fg = "#00aa95" }
+unstaged  = { fg = "#ffae00" }
+staged    = { fg = "#00ac3a" }
+added     = { fg = "#00ac3a" }
+deleted   = { fg = "#f32e40", bold = true }
+updated   = { fg = "#52a8ff" }
+clean     = { fg = "#00ac3a" }
 
 [filetype]
 rules = [
 	# Image
-	{ mime = "**/image/*", fg = "#ffb224" },
+	{ mime = "**/image/*", fg = "#ffae00" },
 	# Media
-	{ mime = "**/{audio,video}/*", fg = "#ea3e83" },
+	{ mime = "**/{audio,video}/*", fg = "#9440d5" },
 	# Archive
-	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#e5484d" },
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#f32e40" },
 	# Document
-	{ mime = "**/application/{pdf,doc,rtf}", fg = "#12a594" },
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#00aa95" },
 	# Virtual file system
-	{ mime = "vfs/{absent,stale}", fg = "#454545" },
+	{ mime = "vfs/{absent,stale}", fg = "#676767" },
 	# Special file
-	{ url = "*", is = "orphan", bg = "#e5484d" },
-	{ url = "*", is = "exec", fg = "#45a557" },
+	{ url = "*", is = "orphan", bg = "#f32e40" },
+	{ url = "*", is = "exec", fg = "#00ac3a" },
 	# Dummy file
-	{ url = "*", is = "dummy", bg = "#e5484d" },
-	{ url = "*/", is = "dummy", bg = "#e5484d" },
+	{ url = "*", is = "dummy", bg = "#f32e40" },
+	{ url = "*/", is = "dummy", bg = "#f32e40" },
 	# Fallback
 	{ url = "*/", fg = "#52a8ff" },
 ]

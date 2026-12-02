@@ -23,8 +23,8 @@ theme
 		{
 			normal = #ededed
 			select = #ededed
-			normal-disabled = #45a557
-			select-disabled = #45a557
+			normal-disabled = #00ac3a
+			select-disabled = #00ac3a
 		}
 
 		back
@@ -46,7 +46,7 @@ theme
 	{
 		enabled = true
 		size = 1
-		color = #8e4ec6
+		color = #c472fb
 		opacity = 100
 		radius = 2
 	}
@@ -67,15 +67,15 @@ theme
 
 	symbol
 	{
-		normal = #8e4ec6
-		select = #0072f5
-		normal-disabled = #45a557
-		select-disabled = #45a557
+		normal = #c472fb
+		select = #52a8ff
+		normal-disabled = #00ac3a
+		select-disabled = #00ac3a
 	}
 
 	image
 	{
 		enabled = true
-		color = [#ededed, #8e4ec6, #0a0a0a]
+		color = [#ededed, #c472fb, #0a0a0a]
 	}
 }

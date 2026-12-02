@@ -1,4 +1,4 @@
-/* Static Vercel Geist theme (rendered once from the old aether-theme template, now edited by hand): tern.css.in, ported from matugen/dms/templates/tern.css (dark only). */
+/* Static Vercel Geist theme (palette of the Vercel Dark theme in zed/themes/vercel-theme.json): tern.css.in, ported from matugen/dms/templates/tern.css (dark only). */
 :root {
 	color-scheme: dark;
 
@@ -7,44 +7,44 @@
 	--tv-fg: #ededed;
 	--tv-cur: #52a8ff;
 	--tv-cur-ink: #0a0a0a;
-	--ansi0: #0a0a0a;
-	--ansi1: #e5484d;
-	--ansi2: #45a557;
-	--ansi3: #ffb224;
-	--ansi4: #0072f5;
-	--ansi5: #ea3e83;
-	--ansi6: #12a594;
-	--ansi7: #a1a1a1;
-	--ansi8: #454545;
-	--ansi9: #e5484d;
-	--ansi10: #62c073;
-	--ansi11: #ffb224;
+	--ansi0: #000000;
+	--ansi1: #f32e40;
+	--ansi2: #00ac3a;
+	--ansi3: #ffae00;
+	--ansi4: #52a8ff;
+	--ansi5: #9440d5;
+	--ansi6: #00aa95;
+	--ansi7: #a0a0a0;
+	--ansi8: #676767;
+	--ansi9: #f32e40;
+	--ansi10: #00ac3a;
+	--ansi11: #ffae00;
 	--ansi12: #52a8ff;
-	--ansi13: #8e4ec6;
-	--ansi14: #12a594;
+	--ansi13: #9440d5;
+	--ansi14: #00aa95;
 	--ansi15: #ededed;
 
 	/* Interface. */
 	--accent: #52a8ff;
 	--ink: #ededed;
 	--t1: #ededed;
-	--t2: #a1a1a1;
-	--t3: #454545;
+	--t2: #a0a0a0;
+	--t3: #676767;
 	--t4: #2e2e2e;
-	--ok: #45a557;
-	--bad: #e5484d;
-	--warn: #ffb224;
+	--ok: #00ac3a;
+	--bad: #f32e40;
+	--warn: #ffae00;
 
 	/* Highlighted code and omp's chats. */
-	--tk-comment: #454545;
-	--tk-keyword: #ea3e83;
-	--tk-function: #0072f5;
-	--tk-string: #45a557;
-	--tk-number: #ffb224;
-	--tk-type: #12a594;
-	--tk-tag: #e5484d;
+	--tk-comment: #676767;
+	--tk-keyword: #9440d5;
+	--tk-function: #52a8ff;
+	--tk-string: #00ac3a;
+	--tk-number: #ffae00;
+	--tk-type: #00aa95;
+	--tk-tag: #f32e40;
 	--tk-heading: #52a8ff;
-	--tk-link: #8e4ec6;
+	--tk-link: #c472fb;
 	--omp-mdHeading: #52a8ff;
-	--omp-mdLink: #8e4ec6;
+	--omp-mdLink: #c472fb;
 }

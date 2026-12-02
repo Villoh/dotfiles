@@ -3,7 +3,7 @@
 [colors.primary]
 background = "#0a0a0a"
 foreground = "#ededed"
-dim_foreground = "#8f8f8f"
+dim_foreground = "#878787"
 bright_foreground = "#ededed"
 
 [colors.cursor]
@@ -12,56 +12,56 @@ cursor = "#ededed"
 
 [colors.vi_mode_cursor]
 text = "#0a0a0a"
-cursor = "#0072f5"
+cursor = "#52a8ff"
 
 [colors.search.matches]
 foreground = "#0a0a0a"
-background = "#a1a1a1"
+background = "#a0a0a0"
 
 [colors.search.focused_match]
 foreground = "#0a0a0a"
-background = "#45a557"
+background = "#00ac3a"
 
 [colors.footer_bar]
 foreground = "#0a0a0a"
-background = "#a1a1a1"
+background = "#a0a0a0"
 
 [colors.hints.start]
 foreground = "#0a0a0a"
-background = "#ffb224"
+background = "#ffae00"
 
 [colors.hints.end]
 foreground = "#0a0a0a"
-background = "#a1a1a1"
+background = "#a0a0a0"
 
 [colors.selection]
 text = "#ededed"
-background = "#292929"
+background = "#2e2e2e"
 
 [colors.normal]
-black = "#0a0a0a"
-red = "#e5484d"
-green = "#45a557"
-yellow = "#ffb224"
-blue = "#0072f5"
-magenta = "#ea3e83"
-cyan = "#12a594"
-white = "#a1a1a1"
+black = "#000000"
+red = "#f32e40"
+green = "#00ac3a"
+yellow = "#ffae00"
+blue = "#52a8ff"
+magenta = "#9440d5"
+cyan = "#00aa95"
+white = "#a0a0a0"
 
 [colors.bright]
-black = "#454545"
-red = "#e5484d"
-green = "#62c073"
-yellow = "#ffb224"
+black = "#676767"
+red = "#f32e40"
+green = "#00ac3a"
+yellow = "#ffae00"
 blue = "#52a8ff"
-magenta = "#8e4ec6"
-cyan = "#12a594"
+magenta = "#9440d5"
+cyan = "#00aa95"
 white = "#ededed"
 
 [[colors.indexed_colors]]
 index = 16
-color = "#ff990a"
+color = "#ffae00"
 
 [[colors.indexed_colors]]
 index = 17
-color = "#ea3e83"
+color = "#9440d5"
