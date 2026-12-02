@@ -12,13 +12,13 @@
     </ResourceDictionary.MergedDictionaries>
     <system:Boolean x:Key="ThemeBlurEnabled">True</system:Boolean>
     <system:String x:Key="SystemBG">Auto</system:String>
-    <Color x:Key="LightBG">#1a1a1a</Color>
-    <Color x:Key="DarkBG">#1a1a1a</Color>
+    <Color x:Key="LightBG">#0a0a0a</Color>
+    <Color x:Key="DarkBG">#0a0a0a</Color>
     <Style
         x:Key="ItemBulletSelectedStyle"
         BasedOn="{StaticResource ItemBulletSelectedStyle}"
         TargetType="{x:Type Border}">
-        <Setter Property="Background" Value="#c472fb" />
+        <Setter Property="Background" Value="#52a8ff" />
     </Style>
     <Style
         x:Key="ItemGlyph"
@@ -32,7 +32,7 @@
         TargetType="{x:Type TextBox}">
         <Setter Property="Foreground" Value="#ededed" />
         <Setter Property="CaretBrush" Value="#ededed" />
-        <Setter Property="SelectionBrush" Value="#c472fb" />
+        <Setter Property="SelectionBrush" Value="#52a8ff" />
     </Style>
     <Style
         x:Key="QuerySuggestionBoxStyle"
@@ -46,7 +46,7 @@
         BasedOn="{StaticResource WindowBorderStyle}"
         TargetType="{x:Type Border}">
         <Setter Property="BorderBrush" Value="#2e2e2e" />
-        <Setter Property="Background" Value="#1a1a1a" />
+        <Setter Property="Background" Value="#0a0a0a" />
     </Style>
 
     <!--  Item Style  -->
@@ -80,7 +80,7 @@
         TargetType="{x:Type TextBlock}">
         <Setter Property="Foreground" Value="#ededed" />
     </Style>
-    <SolidColorBrush x:Key="ItemSelectedBackgroundColor">#2e2e2e</SolidColorBrush>
+    <SolidColorBrush x:Key="ItemSelectedBackgroundColor">#1f1f1f</SolidColorBrush>
 
 
     <!--  button style in the middle of the scrollbar  -->
@@ -92,7 +92,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Thumb}">
                     <Border
-                        Background="#2e2e2e"
+                        Background="#1f1f1f"
                         BorderBrush="Transparent"
                         BorderThickness="0"
                         CornerRadius="2"
@@ -108,14 +108,14 @@
         <Setter Property="Fill" Value="#878787" />
     </Style>
     <Style x:Key="SearchIconPosition" BasedOn="{StaticResource SearchIconPosition}" TargetType="{x:Type Canvas}">
-        <Setter Property="Background" Value="#1a1a1a" />
+        <Setter Property="Background" Value="#0a0a0a" />
     </Style>
 
     <Style x:Key="ItemHotkeyStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="Foreground" Value="#878787" />
     </Style>
     <Style x:Key="ItemHotkeySelectedStyle" TargetType="{x:Type TextBlock}">
-        <Setter Property="Foreground" Value="#c472fb" />
+        <Setter Property="Foreground" Value="#52a8ff" />
     </Style>
     <Style x:Key="ItemGlyphSelectedStyle" BasedOn="{StaticResource ItemGlyphSelectedStyle}" TargetType="{x:Type TextBlock}">
         <Setter Property="Foreground" Value="#ededed" />
@@ -136,7 +136,7 @@
         x:Key="PreviewBorderStyle"
         BasedOn="{StaticResource PreviewBorderStyle}"
         TargetType="{x:Type Border}">
-        <Setter Property="BorderBrush" Value="#1a1a1a" />
+        <Setter Property="BorderBrush" Value="#0a0a0a" />
     </Style>
     <Style
         x:Key="PreviewItemTitleStyle"
