@@ -266,7 +266,7 @@ if ($selectedManagers -contains "scoop") {
 
 # -- mise ----------------------------------------------------------------------
 # Full offers every mise tool that runs on Windows; minimal offers none: they are
-# personal apps and CLIs, and the Aether desktop needs none of them. run_onchange_after_08
+# personal apps and CLIs, and the Aether desktop needs none of them. run_onchange_after_05
 # installs what is chosen: the rest go to MISE_DISABLE_TOOLS, so mise ignores them there
 # and in every later install or upgrade, while tools added to the config later still install.
 $allMiseTools      = @(Get-MiseTools $miseConfig | Sort-Object)
@@ -423,7 +423,7 @@ if (Get-Command rustup -ErrorAction SilentlyContinue) {
 }
 
 # -- mise ----------------------------------------------------------------------
-# Its tools are installed by run_onchange_after_08_windows-mise-integration: this
+# Its tools are installed by run_onchange_after_05_windows-mise-integration: this
 # script runs before chezmoi writes ~/.config/mise, so mise would see no tools here.
 
 # -- Summary -------------------------------------------------------------------

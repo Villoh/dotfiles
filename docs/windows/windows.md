@@ -130,11 +130,10 @@ installs and the `uv` calls mise makes for `pypi:` tools.
 | `.chezmoiscripts/run_once_00_windows-install.ps1.tmpl` | Bootstrap and interactive winget/scoop/mise install |
 | `.chezmoiscripts/run_onchange_01_windows-secrets.ps1.tmpl` | Writes API keys from Bitwarden (needs `enable_secrets`) |
 | `.chezmoiscripts/run_onchange_02_windows-junctions.ps1.tmpl` | Creates the junctions in `junctions.json` |
-| `.chezmoiscripts/run_onchange_04_windows-nilesoft.ps1.tmpl` | Nilesoft Shell context menu imports |
-| `.chezmoiscripts/run_once_after_07_windows-setup.ps1.tmpl` | Starts the `startup.json` apps once |
-| `.chezmoiscripts/run_onchange_after_08_windows-mise-integration.ps1.tmpl` | Adds the mise shims to the user `PATH` and creates Start Menu shortcuts for the portable mise apps in `packages/windows/system/shortcuts.json` (re-runs when `mise.lock` changes) |
-| `.chezmoiscripts/run_onchange_after_09_windows-startup.ps1.tmpl` | Registers the entries in `startup.json`, after mise installs the portable apps some of them point to |
-| `.chezmoiscripts/run_once_after_10_windows-aether.ps1.tmpl` | Installs Aether (pinned in `packages/windows/system/aether.json`) last, after the files are applied (it ends in a window of its own, so nothing waits behind it) |
+| `.chezmoiscripts/run_onchange_03_windows-nilesoft.ps1.tmpl` | Nilesoft Shell context menu imports |
+| `.chezmoiscripts/run_once_after_04_windows-setup.ps1.tmpl` | Starts the `startup.json` apps once |
+| `.chezmoiscripts/run_onchange_after_05_windows-mise-integration.ps1.tmpl` | Adds the mise shims to the user `PATH` and creates Start Menu shortcuts for the portable mise apps in `packages/windows/system/shortcuts.json` (re-runs when `mise.lock` changes) |
+| `.chezmoiscripts/run_onchange_after_06_windows-startup.ps1.tmpl` | Registers the entries in `startup.json`, after mise installs the portable apps some of them point to |
 
 ## Desktop shell
 
@@ -163,7 +162,7 @@ Not tracked: `~/.config/caelestia/<part>.json` (Aether regenerates them from `sh
 | `tiling` | AetherWM alone, with the Windows taskbar and Start menu | `hypr/tiling.conf`: `hyprland.conf` plus lock on `Super+Shift+L` |
 
 - Switching closes one and starts the other; the mode is saved per machine in `%LOCALAPPDATA%\dotfiles-desktop\mode`.
-- The logon task `Desktop` starts the saved mode. `run_onchange_after_11_windows-desktop` registers it (modules
+- The logon task `Desktop` starts the saved mode. `run_onchange_after_07_windows-desktop` registers it (modules
   `aether` and `startup`, one UAC prompt) and removes Aether's `Run\Caelestia`; do not turn "Start with Windows"
   back on in Aether's settings. A Startup folder shortcut would run 40 s later, after every `Run` program.
 - **Slow shell load:** Defender scans every file the shell opens. Aether's own setup offers to exclude its process
@@ -176,7 +175,7 @@ Not tracked: `~/.config/caelestia/<part>.json` (Aether regenerates them from `sh
 ### Colours from the wallpaper
 
 Aether computes them with a Python program in `Aether Shell\cli\venv`, which the release does not ship: without it
-every scheme command exits 127 and the shell keeps its default palette. `run_onchange_after_13_windows-aether-colours`
+every scheme command exits 127 and the shell keeps its default palette. `run_onchange_after_08_windows-aether-colours`
 creates it with uv (Python 3.13, `pillow`, `materialyoucolor`) and runs again when the pinned Aether version changes.
 Colours follow the wallpaper only with the `dynamic` scheme: `caelestia scheme set -n dynamic` (or `>scheme` in the
 launcher); `caelestia` creates its state with a fixed scheme.

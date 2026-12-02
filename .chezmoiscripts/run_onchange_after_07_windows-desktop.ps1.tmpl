@@ -1,5 +1,5 @@
 {{ if and (eq .chezmoi.os "windows") .enable_aether .enable_startup -}}
-# After run_once_after_10 (Aether's setup, which registers its own "Start with Windows"): the desktop script owns
+# The desktop script owns
 # the logon task instead, so it can start the full shell or only the window manager (desktop full|tiling).
 # run_onchange_ triggers when this changes:
 # desktop.ps1 {{ include "dot_config/desktop/desktop.ps1" | sha256sum }}

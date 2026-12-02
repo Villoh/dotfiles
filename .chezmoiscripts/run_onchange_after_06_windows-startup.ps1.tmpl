@@ -1,5 +1,5 @@
 {{ if and (eq .chezmoi.os "windows") .enable_startup -}}
-# After run_onchange_after_08 (mise install) on purpose: the `tool` entries are portable mise apps, which a new
+# After run_onchange_after_05 (mise install) on purpose: the `tool` entries are portable mise apps, which a new
 # machine does not have before that. A script runs in its own process, so mise, installed in this same apply,
 # is found only with the PATH read again from the registry.
 # run_onchange_ triggers when any of these change:
