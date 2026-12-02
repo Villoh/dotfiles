@@ -1,7 +1,7 @@
 {
   "theme_api": 1,
-  "id": "local.dotfiles.aether",
-  "name": "Aether",
+  "id": "local.dotfiles.shell",
+  "name": "shell",
   "version": "1.0.0",
   "description": "Aether's colours.",
   "authors": ["dotfiles"],

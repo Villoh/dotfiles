@@ -7,8 +7,8 @@
   "package": {
     "manifest": {
       "api_version": 1,
-      "id": "aether",
-      "name": "Aether",
+      "id": "shell",
+      "name": "shell",
       "version": "1.0.0",
       "author": "dotfiles",
       "license": "MIT",

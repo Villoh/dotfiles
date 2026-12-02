@@ -1,8 +1,8 @@
 {
   "manifest": {
     "api_version": 1,
-    "id": "dankcolors",
-    "name": "DMS",
+    "id": "shell",
+    "name": "shell",
     "version": "1.0.0",
     "author": "DMS Matugen",
     "license": "MIT",

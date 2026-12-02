@@ -10,7 +10,7 @@ Scope {
     property var aether
 
     FileView {
-        path: `${Quickshell.env("APPDATA")}/paolino/zapfast/config/themes/Aether.json`
+        path: `${Quickshell.env("APPDATA")}/paolino/zapfast/config/themes/shell.json`
         watchChanges: true
         printErrors: false
         onFileChanged: {

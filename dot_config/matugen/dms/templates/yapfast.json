@@ -1,5 +1,5 @@
 {
-  "name": "DMS",
+  "name": "shell",
   "base": "<* if {{ is_dark_mode }} *>yap<* else *>catppuccin-latte<* endif *>",
   "dark": <* if {{ is_dark_mode }} *>true<* else *>false<* endif *>,
   "colours": {

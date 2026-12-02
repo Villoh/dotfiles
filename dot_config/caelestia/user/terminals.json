@@ -43,11 +43,11 @@
         { "template": "~/.config/aether-theme/templates/warp.yaml.in", "output": "%APPDATA%/warp/Warp/data/themes/shell.yaml" },
         { "template": "~/.config/aether-theme/templates/tern.css.in", "output": "%APPDATA%/Tern/themes/shell.css" },
         { "template": "~/.config/aether-theme/templates/meiro.json.in", "output": "%APPDATA%/Meiro/colors.json" },
-        { "template": "~/.config/aether-theme/templates/zapfast.json.in", "output": "%APPDATA%/paolino/zapfast/config/themes/Aether.json" },
+        { "template": "~/.config/aether-theme/templates/zapfast.json.in", "output": "%APPDATA%/paolino/zapfast/config/themes/shell.json" },
         { "template": "~/.config/aether-theme/templates/yapfast.json.in", "output": "%LOCALAPPDATA%/aether-theme/yapfast/theme.json" },
-        { "template": "~/.config/aether-theme/templates/serein.json.in", "output": "%LOCALAPPDATA%/serein/extensions/themes/aether/package.json" },
+        { "template": "~/.config/aether-theme/templates/serein.json.in", "output": "%LOCALAPPDATA%/serein/extensions/themes/shell/package.json" },
         { "template": "~/.config/aether-theme/templates/serein-active.in", "output": "%LOCALAPPDATA%/serein/extensions/themes/active.json" },
-        { "template": "~/.config/aether-theme/templates/zed.json.in", "output": "%APPDATA%/Zed/themes/Aether.json" },
+        { "template": "~/.config/aether-theme/templates/zed.json.in", "output": "%APPDATA%/Zed/themes/shell.json" },
         { "template": "~/.config/aether-theme/templates/nilesoft.nss.in", "output": "%LOCALAPPDATA%/aether-theme/nilesoft.nss" }
     ]
 }

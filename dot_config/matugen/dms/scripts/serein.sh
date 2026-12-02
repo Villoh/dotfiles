@@ -34,6 +34,7 @@ stored="$(jq -n --slurpfile p "$compact" \
 
 for root in "${roots[@]}"; do
   dir="$root/extensions/themes"
+  rm -rf "$dir/dankcolors" # the id before it was renamed to shell
   mkdir -p "$dir/$id"
   printf %s "$stored" >"$dir/$id/package.json.tmp"
   mv "$dir/$id/package.json.tmp" "$dir/$id/package.json"
