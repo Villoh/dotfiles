@@ -17,7 +17,7 @@ layout {
     // │   shell (agent here) │ lazygit  │
     // │        (75%)         │  (25%)   │
     // └──────────────────────┴──────────┘
-    // Alt+t → new tab → run: claude / opencode / pi
+    // prefix c → new tab → run: claude / opencode / pi
     // -------------------------------------------------------------------------
     tab name="dev" focus=true {
         pane split_direction="vertical" {

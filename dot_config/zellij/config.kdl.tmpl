@@ -1,116 +1,131 @@
 // =============================================================================
-// Zellij - OPTION A: tmux-style prefix (lock/unlock), nvim-safe
+// Zellij - tmux/herdr-style prefix (Ctrl Space), nvim-safe
 // =============================================================================
-// Philosophy: default_mode is "locked" (100% passthrough to the app/shell).
-// "Ctrl g" acts as the tmux-style prefix: it unlocks for exactly ONE action,
-// then auto-relocks. No Alt modifier needed anymore — since every action
-// requires the explicit unlock gesture first, plain letters are already safe
-// (they never reach Zellij unless you just pressed Ctrl g).
+// Mirrors dot_config/tmux/tmux.conf and dot_config/herdr/config.toml.tmpl, so the
+// same keys work in all three: tmux window = zellij tab = herdr tab, tmux
+// session = zellij session = herdr workspace.
 //
-// Flow example: Ctrl g -> h   (moves focus left, then auto re-locks)
-//               Ctrl g -> t   (new tab, then auto re-locks)
-// This mirrors tmux: prefix + key, single-shot, back to normal typing.
+// default_mode is "locked" (100% passthrough to the app/shell). The prefix
+// ("Ctrl Space", or "Ctrl b" like tmux's prefix2) unlocks for exactly ONE
+// action, then auto-relocks, so plain letters never reach Zellij unless you
+// just pressed the prefix.
 //
-// Trade-off vs the Alt version: repeated actions (e.g. moving focus 3 times)
-// need Ctrl g each time. Frequent navigation is less fluid than Ctrl+Alt+hjkl,
-// but there is ZERO collision surface with Neovim/shell bindings.
-// =============================================================================
-// Path: %USERPROFILE%/.config\zellij\config.kdl
+// Without the prefix (same as tmux/herdr root bindings):
+//   Alt Enter / Alt Shift Enter    split down / right
+//   Alt Esc                        close pane
+//   Ctrl Alt <arrows>              focus pane
+//   Ctrl Alt Shift <arrows>        resize pane
+//   Alt 1..9, Alt Left/Right       go to tab, previous/next tab
+//   Alt Shift Left/Right           move tab
+//
+// Not available in Zellij: last pane (prefix ;), reload (it reloads on save),
+// and session rename/switch from a key (prefix C/R/K/P/N, Alt Up/Down): use
+// the session manager on "w".
 // Docs: https://zellij.dev/documentation/
 // =============================================================================
 
+{{ if eq .chezmoi.os "windows" -}}
 default_shell "pwsh"
+{{ end -}}
 default_mode "locked"
 default_layout "work"
 pane_frames false
-scroll_buffer_size 10000
+scroll_buffer_size 50000
 copy_on_select false
 mouse_mode true
 mirror_session false
 show_startup_tips false
 on_force_close "detach"
 
-theme "kanagawa-dragon"
+theme "shell"
 
 keybinds {
 
     // -------------------------------------------------------------------------
-    // Locked — passthrough to the app/shell. Ctrl g is the ONLY captured key.
+    // Locked - passthrough to the app/shell. Only the prefixes are captured.
     // -------------------------------------------------------------------------
     locked {
-        bind "Ctrl g" { SwitchToMode "Normal"; }
+        bind "Ctrl Space" "Ctrl b" { SwitchToMode "Normal"; }
     }
 
     // -------------------------------------------------------------------------
-    // Ctrl+Alt+hjkl — the ONE deliberate exception to "no Alt". Always active
-    // in both Locked and Normal (no Ctrl g needed), for fast repeated pane
-    // focus navigation. Ctrl+Alt (not plain Alt) per herdr's own vetted-safe
-    // recommendation: the only modifier family untouched by every terminal/OS
-    // combination tested. NewPane/etc. stay Ctrl-g gated only — not added here.
+    // Root bindings: active in Locked and Normal, no prefix needed. These are
+    // tmux's `bind -n` keys and herdr's alt+/ctrl+alt+ keys.
     // -------------------------------------------------------------------------
     shared_among "normal" "locked" {
-        bind "Ctrl Alt h" "Ctrl Alt Left"  { MoveFocusOrTab "Left"; }
-        bind "Ctrl Alt j" "Ctrl Alt Down"  { MoveFocus "Down"; }
-        bind "Ctrl Alt k" "Ctrl Alt Up"    { MoveFocus "Up"; }
-        bind "Ctrl Alt l" "Ctrl Alt Right" { MoveFocusOrTab "Right"; }
+        bind "Alt Enter"       { NewPane "Down"; }
+        bind "Alt Shift Enter" { NewPane "Right"; }
+        bind "Alt Esc"         { CloseFocus; }
+
+        bind "Ctrl Alt Left"  { MoveFocusOrTab "Left"; }
+        bind "Ctrl Alt Down"  { MoveFocus "Down"; }
+        bind "Ctrl Alt Up"    { MoveFocus "Up"; }
+        bind "Ctrl Alt Right" { MoveFocusOrTab "Right"; }
+
+        bind "Ctrl Alt Shift Left"  { Resize "Increase Left"; }
+        bind "Ctrl Alt Shift Down"  { Resize "Increase Down"; }
+        bind "Ctrl Alt Shift Up"    { Resize "Increase Up"; }
+        bind "Ctrl Alt Shift Right" { Resize "Increase Right"; }
+
+        bind "Alt 1" { GoToTab 1; }
+        bind "Alt 2" { GoToTab 2; }
+        bind "Alt 3" { GoToTab 3; }
+        bind "Alt 4" { GoToTab 4; }
+        bind "Alt 5" { GoToTab 5; }
+        bind "Alt 6" { GoToTab 6; }
+        bind "Alt 7" { GoToTab 7; }
+        bind "Alt 8" { GoToTab 8; }
+        bind "Alt 9" { GoToTab 9; }
+        bind "Alt Left"  { GoToPreviousTab; }
+        bind "Alt Right" { GoToNextTab; }
+        bind "Alt Shift Left"  { MoveTab "Left"; }
+        bind "Alt Shift Right" { MoveTab "Right"; }
     }
 
     // -------------------------------------------------------------------------
-    // Normal — reached only via Ctrl g. Every one-shot action re-locks itself
-    // immediately after running, so you never "stay" in Normal typing text.
-    // Entries into a sticky sub-mode (Scroll/Move/Rename) do NOT re-lock here,
-    // because those modes have their own explicit exit key (which re-locks).
+    // Normal - reached only via the prefix. Every one-shot action re-locks
+    // itself. Entries into a sticky sub-mode (Resize/Scroll/Move/Rename) do NOT
+    // re-lock here: those modes have their own exit key, which re-locks.
     // -------------------------------------------------------------------------
     normal {
-        bind "Ctrl g" { SwitchToMode "Locked"; }
+        bind "Ctrl Space" "Ctrl b" { SwitchToMode "Locked"; }
 
-        // Pane focus
-        bind "h" "Left"  { MoveFocusOrTab "Left";  SwitchToMode "Locked"; }
-        bind "j" "Down"  { MoveFocus "Down";       SwitchToMode "Locked"; }
-        bind "k" "Up"    { MoveFocus "Up";         SwitchToMode "Locked"; }
-        bind "l" "Right" { MoveFocusOrTab "Right"; SwitchToMode "Locked"; }
-
-        // Pane management (s/d/r match tmux; e=stacked is Zellij-only, tmux
-        // has no stacked-pane layout equivalent). Also aliased to tmux's own
-        // default split keys ("/%%) and herdr's own default split keys (-/v).
-        bind "s" { NewPane;               SwitchToMode "Locked"; }
-        bind "d" "\"" "-" { NewPane "Down";        SwitchToMode "Locked"; }
-        bind "r" "%" "v"  { NewPane "Right";       SwitchToMode "Locked"; }
-        bind "e" { NewPane "stacked";     SwitchToMode "Locked"; }
+        // Panes (tmux h / v, herdr split_horizontal / split_vertical)
+        bind "h" { NewPane "Down";  SwitchToMode "Locked"; }
+        bind "v" { NewPane "Right"; SwitchToMode "Locked"; }
         bind "x" { CloseFocus;            SwitchToMode "Locked"; }
         bind "z" { ToggleFocusFullscreen; SwitchToMode "Locked"; }
-        bind "f" { ToggleFloatingPanes;   SwitchToMode "Locked"; }
+        bind "Shift o" { SwitchToMode "RenamePane"; PaneNameInput 0; }
 
-        // Resize — enters sticky Resize mode (tmux repeat-time equivalent,
-        // but without a timeout: stay until you explicitly exit). Mnemonic:
-        // Ctrl r = Resize. "+"/"-"/"=" freed for split-down/right aliases.
-        bind "Ctrl r" { SwitchToMode "Resize"; }
+        // Pane focus: arrows, like tmux's default prefix+arrows
+        bind "Left"  { MoveFocusOrTab "Left";  SwitchToMode "Locked"; }
+        bind "Down"  { MoveFocus "Down";       SwitchToMode "Locked"; }
+        bind "Up"    { MoveFocus "Up";         SwitchToMode "Locked"; }
+        bind "Right" { MoveFocusOrTab "Right"; SwitchToMode "Locked"; }
 
-        // Tabs (c matches tmux's new-tab letter; n/p are extra aliases for
-        // next/previous, matching tmux-vanilla n/p mnemonic, alongside ,/.)
-        bind "c"       { NewTab;             SwitchToMode "Locked"; }
-        bind "," "p"   { GoToPreviousTab;    SwitchToMode "Locked"; }
-        bind "." "n"   { GoToNextTab;        SwitchToMode "Locked"; }
-        bind "1"       { GoToTab 1;          SwitchToMode "Locked"; }
-        bind "2"       { GoToTab 2;          SwitchToMode "Locked"; }
-        bind "3"       { GoToTab 3;          SwitchToMode "Locked"; }
-        bind "4"       { GoToTab 4;          SwitchToMode "Locked"; }
-        bind "5"       { GoToTab 5;          SwitchToMode "Locked"; }
-        bind "6"       { GoToTab 6;          SwitchToMode "Locked"; }
-        bind "7"       { GoToTab 7;          SwitchToMode "Locked"; }
-        bind "8"       { GoToTab 8;          SwitchToMode "Locked"; }
-        bind "9"       { GoToTab 9;          SwitchToMode "Locked"; }
-        bind "Shift t" { CloseTab;           SwitchToMode "Locked"; }
-        bind "Shift r" { SwitchToMode "RenameTab"; TabNameInput 0; }
-        bind "t"       { SwitchToMode "RenamePane"; PaneNameInput 0; }   // mnemonic: Title, matches tmux
-        bind "i"       { MoveTab "Left";  SwitchToMode "Locked"; }
-        bind "o"       { MoveTab "Right"; SwitchToMode "Locked"; }
+        // Resize: enters the sticky Resize mode (herdr resize_mode)
+        bind "Ctrl Left"  { Resize "Increase Left";  SwitchToMode "Resize"; }
+        bind "Ctrl Down"  { Resize "Increase Down";  SwitchToMode "Resize"; }
+        bind "Ctrl Up"    { Resize "Increase Up";    SwitchToMode "Resize"; }
+        bind "Ctrl Right" { Resize "Increase Right"; SwitchToMode "Resize"; }
 
-        // Layouts
-        bind "["  { PreviousSwapLayout; SwitchToMode "Locked"; }
-        bind "]"  { NextSwapLayout;     SwitchToMode "Locked"; }
+        // Tabs (tmux windows)
+        bind "c" { NewTab;   SwitchToMode "Locked"; }
+        bind "k" { CloseTab; SwitchToMode "Locked"; }
+        bind "r" { SwitchToMode "RenameTab"; TabNameInput 0; }
+        bind "p" { GoToPreviousTab; SwitchToMode "Locked"; }
+        bind "n" { GoToNextTab;     SwitchToMode "Locked"; }
+        bind "1" { GoToTab 1; SwitchToMode "Locked"; }
+        bind "2" { GoToTab 2; SwitchToMode "Locked"; }
+        bind "3" { GoToTab 3; SwitchToMode "Locked"; }
+        bind "4" { GoToTab 4; SwitchToMode "Locked"; }
+        bind "5" { GoToTab 5; SwitchToMode "Locked"; }
+        bind "6" { GoToTab 6; SwitchToMode "Locked"; }
+        bind "7" { GoToTab 7; SwitchToMode "Locked"; }
+        bind "8" { GoToTab 8; SwitchToMode "Locked"; }
+        bind "9" { GoToTab 9; SwitchToMode "Locked"; }
 
-        // Session
+        // Sessions (tmux sessions): the session manager does new/switch/kill
         bind "w" {
             LaunchOrFocusPlugin "zellij:session-manager" {
                 floating true
@@ -118,72 +133,72 @@ keybinds {
             }
             SwitchToMode "Locked";
         }
-        bind "Shift d" { Detach; SwitchToMode "Locked"; }
-        bind "Ctrl q"  { Quit; }
+        bind "d"      { Detach; SwitchToMode "Locked"; }
+        bind "Ctrl q" { Quit; }
 
-        // Sub-modes (sticky — their own exit key handles re-locking)
-        bind "Ctrl s" { SwitchToMode "Scroll"; }
-        bind "m"      { SwitchToMode "Move"; }
+        // Copy mode (tmux prefix+[): scroll, search, edit scrollback
+        bind "[" { SwitchToMode "Scroll"; }
 
-        // Help
-        bind "y" {
+        // Zellij-only extras
+        bind "f"       { ToggleFloatingPanes;           SwitchToMode "Locked"; }
+        bind "e"       { NewPane "stacked";             SwitchToMode "Locked"; }
+        bind "Shift m" { SwitchToMode "Move"; }
+        bind "{"       { PreviousSwapLayout; SwitchToMode "Locked"; }
+        bind "}"       { NextSwapLayout;     SwitchToMode "Locked"; }
+
+        // Help (tmux prefix+?)
+        bind "?" {
             LaunchOrFocusPlugin "file:~/.config/zellij/plugins/zellij_forgot.wasm" {
                 floating true
                 move_to_focused_tab true
                 LOAD_ZELLIJ_BINDINGS "true"
-                "prefix"                "Ctrl g (single-shot, auto re-locks)"
-                "focus left/down/up/right" "Ctrl g+h/j/k/l  OR  Ctrl+Alt+h/j/k/l (no prefix)"
-                "new pane (default dir)" "s"
-                "split down"            "d  (also \" and - aliases)"
-                "split right"           "r  (also % and v aliases)"
-                "new pane (stacked)"    "e  (Zellij-only, no tmux equivalent)"
-                "close pane"            "x"
-                "toggle fullscreen"     "z"
-                "toggle floating"       "f"
-                "resize mode"           "Ctrl r"
-                "resize dir"            "Shift h/j/k/l"
-                "new tab"               "c"
-                "prev/next tab"         ", / .  (also p / n aliases)"
-                "go to tab 1-9"         "1-9"
-                "close tab"             "Shift t"
-                "rename tab"            "Shift r"
-                "rename pane"           "t"
-                "move tab left/right"   "i / o"
-                "prev/next layout"      "[ / ]"
-                "session manager"       "w"
-                "detach"                "Shift d"
-                "quit"                  "Ctrl q"
-                "scroll mode"           "Ctrl s  (f=search, e=editscrollback)"
-                "move mode"             "m  (n/Tab=move, p=backwards)"
+                "prefix"                  "Ctrl Space or Ctrl b (single-shot, auto re-locks)"
+                "split down / right"      "h / v  (or Alt Enter / Alt Shift Enter)"
+                "close pane"              "x  (or Alt Esc)"
+                "toggle fullscreen"       "z"
+                "rename pane"             "Shift o"
+                "focus pane"              "arrows  (or Ctrl Alt arrows)"
+                "resize"                  "Ctrl arrows (sticky), or Ctrl Alt Shift arrows"
+                "new / close tab"         "c / k"
+                "rename tab"              "r"
+                "prev / next tab"         "p / n  (or Alt Left / Alt Right)"
+                "go to tab 1-9"           "1-9  (or Alt 1-9)"
+                "move tab"                "Alt Shift Left / Right"
+                "session manager"         "w"
+                "detach"                  "d"
+                "quit"                    "Ctrl q"
+                "copy mode"               "[  (f=search, e=edit scrollback)"
+                "floating / stacked pane" "f / e  (Zellij only)"
+                "move mode"               "Shift m  (n/Tab=move, p=backwards)"
+                "prev / next layout"      "{ / }"
             }
             SwitchToMode "Locked";
         }
     }
 
     // -------------------------------------------------------------------------
-    // Resize mode — sticky sub-mode, equivalent to tmux's `-r` repeatable
-    // resize + repeat-time, but timeout-free: repeat hjkl/+/- freely, exit
-    // explicitly with Esc/Enter/q (re-locks automatically).
+    // Resize mode - sticky, like herdr's resize_mode: repeat the arrows, exit
+    // with Esc/Enter/q (re-locks). Shift decreases.
     // -------------------------------------------------------------------------
     resize {
         bind "Esc" "Enter" "q" { SwitchToMode "Locked"; }
-        bind "h" "Left"  { Resize "Increase Left"; }
-        bind "j" "Down"  { Resize "Increase Down"; }
-        bind "k" "Up"    { Resize "Increase Up"; }
-        bind "l" "Right" { Resize "Increase Right"; }
-        bind "Shift h"   { Resize "Decrease Left"; }
-        bind "Shift j"   { Resize "Decrease Down"; }
-        bind "Shift k"   { Resize "Decrease Up"; }
-        bind "Shift l"   { Resize "Decrease Right"; }
-        bind "+" "="     { Resize "Increase"; }
-        bind "-"         { Resize "Decrease"; }
+        bind "Left"        { Resize "Increase Left"; }
+        bind "Down"        { Resize "Increase Down"; }
+        bind "Up"          { Resize "Increase Up"; }
+        bind "Right"       { Resize "Increase Right"; }
+        bind "Shift Left"  { Resize "Decrease Left"; }
+        bind "Shift Down"  { Resize "Decrease Down"; }
+        bind "Shift Up"    { Resize "Decrease Up"; }
+        bind "Shift Right" { Resize "Decrease Right"; }
+        bind "+" "="       { Resize "Increase"; }
+        bind "-"           { Resize "Decrease"; }
     }
 
     // -------------------------------------------------------------------------
-    // Scroll mode — sticky sub-mode. Exit re-locks (not back to Normal).
+    // Scroll mode (copy mode) - vi keys like tmux's mode-keys vi. Exit re-locks.
     // -------------------------------------------------------------------------
     scroll {
-        bind "Esc" "q" "s"           { SwitchToMode "Locked"; }
+        bind "Esc" "q" "["           { SwitchToMode "Locked"; }
         bind "j" "Down"              { ScrollDown; }
         bind "k" "Up"                { ScrollUp; }
         bind "d"                     { HalfPageScrollDown; }
@@ -212,7 +227,7 @@ keybinds {
     }
 
     // -------------------------------------------------------------------------
-    // Move mode — sticky sub-mode. Exit re-locks (not back to Normal).
+    // Move mode - sticky sub-mode (Zellij only). Exit re-locks.
     // -------------------------------------------------------------------------
     move {
         bind "Esc" "Enter" "m" { SwitchToMode "Locked"; }
@@ -227,7 +242,7 @@ keybinds {
     }
 
     // -------------------------------------------------------------------------
-    // Rename modes — exit re-locks (not back to Normal).
+    // Rename modes - exit re-locks.
     // -------------------------------------------------------------------------
     renametab {
         bind "Enter"  { SwitchToMode "Locked"; }
@@ -244,7 +259,7 @@ keybinds {
 }
 
 // =============================================================================
-// PLUGINS - aliases used in layouts (unchanged from the main config)
+// PLUGINS - aliases used in layouts (used in layouts)
 // =============================================================================
 plugins {
     tab-bar location="zellij:tab-bar"
@@ -301,12 +316,12 @@ plugins {
         mode_normal "#[bg=$green,fg=$crust,bold] NORMAL#[bg=$surface0,fg=$green]"
         mode_tmux "#[bg=$mauve,fg=$crust,bold] TMUX#[bg=$surface0,fg=$mauve]"
         mode_locked "#[bg=$red,fg=$crust,bold] LOCKED  #[bg=$surface0,fg=$red]"
-        mode_pane "#[bg=$teal,fg=$crust,bold] PANE#[bg=$surface0,fg=teal]"
+        mode_pane "#[bg=$teal,fg=$crust,bold] PANE#[bg=$surface0,fg=$teal]"
         mode_tab "#[bg=$teal,fg=$crust,bold] TAB#[bg=$surface0,fg=$teal]"
         mode_scroll "#[bg=$flamingo,fg=$crust,bold] SCROLL#[bg=$surface0,fg=$flamingo]"
-        mode_enter_search "#[bg=$flamingo,fg=$crust,bold] ENT-SEARCH#[bg=$surfaco,fg=$flamingo]"
-        mode_search "#[bg=$flamingo,fg=$crust,bold] SEARCHARCH#[bg=$surfac0,fg=$flamingo]"
-        mode_resize "#[bg=$yellow,fg=$crust,bold] RESIZE#[bg=$surfac0,fg=$yellow]"
+        mode_enter_search "#[bg=$flamingo,fg=$crust,bold] ENT-SEARCH#[bg=$surface0,fg=$flamingo]"
+        mode_search "#[bg=$flamingo,fg=$crust,bold] SEARCH#[bg=$surface0,fg=$flamingo]"
+        mode_resize "#[bg=$yellow,fg=$crust,bold] RESIZE#[bg=$surface0,fg=$yellow]"
         mode_rename_tab "#[bg=$yellow,fg=$crust,bold] RENAME-TAB#[bg=$surface0,fg=$yellow]"
         mode_rename_pane "#[bg=$yellow,fg=$crust,bold] RENAME-PANE#[bg=$surface0,fg=$yellow]"
         mode_move "#[bg=$yellow,fg=$crust,bold] MOVE#[bg=$surface0,fg=$yellow]"
@@ -322,7 +337,7 @@ plugins {
         tab_sync_indicator " "
         tab_fullscreen_indicator " 󰊓"
         tab_floating_indicator " 󰹙"
-        notification_format_unread "#[bg=surface0,fg=$yellow]#[bg=$yellow,fg=$crust] #[bg=$surface1,fg=$yellow] {message}#[bg=$surface0,fg=$yellow]"
+        notification_format_unread "#[bg=$surface0,fg=$yellow]#[bg=$yellow,fg=$crust] #[bg=$surface1,fg=$yellow] {message}#[bg=$surface0,fg=$yellow]"
         notification_format_no_notifications ""
         notification_show_interval "10"
 

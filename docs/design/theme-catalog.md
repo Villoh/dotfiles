@@ -63,9 +63,8 @@ implementation progress.
 ### Editors and terminal applications
 
 - [x] **Zed** — Kanagawa Dragon UI theme and neutral `Zed (Default)` icon theme.
-- [x] **Zellij** — active themes and `zjstatus` palette migrated; custom
-  `dot_config/zellij/themes/kanagawa-dragon.kdl` added. Historical `config.old.kdl`
-  remains unchanged.
+- [x] **Zellij** — theme `shell` (written by matugen on Linux and Aether on Windows);
+  `zjstatus` palette migrated to Dragon values.
 - [x] **Herdr** — Kanagawa base with Kanagawa Dragon token overrides; light auto-switch disabled.
 - [x] **Yazi** — migración terminada: Kanagawa Dragon flavor, plugins actuales,
   previewers y keybindings validados. Piper queda Linux-only por requerir `sh`.
@@ -110,7 +109,7 @@ implementation progress.
 
 | Application | Files | Current state | Migration work |
 | --- | --- | --- | --- |
-| Zellij | `dot_config/zellij/config.kdl`; `config.defaults.kdl`; `config.lockunlock.kdl`; `themes/kanagawa-dragon.kdl`; `config.old.kdl` | Active configs use custom `kanagawa-dragon`; `zjstatus` uses Dragon values; `.old` remains historical Catppuccin | Validate on Linux; remove or archive `.old` during final cleanup |
+| Zellij | `dot_config/zellij/config.kdl`; `themes/vercel-geist.kdl` | Theme `shell` comes from the desktop shell; `zjstatus` uses Dragon values | Make the `zjstatus` palette follow `shell` |
 | Herdr | `dot_config/herdr/config.toml.tmpl` | Built-in Kanagawa base with Dragon overrides; fixed dark mode | Validate after deployment; no light Dragon variant |
 | aerc | — | Descartado; configuración retirada del repositorio | No action |
 | gitui | `dot_config/gitui/theme.ron` | Active inline Kanagawa Dragon palette; current patch fields only | Validate visually; legacy Catppuccin references are gone |
