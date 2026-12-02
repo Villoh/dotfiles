@@ -14,9 +14,8 @@
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/desktop/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}AppData/Local/caelestia/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}AppData/Roaming/paolino/**{{ end }}
-{{ if not .enable_herdr }}.config/herdr/**{{ end }}
-# modify_ script in sh/awk pinning the DMS theme: Linux only (Windows cannot run it)
-{{ if ne .chezmoi.os "linux" }}.config/herdr/config-gpui.local.toml{{ end }}
+{{ if not .enable_herdr }}.config/herdr/**
+AppData/Roaming/herdr/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_tmux) }}.psmux.conf{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_starship) }}.config/starship.toml{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_alacritty) }}.config/alacritty/**{{ end }}
@@ -131,9 +130,6 @@ AGENTS.md
 INSTALL.md
 LICENSE
 README.md
-.config/zellij/config.old.kdl
-.config/zellij/config.lockunlock.kdl
-.config/zellij/config.defaults.kdl
 .config/zellij/config.kdl.bak
 .tmux.conf.tmpl.bak
 

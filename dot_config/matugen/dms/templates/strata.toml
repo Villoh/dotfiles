@@ -1,4 +1,4 @@
-name = "DMS"
+name = "shell"
 background = "{{colors.background.default.hex}}"
 surface = "{{colors.surface_container.default.hex}}"
 text = "{{colors.on_surface.default.hex}}"

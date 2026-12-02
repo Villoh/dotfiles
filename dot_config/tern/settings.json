@@ -1,6 +1,6 @@
 {
   "theme": "Dark",
-  "theme_dark": "dms",
+  "theme_dark": "shell",
   "opacity": 70,
   "keybinds": {
     "alt+,": "previous_tab",

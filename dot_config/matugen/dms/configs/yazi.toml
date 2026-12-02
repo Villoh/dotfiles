@@ -1,11 +1,11 @@
 [templates.yazi_flavor]
 input_path = '/home/mikel/.config/matugen/dms/templates/yazi-flavor.toml'
-output_path = '/home/mikel/.config/yazi/flavors/DMS.yazi/flavor.toml'
+output_path = '/home/mikel/.config/yazi/flavors/shell.yazi/flavor.toml'
 
 [templates.yazi_tmtheme]
 input_path = '/home/mikel/.config/matugen/dms/templates/yazi-tmtheme.xml'
-output_path = '/home/mikel/.config/yazi/flavors/DMS.yazi/tmtheme.xml'
+output_path = '/home/mikel/.config/yazi/flavors/shell.yazi/tmtheme.xml'
 
 [templates.yazi_glow]
 input_path = '/home/mikel/.config/matugen/dms/templates/yazi-glow.json'
-output_path = '/home/mikel/.config/glow/styles/dms.json'
+output_path = '/home/mikel/.config/glow/styles/shell.json'

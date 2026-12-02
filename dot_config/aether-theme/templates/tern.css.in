@@ -1,0 +1,50 @@
+/* Written by Aether (templates in ~/.config/caelestia/user/terminals.json) from your colours. Do not edit: edit templates/tern.css.in, ported from matugen/dms/templates/tern.css (dark only). */
+:root {
+	color-scheme: dark;
+
+	/* Terminal (also what programs get from OSC 4/10/11/12). */
+	--tv-bg: {{surface}};
+	--tv-fg: {{onSurface}};
+	--tv-cur: {{primary}};
+	--tv-cur-ink: {{onPrimary}};
+	--ansi0: {{term0}};
+	--ansi1: {{term1}};
+	--ansi2: {{term2}};
+	--ansi3: {{term3}};
+	--ansi4: {{term4}};
+	--ansi5: {{term5}};
+	--ansi6: {{term6}};
+	--ansi7: {{term7}};
+	--ansi8: {{term8}};
+	--ansi9: {{term9}};
+	--ansi10: {{term10}};
+	--ansi11: {{term11}};
+	--ansi12: {{term12}};
+	--ansi13: {{term13}};
+	--ansi14: {{term14}};
+	--ansi15: {{term15}};
+
+	/* Interface. */
+	--accent: {{primary}};
+	--ink: {{onSurface}};
+	--t1: {{onSurface}};
+	--t2: {{onSurfaceVariant}};
+	--t3: {{outline}};
+	--t4: {{outlineVariant}};
+	--ok: {{term2}};
+	--bad: {{error}};
+	--warn: {{term3}};
+
+	/* Highlighted code and omp's chats. */
+	--tk-comment: {{outline}};
+	--tk-keyword: {{term5}};
+	--tk-function: {{term4}};
+	--tk-string: {{term2}};
+	--tk-number: {{term3}};
+	--tk-type: {{term6}};
+	--tk-tag: {{term1}};
+	--tk-heading: {{primary}};
+	--tk-link: {{tertiary}};
+	--omp-mdHeading: {{primary}};
+	--omp-mdLink: {{tertiary}};
+}

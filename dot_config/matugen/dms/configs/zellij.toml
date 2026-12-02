@@ -1,0 +1,3 @@
+[templates.zellij]
+input_path = '/home/mikel/.config/matugen/dms/templates/zellij.kdl'
+output_path = '/home/mikel/.config/zellij/themes/shell.kdl'

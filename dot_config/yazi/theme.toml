@@ -1,7 +1,7 @@
 #:schema https://yazi-rs.github.io/schemas/theme.json
 
-# Colours live in the DMS/matugen flavor (see dot_config/matugen/dms/). Same
-# flavor for both modes: matugen already follows the DMS light/dark choice.
+# Colours live in the `shell` flavor, written by the desktop shell: matugen on Linux (DMS, see
+# dot_config/matugen/dms/), Aether on Windows. Same flavor for both modes: the shell already follows its light/dark choice.
 [flavor]
-dark  = "DMS"
-light = "DMS"
+dark  = "shell"
+light = "shell"

@@ -1,0 +1,44 @@
+{{- /* Pins the Sheprd theme and fonts in config-gpui.local.toml; the app owns every other key (layout, ...).
+       One Go template for Linux and Windows (a sh/awk script cannot run on Windows). Called from the
+       modify_ files in dot_config/herdr and AppData/Roaming/herdr, with the file's current content as stdin.
+       shortcut: the font tables are matched by their `[name]` header only, when the file nests them (`[a.b]`), parse the TOML. */ -}}
+{{- $theme := "shell" -}}
+{{- $fonts := dict "ui" "Inter" "sidebar" "JetBrainsMono Nerd Font" "tabs" "JetBrainsMono Nerd Font" -}}
+{{- $lines := splitList "\n" (.chezmoi.stdin | replace "\r\n" "\n" | trim) -}}
+{{- $out := list -}}
+{{- $cur := "" -}}
+{{- $inTable := false -}}
+{{- $themeDone := false -}}
+{{- $seen := dict -}}
+{{- range $line := $lines -}}
+{{-   if regexMatch `^\s*\[` $line -}}
+{{-     if and (not $inTable) (not $themeDone) -}}
+{{-       $out = concat $out (list (printf "theme = %q" $theme) "") -}}
+{{-       $themeDone = true -}}
+{{-     end -}}
+{{-     $inTable = true -}}
+{{-     $cur = regexReplaceAll `[\[\]\s]` $line "" -}}
+{{-     $out = append $out $line -}}
+{{-     if hasKey $fonts $cur -}}
+{{-       $out = append $out (printf "family = %q" (get $fonts $cur)) -}}
+{{-       if eq $cur "ui" }}{{ $out = append $out "size = 13" }}{{ end -}}
+{{-       $_ := set $seen $cur true -}}
+{{-     end -}}
+{{-   else if and $inTable (hasKey $fonts $cur) (or (regexMatch `^\s*family\s*=` $line) (and (eq $cur "ui") (regexMatch `^\s*size\s*=` $line))) -}}
+{{-   else if and (not $inTable) (regexMatch `^\s*theme\s*=` $line) -}}
+{{-     $out = append $out (printf "theme = %q" $theme) -}}
+{{-     $themeDone = true -}}
+{{-   else -}}
+{{-     $out = append $out $line -}}
+{{-   end -}}
+{{- end -}}
+{{- if not $themeDone -}}
+{{-   $out = concat $out (list "" (printf "theme = %q" $theme)) -}}
+{{- end -}}
+{{- range $name, $family := $fonts -}}
+{{-   if not (hasKey $seen $name) -}}
+{{-     $out = concat $out (list "" (printf "[%s]" $name) (printf "family = %q" $family)) -}}
+{{-     if eq $name "ui" }}{{ $out = append $out "size = 13" }}{{ end -}}
+{{-   end -}}
+{{- end -}}
+{{ join "\n" $out | trim }}

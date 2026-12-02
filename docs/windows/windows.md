@@ -42,6 +42,7 @@ Apps that don't respect `$HOME` or need a folder-level link are handled via junc
 | `~/scoop/persist/btop/btop.conf` | `dot_config/btop/btop.conf` | btop (file symlink) |
 | `~/AppData/Roaming/Zed` | `dot_config/zed` | Zed editor |
 | `~/AppData/Roaming/yazi/config` | `dot_config/yazi` | Yazi file manager |
+| `~/AppData/Roaming/Tern/settings.json`, `.../Tern/plugins` | `dot_config/tern/` | Tern (file symlink + junction: `Tern/themes` is written by Aether and stays out of the repo) |
 | `~/AppData/Roaming/Zellij/config`    | `dot_config/zellij`           | Zellij terminal multiplexer      |
 | `~/AppData/Roaming/gitui`            | `dot_config/gitui`            | Gitui TUI git client             |
 | `~/AppData/Roaming/uv/uv.toml`       | `dot_config/uv/uv.toml`       | uv (file symlink: the folder holds uv's Pythons and tools, which must stay out of the repo) |
@@ -192,8 +193,13 @@ Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write 
 | `wezterm.toml.in` | `%LOCALAPPDATA%\aether-theme\wezterm.toml` | `wezterm.lua` loads it over its own theme and reloads when it changes |
 | `btop.theme.in` | `%LOCALAPPDATA%\aether-theme\btop.theme` | btop `color_theme` |
 | `windows-terminal.json.in` | `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Aether\aether.json` | Windows Terminal: a fragment with the scheme `Aether`, the default `colorScheme`. The terminal does not watch fragments: the mod `mods/WindowsTerminal.qml` runs `aether-theme/Reload-Terminal.ps1` to make it reload |
-| `yazi-flavor.toml.in`, `yazi-tmtheme.xml.in` | `%APPDATA%\yazi\config\flavors\DMS.yazi\` | Yazi flavor `DMS` (`theme.toml`, shared with Linux). The folder is the yazi junction, so it is in `.gitignore` and `.chezmoiignore` |
-| `pi.json.in` | `~\.pi\agent\themes\DMS.json` | pi theme `DMS` (`settings.json`, shared with Linux) |
+| `yazi-flavor.toml.in`, `yazi-tmtheme.xml.in` | `%APPDATA%\yazi\config\flavors\shell.yazi\` | Yazi flavor `shell` (`theme.toml`, shared with Linux). The folder is the yazi junction, so it is in `.gitignore` and `.chezmoiignore` |
+| `pi.json.in` | `~\.pi\agent\themes\shell.json` | pi theme `shell` (`settings.json`, shared with Linux) |
+| `zellij.kdl.in` | `%APPDATA%\Zellij\config\themes\shell.kdl` | Zellij theme `shell` (`config.kdl`, shared with Linux). `themes\` is not a junction, so the file stays out of the repo |
+| `sheprd.conf.in` | `%APPDATA%\herdr\themes\shell` | Sheprd theme `shell`, pinned (with the fonts) by `AppData/Roaming/herdr/modify_config-gpui.local.toml`, a modify-template that includes `.chezmoitemplates/sheprd-gpui-local.toml`, the same one `dot_config/herdr` uses on Linux (the app keeps the other keys). Path not verified on a Windows machine |
+| `herdr-app.json.in` | `~\.config\herdr-app\themes\shell.json` | herdr-app theme `shell`; nothing selects it (pick it in the app). Path not verified |
+| `warp.yaml.in` | `%APPDATA%\warp\Warp\data\themes\shell.yaml` | Warp theme `Shell`; pick it in Warp's theme picker |
+| `tern.css.in` | `%APPDATA%\Tern\themes\shell.css` | Tern theme `shell` (`settings.json`, shared with Linux; dark only) |
 | `meiro.json.in` | `%APPDATA%\Meiro\colors.json` | Meiro (reloads live; light and dark get the same colours) |
 | `zed.json.in` | `%APPDATA%\Zed\themes\Aether.json` | Zed theme `Aether`, picked by the `windows` block of `settings.json` (`linux` keeps DankShell). Ignored by git and chezmoi: the folder is the Zed junction |
 | `nilesoft.nss.in` | `%LOCALAPPDATA%\aether-theme\nilesoft.nss` | Nilesoft Shell: `imports\theme.nss` (in Program Files) imports it; the deploy script seeds it with Vercel Geist |
