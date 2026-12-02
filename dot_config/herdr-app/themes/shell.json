@@ -10,7 +10,7 @@
     "#52a8ff", "#9440d5", "#00aa95", "#ededed"
   ],
   "colors": {
-    "surface": "#111111",
+    "surface": "#000000",
     "popover": "#1f1f1f",
     "raised": "#1a1a1a",
     "hover": "#2e2e2e",

@@ -19,7 +19,7 @@
       "dark": {
         "colors": {
           "base": "#000000",
-          "sidebar": "#111111",
+          "sidebar": "#000000",
           "chat": "#0a0a0a",
           "raised": "#1a1a1a",
           "hover": "#1f1f1f",
@@ -41,7 +41,7 @@
       "light": {
         "colors": {
           "base": "#000000",
-          "sidebar": "#111111",
+          "sidebar": "#000000",
           "chat": "#0a0a0a",
           "raised": "#1a1a1a",
           "hover": "#1f1f1f",
