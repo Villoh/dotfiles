@@ -1,4 +1,5 @@
 {
   "app.message.followUp": "ctrl+q",
-  "app.message.dequeue": "alt+q"
+  "app.message.dequeue": "alt+q",
+  "app.clear": "alt+c"
 }
