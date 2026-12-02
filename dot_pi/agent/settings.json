@@ -28,7 +28,8 @@
     "npm:pi-claude-marketplace",
     "npm:pi-context-view",
     "npm:@quintinshaw/pi-dynamic-workflows",
-    "npm:pi-slate"
+    "npm:pi-slate",
+    "npm:pi-btw"
   ],
   "powerline": {
     "preset": "default",
