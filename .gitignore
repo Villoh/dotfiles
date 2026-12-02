@@ -71,3 +71,6 @@ dot_config/herdr/*
 # Local Pi runtime state
 .atl/
 .pi-subagents/
+
+# Sample bar config komorebi writes on start (the bar is YASB here)
+dot_config/komorebi/komorebi.bar.json
