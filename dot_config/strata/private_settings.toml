@@ -32,7 +32,7 @@ reduce_motion = false
 release_channel = "stable"
 render_documents_by_default = true
 search_open_files_directly = false
-show_hidden = false
+show_hidden = true
 show_keybinding_hints = true
 sidebar_compact = false
 sidebar_devices_collapsed = false
@@ -79,8 +79,13 @@ type = 120
 
 [custom_icons]
 "/home/mikel/Development" = "strata-file-code"
+"/home/mikel/Development/work/wannme" = "emoji:💼"
 "/home/mikel/Keys" = "strata-key"
+
+[device_labels]
+"volume:A7F8-8BA9" = "MIKELUSB128"
 
 [folder_colors]
 "/home/mikel/Development" = "yellow"
+"/home/mikel/Development/work/wannme" = "blue"
 "/home/mikel/Keys" = "green"

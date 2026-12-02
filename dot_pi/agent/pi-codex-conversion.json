@@ -2,9 +2,77 @@
   "voiceFeaturesOnly": true,
   "ui": {
     "backgroundShellToggleShortcut": "alt+]",
-    "backgroundShellPrevShortcut": "alt+["
+    "backgroundShellPrevShortcut": "alt+[",
+    "statusLine": true,
+    "toolRenaming": true,
+    "compactTools": "off",
+    "codeModeDetails": false,
+    "backgroundShellWidget": true,
+    "backgroundShellNextShortcut": "alt+e",
+    "backgroundShellCloseShortcut": "alt+r"
   },
   "voice": {
-    "serverShortcut": "f12"
+    "serverShortcut": "f12",
+    "model": "codex-live-1.1",
+    "apiProvider": "openai",
+    "realtimeVoice": "marin",
+    "realtimeAlternateVoice": "cedar",
+    "webSearch": false,
+    "v3Voice": "cove",
+    "v3AlternateVoice": "ember",
+    "autoResumeRealtime": true,
+    "refreshRealtimeAfterCompaction": false,
+    "audioSetupCompleted": true,
+    "delegationAcknowledgements": true,
+    "forwardReasoningSummaries": true,
+    "dictationShortcut": "ctrl+alt+d",
+    "realtimeShortcut": "ctrl+alt+space",
+    "muteShortcut": "ctrl+alt+m",
+    "dictationShortcutMode": "push",
+    "taskDelegationModel": "openai-codex/gpt-6-luna",
+    "taskDelegationReasoning": "low",
+    "contextReasoning": "high"
+  },
+  "executionMode": "normal",
+  "prompt": {
+    "currentTimeReminderMinutes": 0,
+    "heavySystemPromptOverwrite": false
+  },
+  "scope": {
+    "allProviders": "off",
+    "additionalProviders": []
+  },
+  "tools": {
+    "autoReasoning": false,
+    "customRustBinariesDir": "",
+    "viewImageFallback": false,
+    "applyPatchOnly": false,
+    "viewImageOnly": false
+  },
+  "compaction": {
+    "method": "pi",
+    "v2UserMessageRetention": 64
+  },
+  "notebook": {
+    "journals": "week",
+    "checkpointCleanup": "never",
+    "maxHeapMiB": 4096,
+    "plainCommandOutput": false
+  },
+  "openai": {
+    "fast": {
+      "astra": false,
+      "sol": false,
+      "terra": false,
+      "luna": false,
+      "other": false
+    },
+    "daybreak": false,
+    "verbosity": "low",
+    "lunaCacheKeepaliveMinutes": 0,
+    "lunaCacheKeepaliveIntervalMinutes": 2.5,
+    "proxyResponsesLite": false,
+    "cacheDiagnostics": "off",
+    "harnessIdentifierHeader": false
   }
 }
