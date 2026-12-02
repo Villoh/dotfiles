@@ -17,20 +17,16 @@ This is an inventory of the packages declared in `settings.json`. Local paths re
 | `pi-web-access` | Web search and content extraction. |
 | `pi-computer-use` | Desktop and browser UI automation. |
 | `pi-mermaid` | Mermaid diagrams. |
+| `pi-zentui` | Modular TUI: editor, user messages, footer. |
+| `@quintinshaw/pi-dynamic-workflows` | Scripted multi-agent workflows. |
 | `rpiv-todo` | Task-list tool. |
 | `pi-rewind-hook` | Rewind/checkpoint workflow. |
 | `rpiv-ask-user-question` | Structured user questions. |
-| `pi-dirty-repo-guard` | Dirty working-tree protection. |
 | `pi-notify` | Completion notifications. |
 | `pi-background-tasks` | Background task management. |
-| `pi-messenger` | Multi-agent coordination. |
 | `pi-intercom` | Local Pi session coordination. |
 | `pi-pwsh-adapter` | PowerShell command adapter. |
-| `pi-auto-name-session` | Automatic session titles. |
 | `pi-cliproxy-usage` | Cliproxy usage display. |
-| `pi-tools` | Personal utility extensions. |
-| `pi-btw` | Side-conversation workflow. |
-| `pi-extensions-manager` | Extensions manager. |
 | `pi-permission-system` | Tool permission controls. |
 | `pi-codex-conversion` | Codex-related conversion helpers. |
 | `@villoh/pi-skills-manager` | Skill management. |
