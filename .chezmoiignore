@@ -10,6 +10,11 @@
 {{- $desktopOff := and (hasKey . "enable_desktop") (not .enable_desktop) -}}
 {{- $tuiAppsOff := and (hasKey . "enable_tui_apps") (not .enable_tui_apps) -}}
 {{- $desktopAppsOff := and (hasKey . "enable_desktop_apps") (not .enable_desktop_apps) -}}
+# ── Encrypted files: only the owner's machines have the key (a missing isOwner is an init from before it: on) ──
+{{ if and (hasKey . "isOwner") (not .isOwner) }}.config/git/local
+.config/git/work
+.config/dms/plugin_settings.json
+AppData/Roaming/gnupg/sshcontrol{{ end }}
 # ── Windows-only modules (ignored on Linux, or if disabled) ───────────────────
 # desktop on Windows: the tiling desktop, komorebi, whkd, YASB, AltSnap and Flow Launcher (masir has no config)
 {{ if or (ne .chezmoi.os "windows") $desktopOff }}AppData/Roaming/AltSnap/**

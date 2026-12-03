@@ -71,6 +71,8 @@ mode = "symlink"
 {{ end }}
 [data]
     isWindows = {{ $isWindows }}
+    # False without the GPG key: .chezmoiignore then skips the encrypted files, so a plain chezmoi apply/update works
+    isOwner = {{ if $isOwner }}true{{ else }}false{{ end }}
     install_profile = {{ $profile | quote }}
 {{- if $mailOn }}
 

@@ -250,7 +250,10 @@ During initialization, chezmoi will:
 
 ### Install profile
 
-`chezmoi init` sets a profile, stored as `install_profile` in `chezmoi.toml`. It asks only the owner, meaning
+`chezmoi init` stores `isOwner` in `chezmoi.toml` (true when `gpg` holds that key); without it,
+`.chezmoiignore` skips the encrypted files (`.config/git/{local,work}`, the DMS plugin settings, gpg's
+`sshcontrol`), so a plain `chezmoi apply` or `chezmoi update` works on a machine without the key. `chezmoi init`
+also sets a profile, stored as `install_profile`. It asks only the owner, meaning
 whoever holds the GPG key the files are encrypted for (`gpg --list-secret-keys` finds it); the owner picks
 `full`, `minimal` or `custom`. Every other machine gets `minimal` without being asked (the installer's Secondary mode):
 
