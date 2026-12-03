@@ -16,7 +16,7 @@ function LogSec  { param([string]$msg) Write-Host ""; Write-Host "-- $msg --" -F
 LogSec "Startup"
 
 function Start-IfNotRunning {
-    param([string]$Name, [string]$Path, [string]$Args = "", [string]$ProcessName = "")
+    param([string]$Name, [string]$Path, [string]$Args = "", [string]$ProcessName = "", [int]$WindowStyle = 0)
     $expanded = [System.Environment]::ExpandEnvironmentVariables($Path)
     if (-not (Test-Path $expanded)) {
         LogSkip "$Name - not found"
@@ -27,9 +27,13 @@ function Start-IfNotRunning {
         LogSkip "$Name - already running"
         return
     }
-    $proc = if ($Args) { Start-Process $expanded -ArgumentList $Args -PassThru } else { Start-Process $expanded -PassThru }
+    $start = @{ FilePath = $expanded; PassThru = $true }
+    if ($Args) { $start.ArgumentList = $Args }
+    if ($WindowStyle -eq 7) { $start.WindowStyle = 'Minimized' }   # 7 is a shortcut's "minimized"
+    $proc = Start-Process @start
     Start-Sleep -Milliseconds 500
-    if (-not $proc -or $proc.HasExited) {
+    # A launcher (komorebic) exits 0 once it has started the real process: only a failing exit code is a failure.
+    if (-not $proc -or ($proc.HasExited -and $proc.ExitCode -ne 0)) {
         LogFail "$Name - process exited immediately"
     } else {
         LogOk $Name
@@ -42,6 +46,14 @@ if (Test-Path "$pkgDir\system\startup.json") {
         if ($entry.module -and $modules[$entry.module] -eq $false) { continue }
         $argsVal = if ($entry.args) { $entry.args } else { "" }
         Start-IfNotRunning $entry.name $entry.path $argsVal
+    }
+    # The Startup folder entries of a module (komorebi, YASB) too; the mise ones (`tool`) need mise's install dir, and
+    # gpg-connect-agent has no module and exits at once.
+    foreach ($entry in $startup.folder) {
+        if (-not $entry.module -or $entry.tool -or $modules[$entry.module] -eq $false) { continue }
+        $argsVal = if ($entry.args) { [System.Environment]::ExpandEnvironmentVariables($entry.args) } else { "" }
+        $procName = if ($entry.process) { $entry.process } else { "" }
+        Start-IfNotRunning $entry.name $entry.path $argsVal $procName ([int]$entry.windowStyle)
     }
 }
 
