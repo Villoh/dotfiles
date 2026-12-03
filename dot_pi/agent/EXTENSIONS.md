@@ -6,7 +6,6 @@ This is an inventory of the packages declared in `settings.json`. Local paths re
 
 | Package | Purpose |
 | --- | --- |
-| `pi-mcp-adapter` | MCP tool gateway and scripting. |
 | `pi-rtk-optimizer` | RTK context optimization. |
 | `pi-caveman` | Concise-response mode. |
 | `@upstash/context7-pi` | Current library documentation lookup. |
@@ -22,13 +21,15 @@ This is an inventory of the packages declared in `settings.json`. Local paths re
 | `rpiv-todo` | Task-list tool. |
 | `pi-rewind-hook` | Rewind/checkpoint workflow. |
 | `rpiv-ask-user-question` | Structured user questions. |
-| `pi-notify` | Completion notifications. |
-| `pi-background-tasks` | Background task management. |
 | `pi-intercom` | Local Pi session coordination. |
-| `pi-pwsh-adapter` | PowerShell command adapter. |
-| `pi-cliproxy-usage` | Cliproxy usage display. |
 | `pi-permission-system` | Tool permission controls. |
 | `@villoh/pi-skills-manager` | Skill management. |
+| `@gotgenes/pi-subagents` | In-process sub-agents with a typed API. |
+| `@narumitw/pi-plan-mode` | Read-only `/plan` collaboration mode. |
+| `@narumitw/pi-goal` | Autonomous `/goal` completion. |
+| `pi-claude-marketplace` | Claude plugin marketplaces (commands, skills, agents, hooks). |
+| `pi-context-view` | Context usage and hidden prompt/tool inspection. |
+| `pi-btw` | Parallel side conversations with `/btw` (`/btw:ask` is read-only). |
 
 ## Reserve
 
