@@ -275,7 +275,7 @@ func (a *app) checkKey() {
 		_, err := a.output(gpg, "--list-secret-keys", "--keyid-format", "long", recipient)
 		ok = err == nil
 	}
-	a.post(func() { a.keyOK = ok; a.clampProfile() })
+	a.post(func() { a.setKey(ok) })
 }
 
 func (a *app) importKey(keyFile, trustFile string) error {

@@ -1,7 +1,6 @@
 {{- /* Modules added after a machine's last chezmoi init stay on until init asks */ -}}
 {{- $aiAgentsOff := and (hasKey . "enable_ai_agents") (not .enable_ai_agents) -}}
 {{- $packageManagersOff := and (hasKey . "enable_package_managers") (not .enable_package_managers) -}}
-{{- $holdedTtOff := and (hasKey . "enable_holded_tt") (not .enable_holded_tt) -}}
 {{- $mailOff := and (hasKey . "enable_mail") (not .enable_mail) -}}
 {{- $shellOff := and (hasKey . "enable_shell") (not .enable_shell) -}}
 {{- $terminalsOff := and (hasKey . "enable_terminals") (not .enable_terminals) -}}
@@ -86,7 +85,7 @@ scoop/
 {{ if or (ne .chezmoi.os "linux") $desktopAppsOff }}.config/strata/**{{ end }}
 {{ if or (eq .chezmoi.os "windows") $desktopAppsOff }}.config/vice/**{{ end }}
 {{ if $terminalsOff }}.config/tern/**{{ end }}
-{{ if $holdedTtOff }}.config/holded-tt/**{{ end }}
+{{ if $tuiAppsOff }}.config/holded-tt/**{{ end }}
 {{ if eq .chezmoi.os "windows" }}.local/**{{ end }}
 
 # ── Cross-platform modules (ignored if disabled) ───────────────────────────────

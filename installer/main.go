@@ -172,18 +172,25 @@ func (a *app) moduleOn(m string) bool {
 	return a.modules[m]
 }
 
-// isOwner is .chezmoi.toml.tmpl's rule: whoever holds the GPG key the files are encrypted for picks full
-// or custom; every other machine gets minimal. It must not follow the Personal/Secondary choice: the template
-// asks gpg, and an owner offered only minimal would make chezmoi init refuse it.
+// isOwner is .chezmoi.toml.tmpl's rule: whoever holds the GPG key the files are encrypted for picks the
+// profile; every other machine gets minimal. It follows the key, not the Personal/Secondary choice: the
+// template asks gpg.
 func (a *app) isOwner() bool { return a.keyOK }
 
-// clampProfile keeps the profile one the template accepts: minimal without the key, full or custom with it.
-func (a *app) clampProfile() {
-	switch {
-	case !a.isOwner():
-		a.profile = "minimal"
-	case a.profile == "minimal":
+// setKey records whether the owner key is there. Without it the profile is minimal, the only one the
+// template accepts; the moment the key shows up the owner's default, full, comes back.
+func (a *app) setKey(ok bool) {
+	if ok && !a.keyOK {
 		a.profile = "full"
+	}
+	a.keyOK = ok
+	a.clampProfile()
+}
+
+// clampProfile keeps the profile one the template accepts: only minimal without the key.
+func (a *app) clampProfile() {
+	if !a.isOwner() {
+		a.profile = "minimal"
 	}
 }
 
@@ -653,7 +660,7 @@ func (a *app) profileView(c *ui.Context) {
 			{"minimal", minimal + " Turns off " + strings.Join(a.repo.MinimalOff, ", ") + "."},
 			{"custom", "Choose the modules one by one."},
 		} {
-			if (p.id == "minimal") == a.isOwner() {
+			if !a.isOwner() && p.id != "minimal" {
 				continue
 			}
 			if a.choiceCard(c, a.profile == p.id, "", p.id, p.body) {
@@ -692,7 +699,7 @@ func (a *app) profileView(c *ui.Context) {
 			if a.isOwner() {
 				what += " Changing one switches to custom and keeps the rest."
 			} else {
-				what += " Full and custom need the owner's GPG key."
+				what += " The other profiles need the owner's GPG key."
 			}
 			a.muted(c, what)
 		}

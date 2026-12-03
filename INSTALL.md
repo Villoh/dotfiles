@@ -252,16 +252,16 @@ During initialization, chezmoi will:
 
 `chezmoi init` sets a profile, stored as `install_profile` in `chezmoi.toml`. It asks only the owner, meaning
 whoever holds the GPG key the files are encrypted for (`gpg --list-secret-keys` finds it); the owner picks
-`full` or `custom`. Every other machine gets `minimal` without being asked (the installer's Secondary mode):
+`full`, `minimal` or `custom`. Every other machine gets `minimal` without being asked (the installer's Secondary mode):
 
 | Profile | Result |
 |---------|--------|
 | `full` | Owner only. Every module for the current OS. Windows package profile = `full`. |
-| `minimal` | Everyone but the owner. CLI and shell configs, and the desktop (the tiling desktop on Windows, DMS on Linux), for a new user; no coding-agent configs (`ai_agents`), apps, work time tracker or mail. Windows package profile = `minimal`. |
+| `minimal` | Everyone, and the only one a machine without the key gets. CLI and shell configs, and the desktop (the tiling desktop on Windows, DMS on Linux), for a new user; no coding-agent configs (`ai_agents`), apps (including the work time tracker) or mail. Windows package profile = `minimal`. |
 | `custom` | Owner only. Asks `Enable <module>` for each module (Enter keeps the previous answer, default `true`). Windows package profile is chosen in fzf. |
 
 Each answer lives in `[data]` as `enable_<module>`; edit `~/.config/chezmoi/chezmoi.toml`
-before `chezmoi apply` to change one without re-running init. There are twelve modules, one per family of
+before `chezmoi apply` to change one without re-running init. There are eleven modules, one per family of
 tools; where the OSes use different apps, a module covers both:
 
 | Module | Covers | `minimal` |
@@ -274,8 +274,7 @@ tools; where the OSes use different apps, a module covers both:
 | `package_managers` | the bun, uv and pnpm configs | on |
 | `desktop` | Windows: the tiling desktop (komorebi, whkd, masir, YASB, AltSnap, Flow Launcher) and Nilesoft; Linux: DMS, matugen | on |
 | `ai_agents` | `.claude`, `.codex`, `.grok`, `.omp`, `.pi`, `.pi-lens`, `.agents`, `.config/caveman`, `.config/opencode` | off |
-| `holded_tt` | the work time tracker | off |
-| `tui_apps` | cava, ytm-player, nchat and concord (Linux) | off |
+| `tui_apps` | cava, ytm-player, holded-tt (the work time tracker), nchat and concord (Linux) | off |
 | `desktop_apps` | file managers (Strata on Linux, RustyFiles on Windows), chat apps (ZapFast, the Yapfast and Serein themes), media apps (FreeTube on Linux, Meiro on Windows), vice (Linux) | off |
 | `mail` | Linux: himalaya, meli and the sieve filters | off |
 

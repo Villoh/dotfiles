@@ -30,7 +30,7 @@ func TestLoadRepo(t *testing.T) {
 	if !strings.Contains(r.SecretsPrompt, "secrets") {
 		t.Errorf("secrets prompt %q", r.SecretsPrompt)
 	}
-	for _, m := range []string{"shell", "terminals", "multiplexers", "git", "editors", "package_managers", "holded_tt", "ai_agents", "desktop", "tui_apps", "desktop_apps"} {
+	for _, m := range []string{"shell", "terminals", "multiplexers", "git", "editors", "package_managers", "ai_agents", "desktop", "tui_apps", "desktop_apps"} {
 		if !slices.Contains(r.Modules, m) {
 			t.Errorf("module %s missing from %v", m, r.Modules)
 		}
@@ -47,7 +47,7 @@ func TestLoadRepo(t *testing.T) {
 		}
 	}
 	// Minimal keeps the desktop for new users and turns off the extras.
-	if slices.Contains(r.MinimalOff, "desktop") || !slices.Contains(r.MinimalOff, "desktop_apps") || !slices.Contains(r.MinimalOff, "holded_tt") || !slices.Contains(r.MinimalOff, "ai_agents") {
+	if slices.Contains(r.MinimalOff, "desktop") || !slices.Contains(r.MinimalOff, "desktop_apps") || !slices.Contains(r.MinimalOff, "ai_agents") {
 		t.Errorf("minimal turns off %v", r.MinimalOff)
 	}
 	if len(r.Winget["full"]) == 0 || len(r.Winget["minimal"]) == 0 || len(r.Scoop["full"]) == 0 || len(r.Elevated) == 0 {
@@ -395,8 +395,7 @@ func TestLineWriter(t *testing.T) {
 func TestModulesFollowProfile(t *testing.T) {
 	a := newAppFor("windows")
 	a.setRepo(repoInfo{Modules: []string{"zed", "git", "mail"}, MinimalOff: []string{"mail"}})
-	a.keyOK = true
-	a.clampProfile()
+	a.setKey(true)
 	a.goTo("profile")
 	tt := ui.NewTester(a.view, 1000, 760)
 	if !tt.HasText("Modules  3/3") {
@@ -413,19 +412,18 @@ func TestModulesFollowProfile(t *testing.T) {
 	}
 }
 
-// Only the owner (the GPG key) is offered full and custom; everyone else gets minimal and cannot change
+// Only the owner (the GPG key) is offered the profiles; everyone else gets minimal and cannot change
 // its modules, as .chezmoi.toml.tmpl does.
 func TestProfilesByKey(t *testing.T) {
 	newView := func(key bool) (*app, *ui.Tester) {
 		a := newAppFor("windows")
 		a.setRepo(repoInfo{Modules: []string{"zed", "mail"}, MinimalOff: []string{"mail"}})
-		a.keyOK = key
-		a.clampProfile()
+		a.setKey(key)
 		a.goTo("profile")
 		return a, ui.NewTester(a.view, 1000, 760)
 	}
 	a, tt := newView(true)
-	if a.profile != "full" || tt.Click("minimal") == nil || tt.Click("custom") != nil {
+	if a.profile != "full" || tt.Click("minimal") != nil || tt.Click("custom") != nil {
 		t.Errorf("owner: profile %s", a.profile)
 	}
 	a, tt = newView(false)
@@ -438,8 +436,7 @@ func TestProfilesByKey(t *testing.T) {
 	if a.profile != "minimal" || !a.modules["zed"] {
 		t.Errorf("no key changed its modules: profile %s, modules %v", a.profile, a.modules)
 	}
-	a.keyOK = true
-	a.clampProfile()
+	a.setKey(true)
 	if a.profile != "full" {
 		t.Errorf("importing the key leaves profile %s", a.profile)
 	}
@@ -462,8 +459,7 @@ func TestMailCard(t *testing.T) {
 	shown := func(goos, profile string, r repoInfo) bool {
 		a := newAppFor(goos)
 		a.setRepo(r)
-		a.keyOK = profile != "minimal" // full is the owner's profile, minimal everyone else's
-		a.clampProfile()
+		a.setKey(profile != "minimal") // full is the owner's profile, minimal everyone else's
 		a.goTo("profile")
 		return ui.NewTester(a.view, 1000, 900).HasText("Mail accounts")
 	}
@@ -498,8 +494,7 @@ func TestPackagesView(t *testing.T) {
 		Scoop:   map[string][]string{"full": {"fzf"}, "minimal": {"fzf"}},
 		Mise:    map[string][]string{"full": {"bun", "github:yapfast/yapfast"}, "minimal": {"github:yapfast/yapfast"}},
 	})
-	a.keyOK = true // the owner: full package lists
-	a.clampProfile()
+	a.setKey(true) // the owner: full package lists
 	a.goTo("packages")
 	tt := ui.NewTester(a.view, 920, 720)
 	if err := tt.Click("Spotify.Spotify"); err != nil {
