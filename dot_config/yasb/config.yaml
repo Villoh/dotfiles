@@ -217,11 +217,11 @@ widgets:
     options:
       winget_update:
         enabled: true
-        label: "winget {count}"
+        label: "<span></span> {count}"
         interval: 240
       scoop_update:
         enabled: true
-        label: " scoop {count}"
+        label: "<span></span> {count}"
         interval: 240
       windows_update:
         enabled: false
