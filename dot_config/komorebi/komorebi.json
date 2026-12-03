@@ -27,6 +27,20 @@
       "matching_strategy": "Equals"
     }
   ],
+  "manage_rules": [
+    {
+      "kind": "Exe",
+      "id": "rustyfiles.exe",
+      "matching_strategy": "Equals"
+    }
+  ],
+  "object_name_change_applications": [
+    {
+      "kind": "Exe",
+      "id": "rustyfiles.exe",
+      "matching_strategy": "Equals"
+    }
+  ],
   "ignore_rules": [
     {
       "kind": "Exe",
@@ -34,6 +48,10 @@
       "matching_strategy": "Equals"
     }
   ],
+  "display_index_preferences": {
+    "0": "TCL2005-7&3901de8e&0&UID188673",
+    "1": "ACR0747-7&3901de8e&0&UID188672"
+  },
   "monitors": [
     {
       "workspaces": [
@@ -83,9 +101,5 @@
         }
       ]
     }
-  ],
-  "display_index_preferences": {
-    "0": "TCL2005-7&3901de8e&0&UID188673",
-    "1": "ACR0747-7&3901de8e&0&UID188672"
-  }
+  ]
 }
