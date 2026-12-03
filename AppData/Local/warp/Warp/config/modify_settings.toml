@@ -1,0 +1,49 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Pins the look-and-feel keys of Warp's settings.toml (the Windows twin of dot_config/warp-terminal/settings.toml);
+       Warp owns every other key (agent profiles, ...). Go template because sh/awk cannot run on Windows.
+       shortcut: tables are matched by their `[a.b]` header and keys by `key =` at line start, so multi-line values are not supported; fine for the scalars below. */ -}}
+{{- $themePath := printf "%s/AppData/Roaming/warp/Warp/data/themes/shell.yaml" .chezmoi.homeDir -}}
+{{- $want := dict
+      "general" (list (list "restore_session" "false"))
+      "appearance.themes" (list (list "system_theme" "false") (list "theme" (printf "{ custom = { name = \"Shell\", path = '%s' } }" $themePath)))
+      "appearance.vertical_tabs" (list (list "enabled" "true") (list "view_mode" "\"compact\"") (list "display_granularity" "\"panes\""))
+      "appearance.text" (list (list "font_size" "13.0") (list "ligature_rendering_enabled" "true"))
+      "appearance.window" (list (list "override_opacity" "70"))
+      "appearance.panes" (list (list "focus_pane_on_hover" "true"))
+      "appearance.input" (list (list "input_mode" "\"waterfall\"")) -}}
+{{- $out := list -}}
+{{- $cur := "" -}}
+{{- $seen := dict -}}
+{{- $tables := dict -}}
+{{- range $line := splitList "\n" (.chezmoi.stdin | replace "\r\n" "\n" | trim) -}}
+{{-   $m := regexFind `^\s*\[[^\[\]]+\]\s*$` $line -}}
+{{-   if $m -}}
+{{-     range $kv := (get $want $cur | default list) -}}
+{{-       if not (hasKey $seen (printf "%s|%s" $cur (index $kv 0))) -}}{{- $out = append $out (printf "%s = %s" (index $kv 0) (index $kv 1)) -}}{{- end -}}
+{{-     end -}}
+{{-     $cur = regexReplaceAll `[\[\]\s]` $line "" -}}
+{{-     $_ := set $tables $cur true -}}
+{{-     $out = append $out $line -}}
+{{-   else -}}
+{{-     $done := false -}}
+{{-     range $kv := (get $want $cur | default list) -}}
+{{-       if regexMatch (printf `^\s*%s\s*=` (index $kv 0)) $line -}}
+{{-         $out = append $out (printf "%s = %s" (index $kv 0) (index $kv 1)) -}}
+{{-         $_ := set $seen (printf "%s|%s" $cur (index $kv 0)) true -}}
+{{-         $done = true -}}
+{{-       end -}}
+{{-     end -}}
+{{-     if not $done }}{{ $out = append $out $line }}{{ end -}}
+{{-   end -}}
+{{- end -}}
+{{- range $kv := (get $want $cur | default list) -}}
+{{-   if not (hasKey $seen (printf "%s|%s" $cur (index $kv 0))) -}}{{- $out = append $out (printf "%s = %s" (index $kv 0) (index $kv 1)) -}}{{- end -}}
+{{- end -}}
+{{- range $t, $kvs := $want -}}
+{{-   if not (hasKey $tables $t) -}}
+{{-     $out = concat $out (list "" (printf "[%s]" $t)) -}}
+{{-     range $kv := $kvs }}{{ $out = append $out (printf "%s = %s" (index $kv 0) (index $kv 1)) }}{{ end -}}
+{{-   end -}}
+{{- end -}}
+{{ join "\n" $out }}
+
