@@ -2,10 +2,12 @@
   "registry": [
     {
       "name": "Flow.Launcher",
+      "module": "desktop",
       "path": "%LOCALAPPDATA%\\FlowLauncher\\Flow.Launcher.exe"
     },
     {
       "name": "AltSnap",
+      "module": "desktop",
       "path": "%APPDATA%\\AltSnap\\AltSnap.exe",
       "args": "-hide"
     }
@@ -19,10 +21,10 @@
       "args": "/bye",
       "windowStyle": 7
     },
-    {"name": "komorebi", "path": "%ProgramFiles%\\komorebi\\bin\\komorebic.exe", "args": "start --whkd --masir --config \"%USERPROFILE%\\.config\\komorebi\\komorebi.json\"", "windowStyle": 7},
-    {"name": "YASB", "path": "%ProgramFiles%\\YASB\\yasb.exe", "windowStyle": 7},
+    {"name": "komorebi", "module": "desktop", "path": "%ProgramFiles%\\komorebi\\bin\\komorebic.exe", "args": "start --whkd --masir --config \"%USERPROFILE%\\.config\\komorebi\\komorebi.json\"", "windowStyle": 7},
+    {"name": "YASB", "module": "desktop", "path": "%ProgramFiles%\\YASB\\yasb.exe", "windowStyle": 7},
     { "name": "Hex", "tool": "github:anomalyco/hex", "exe": "hex.exe", "args": "app --hidden" },
-    { "name": "Yapfast", "tool": "github:yapfast/yapfast", "exe": "yapfast.exe", "args": "--background" },
-    { "name": "ZapFast", "tool": "github:crmne/zapfast", "exe": "zapfast.exe", "args": "--start-hidden" }
+    { "name": "Yapfast", "module": "desktop_apps", "tool": "github:yapfast/yapfast", "exe": "yapfast.exe", "args": "--background" },
+    { "name": "ZapFast", "module": "desktop_apps", "tool": "github:crmne/zapfast", "exe": "zapfast.exe", "args": "--start-hidden" }
   ]
 }

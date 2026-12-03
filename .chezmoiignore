@@ -1,12 +1,23 @@
 {{- /* Modules added after a machine's last chezmoi init stay on until init asks */ -}}
 {{- $aiAgentsOff := and (hasKey . "enable_ai_agents") (not .enable_ai_agents) -}}
 {{- $packageManagersOff := and (hasKey . "enable_package_managers") (not .enable_package_managers) -}}
+{{- $holdedTtOff := and (hasKey . "enable_holded_tt") (not .enable_holded_tt) -}}
 {{- $mailOff := and (hasKey . "enable_mail") (not .enable_mail) -}}
-{{- $altsnapOff := and (hasKey . "enable_altsnap") (not .enable_altsnap) -}}
-{{- $flowLauncherOff := and (hasKey . "enable_flow_launcher") (not .enable_flow_launcher) -}}
+{{- $shellOff := and (hasKey . "enable_shell") (not .enable_shell) -}}
+{{- $terminalsOff := and (hasKey . "enable_terminals") (not .enable_terminals) -}}
+{{- $multiplexersOff := and (hasKey . "enable_multiplexers") (not .enable_multiplexers) -}}
+{{- $gitOff := and (hasKey . "enable_git") (not .enable_git) -}}
+{{- $editorsOff := and (hasKey . "enable_editors") (not .enable_editors) -}}
+{{- $desktopOff := and (hasKey . "enable_desktop") (not .enable_desktop) -}}
+{{- $tuiAppsOff := and (hasKey . "enable_tui_apps") (not .enable_tui_apps) -}}
+{{- $desktopAppsOff := and (hasKey . "enable_desktop_apps") (not .enable_desktop_apps) -}}
 # ── Windows-only modules (ignored on Linux, or if disabled) ───────────────────
-{{ if or (ne .chezmoi.os "windows") $altsnapOff }}AppData/Roaming/AltSnap/**{{ end }}
-{{ if or (ne .chezmoi.os "windows") $flowLauncherOff }}AppData/Roaming/FlowLauncher/**{{ end }}
+# desktop on Windows: the tiling desktop, komorebi, whkd, YASB, AltSnap and Flow Launcher (masir has no config)
+{{ if or (ne .chezmoi.os "windows") $desktopOff }}AppData/Roaming/AltSnap/**
+AppData/Roaming/FlowLauncher/**
+.config/yasb/**
+.config/komorebi/**
+.config/whkdrc{{ end }}
 AppData/Roaming/FlowLauncher/Cache/**
 AppData/Roaming/FlowLauncher/Settings/Cache/**
 AppData/Roaming/FlowLauncher/Settings/Plugins/**
@@ -14,29 +25,33 @@ AppData/Roaming/FlowLauncher/Settings/History.json
 AppData/Roaming/FlowLauncher/Settings/History.json.bak
 AppData/Roaming/FlowLauncher/Settings/MultipleTopMostRecord.json
 AppData/Roaming/FlowLauncher/Settings/MultipleTopMostRecord.json.bak
-{{ if or (ne .chezmoi.os "windows") (not .enable_warp) }}AppData/Roaming/warp/**{{ end }}
-{{ if or (ne .chezmoi.os "windows") (not .enable_warp) }}AppData/Local/warp/**{{ end }}
+{{ if or (ne .chezmoi.os "windows") $terminalsOff }}AppData/Roaming/warp/**{{ end }}
+{{ if or (ne .chezmoi.os "windows") $terminalsOff }}AppData/Local/warp/**{{ end }}
 # Linux copy of the Warp config; Windows keeps its own under AppData
-{{ if ne .chezmoi.os "linux" }}.config/warp-terminal/**{{ end }}
-{{ if or (ne .chezmoi.os "windows") (not .enable_windows_terminal) }}AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/**{{ end }}
+{{ if or (ne .chezmoi.os "linux") $terminalsOff }}.config/warp-terminal/**{{ end }}
+{{ if or (ne .chezmoi.os "windows") $terminalsOff }}AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/caelestia/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/hypr/**{{ end }}
-{{ if ne .chezmoi.os "windows" }}.config/rustyfiles/**
-.config/yasb/**
-.config/komorebi/**
-.config/whkdrc{{ end }}
+# desktop_apps on Windows: RustyFiles, the ZapFast, Yapfast and Serein themes, Meiro (Linux ones below)
+{{ if or (ne .chezmoi.os "windows") $desktopAppsOff }}.config/rustyfiles/**{{ end }}
+{{ if or (ne .chezmoi.os "windows") $desktopAppsOff }}AppData/Roaming/paolino/**
+AppData/Local/serein/**
+AppData/Local/yapfast-theme/**{{ end }}
+{{ if or (ne .chezmoi.os "windows") $desktopAppsOff }}AppData/Roaming/Meiro/**{{ end }}
+{{ if or (ne .chezmoi.os "windows") $terminalsOff }}AppData/Roaming/Tern/**{{ end }}
 .config/yasb/yasb.log
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/aether-theme/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/desktop/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}AppData/Local/caelestia/**{{ end }}
-{{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}AppData/Roaming/paolino/**{{ end }}
-{{ if not .enable_herdr }}.config/herdr/**
+{{ if $multiplexersOff }}.config/herdr/**
+.config/herdr-auto-title/**
+.config/herdr-app/**
 AppData/Roaming/herdr/**{{ end }}
-{{ if or (ne .chezmoi.os "windows") (not .enable_tmux) }}.psmux.conf{{ end }}
-{{ if or (ne .chezmoi.os "windows") (not .enable_starship) }}.config/starship.toml{{ end }}
-{{ if or (ne .chezmoi.os "windows") (not .enable_alacritty) }}.config/alacritty/**{{ end }}
-{{ if or (ne .chezmoi.os "windows") (not .enable_btop) }}.config/btop/**{{ end }}
-{{ if or (ne .chezmoi.os "windows") (not .enable_fastfetch) }}.config/fastfetch/**{{ end }}
+{{ if or (ne .chezmoi.os "windows") $multiplexersOff }}.psmux.conf{{ end }}
+{{ if or (ne .chezmoi.os "windows") $shellOff }}.config/starship.toml{{ end }}
+{{ if or (ne .chezmoi.os "windows") $terminalsOff }}.config/alacritty/**{{ end }}
+{{ if or (ne .chezmoi.os "windows") $shellOff }}.config/btop/**{{ end }}
+{{ if or (ne .chezmoi.os "windows") $shellOff }}.config/fastfetch/**{{ end }}
 {{ if ne .chezmoi.os "windows" }}.config/opencode/themes/**{{ end }}
 .agents/skills/**
 {{ if not $aiAgentsOff }}!.agents/skills/
@@ -54,49 +69,52 @@ scoop/
 .config/mise/mise.windows.lock{{ end }}
 {{ if ne .chezmoi.os "linux" }}.config/mise/config.linux.toml
 .config/mise/mise.linux.lock{{ end }}
-{{ if or (eq .chezmoi.os "windows") (not .enable_dms) }}.config/matugen/**{{ end }}
-{{ if or (eq .chezmoi.os "windows") (not .enable_dms) }}.config/dms/**{{ end }}
-{{ if or (eq .chezmoi.os "windows") (not .enable_dms) }}.config/zapfast/**{{ end }}
+{{ if or (eq .chezmoi.os "windows") $desktopOff }}.config/matugen/**{{ end }}
+{{ if or (eq .chezmoi.os "windows") $desktopOff }}.config/dms/**{{ end }}
+{{ if or (eq .chezmoi.os "windows") $desktopOff $desktopAppsOff }}.config/zapfast/**{{ end }}
 {{ if eq .chezmoi.os "windows" }}.config/autostart/**{{ end }}
-{{ if or (eq .chezmoi.os "windows") (not .enable_zsh) }}.zshrc
+{{ if or (eq .chezmoi.os "windows") $shellOff }}.zshrc
 .zprofile
 .profile
 {{ end }}
 {{ if or (eq .chezmoi.os "windows") $mailOff }}.config/himalaya/**
 .config/meli/**
 .config/sieve/**{{ end }}
-{{ if or (eq .chezmoi.os "windows") (not .enable_nchat) }}.config/nchat/**{{ end }}
-{{ if or (eq .chezmoi.os "windows") (not .enable_freetube) }}.config/FreeTube/**{{ end }}
-{{ if or (eq .chezmoi.os "windows") (not .enable_concord) }}.config/concord/**{{ end }}
-{{ if ne .chezmoi.os "linux" }}.config/strata/**{{ end }}
-{{ if eq .chezmoi.os "windows" }}.config/vice/**{{ end }}
+{{ if or (eq .chezmoi.os "windows") $tuiAppsOff }}.config/nchat/**{{ end }}
+{{ if or (eq .chezmoi.os "windows") $desktopAppsOff }}.config/FreeTube/**{{ end }}
+{{ if or (eq .chezmoi.os "windows") $tuiAppsOff }}.config/concord/**{{ end }}
+{{ if or (ne .chezmoi.os "linux") $desktopAppsOff }}.config/strata/**{{ end }}
+{{ if or (eq .chezmoi.os "windows") $desktopAppsOff }}.config/vice/**{{ end }}
+{{ if $terminalsOff }}.config/tern/**{{ end }}
+{{ if $holdedTtOff }}.config/holded-tt/**{{ end }}
 {{ if eq .chezmoi.os "windows" }}.local/**{{ end }}
 
 # ── Cross-platform modules (ignored if disabled) ───────────────────────────────
-{{ if not .enable_zed }}.config/zed/**{{ end }}
-{{ if not .enable_yazi }}.config/yazi/**{{ end }}
+{{ if $editorsOff }}.config/zed/**{{ end }}
+{{ if $editorsOff }}.config/yazi/**{{ end }}
 # Flavors: Linux generates `shell` (matugen); Windows gets the static Vercel Geist `shell.yazi` of the repo through the yazi junction
 .config/yazi/flavors/**
 # `shell` themes: generated by matugen/DMS on Linux; on Windows they are static Vercel Geist files in the repo
 {{ if ne .chezmoi.os "windows" }}.pi/agent/themes/shell.json
 .config/herdr-app/themes/shell.json{{ end }}
-{{ if not .enable_cava }}.config/cava/**{{ end }}
-{{ if not .enable_gh_dash }}.config/gh-dash/**{{ end }}
-{{ if not .enable_micro }}.config/micro/**{{ end }}
+{{ if $tuiAppsOff }}.config/cava/**{{ end }}
+{{ if $gitOff }}.config/gh-dash/**{{ end }}
+{{ if $editorsOff }}.config/micro/**{{ end }}
 {{ if $aiAgentsOff }}.config/opencode/**{{ end }}
-{{ if not .enable_ohmyposh }}.config/ohmyposh/**{{ end }}
+{{ if $shellOff }}.config/ohmyposh/**{{ end }}
 {{ if $packageManagersOff }}.config/.bunfig.toml{{ end }}
-{{ if not .enable_git }}.config/git/**{{ end }}
-{{ if not .enable_gitui }}.config/gitui/**{{ end }}
+{{ if $gitOff }}.config/git/**{{ end }}
+{{ if $gitOff }}.config/gitui/**{{ end }}
 {{ if $packageManagersOff }}.config/uv/**{{ end }}
-{{ if not .enable_zellij }}.config/zellij/**{{ end }}
-{{ if not .enable_ytm_player }}.config/ytm-player/**{{ end }}
-{{ if or (eq .chezmoi.os "windows") (not .enable_tmux) }}.config/tmux/**
+{{ if $multiplexersOff }}.config/zellij/**
+AppData/Roaming/Zellij/**{{ end }}
+{{ if $tuiAppsOff }}.config/ytm-player/**{{ end }}
+{{ if or (eq .chezmoi.os "windows") $multiplexersOff }}.config/tmux/**
 .local/bin/omarchy-menu-tmux-keybindings{{ end }}
 {{ if eq .chezmoi.os "linux" }}{{ if eq .chezmoi.osRelease.id "nixos" }}.config/tmux/plugins.conf{{ end }}{{ end }}
-{{ if or (eq .chezmoi.os "windows") (not .enable_tmux) }}.config/workmux/**
+{{ if or (eq .chezmoi.os "windows") $multiplexersOff }}.config/workmux/**
 .pi/agent/extensions/workmux-status.ts{{ end }}
-{{ if not .enable_wezterm }}.config/wezterm/**{{ end }}
+{{ if $terminalsOff }}.config/wezterm/**{{ end }}
 {{ if $packageManagersOff }}.config/pnpm/**
 AppData/Local/pnpm/**{{ end }}
 {{ if $aiAgentsOff }}.agents/**

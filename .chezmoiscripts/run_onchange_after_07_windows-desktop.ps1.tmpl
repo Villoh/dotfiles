@@ -1,4 +1,4 @@
-{{ if and (eq .chezmoi.os "windows") .enable_aether .enable_startup -}}
+{{ if and (eq .chezmoi.os "windows") .enable_aether -}}
 # The desktop script owns
 # the logon task instead, so it can start the full shell or only the window manager (desktop full|tiling).
 # run_onchange_ triggers when this changes:

@@ -1,4 +1,4 @@
-{{ if and (eq .chezmoi.os "linux") .enable_yazi -}}
+{{ if and (eq .chezmoi.os "linux") (not (and (hasKey . "enable_editors") (not .enable_editors))) -}}
 #!/usr/bin/env bash
 # package.toml {{ include "dot_config/yazi/package.toml" | sha256sum }}
 # Installs the Yazi plugins and flavors pinned in package.toml (they are not tracked

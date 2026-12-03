@@ -1,6 +1,8 @@
-{{ if and (eq .chezmoi.os "windows") .enable_startup -}}
+{{ if eq .chezmoi.os "windows" -}}
+{{- /* A startup.json entry with a "module" is registered only while that module is on; a module added after init is not listed, so it stays on */ -}}
 $chezmoisrc = ("{{ .chezmoi.sourceDir }}").Replace('/', '\')
 $pkgDir     = "$chezmoisrc\packages\windows"
+$modules    = @{ {{ range $k, $v := . }}{{ if hasPrefix "enable_" $k }}{{ trimPrefix "enable_" $k }} = ${{ $v }}; {{ end }}{{ end }}}
 $ok = 0; $skip = 0; $fail = 0
 
 function LogOk   { param([string]$msg) Write-Host "  [OK]   $msg" -ForegroundColor Green;  $script:ok++   }
@@ -37,6 +39,7 @@ function Start-IfNotRunning {
 if (Test-Path "$pkgDir\system\startup.json") {
     $startup = Get-Content "$pkgDir\system\startup.json" | ConvertFrom-Json
     foreach ($entry in $startup.registry) {
+        if ($entry.module -and $modules[$entry.module] -eq $false) { continue }
         $argsVal = if ($entry.args) { $entry.args } else { "" }
         Start-IfNotRunning $entry.name $entry.path $argsVal
     }

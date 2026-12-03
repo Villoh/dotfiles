@@ -1,20 +1,37 @@
 {{- $isWindows := eq .chezmoi.os "windows" -}}
-{{- /* Profile: full = everything, minimal = CLI, shell and the desktop (Aether), custom = ask per module */ -}}
-{{- $profile := promptChoiceOnce . "install_profile" "Install profile" (list "full" "minimal" "custom") "full" -}}
+{{- /* Profile: minimal = CLI, shell and the desktop; full = everything; custom = ask per module. */ -}}
+{{- /* The owner is whoever holds the GPG key the encrypted files are for ($ownerKey is the [gpg] recipient below): */ -}}
+{{- /* only the owner picks full or custom, every other machine gets minimal and is not asked */ -}}
+{{- $ownerKey := "2E5BD225E500AB50" -}}
+{{- $gpg := lookPath "gpg" -}}
+{{- if and (not $gpg) (eq .chezmoi.os "windows") (stat "C:/Program Files/GnuPG/bin/gpg.exe") -}}
+{{-   $gpg = "C:/Program Files/GnuPG/bin/gpg.exe" -}}
+{{- end -}}
+{{- $isOwner := and $gpg (contains $ownerKey (upper (output $gpg "--list-secret-keys" "--with-colons"))) -}}
+{{- $profile := "minimal" -}}
+{{- if $isOwner -}}
+{{-   $profile = promptChoiceOnce . "install_profile" "Install profile" (list "full" "custom") "full" -}}
+{{- end -}}
 
-{{- /* ai_agents = the coding agents' configs: .claude, .codex, .grok, .omp, .pi, .pi-lens, .agents, .config/{caveman,opencode} */ -}}
-{{- /* package_managers = the bun, uv and pnpm configs; tmux includes workmux */ -}}
-{{- $common := list "zed" "yazi" "cava" "gh_dash" "micro" "ohmyposh" "git" "gitui" "zellij" "ytm_player" "tmux" "herdr" "wezterm" "ai_agents" "package_managers" -}}
-{{- /* mail = the mail clients' configs (himalaya, meli) and the sieve filters */ -}}
-{{- $linuxOnly := list "zsh" "mail" "nchat" "freetube" "concord" "dms" -}}
-{{- /* aether = the desktop shell (Aether: Caelestia on Quickshell + AetherWM) and its ~/.config/{caelestia,hypr} */ -}}
-{{- /* btop, fastfetch, starship, alacritty: NixOS/Home Manager owns their Linux configs */ -}}
-{{- $windowsOnly := list "aether" "nilesoft" "altsnap" "flow_launcher" "warp" "windows_terminal" "junctions" "startup" "btop" "fastfetch" "starship" "alacritty" -}}
-{{- /* Modules turned off by the minimal profile; everything else stays on */ -}}
-{{- /* Off in minimal: personal apps and extras. Aether stays on: new users get the desktop. */ -}}
-{{- $minimalOff := list "ai_agents" "mail" "nchat" "freetube" "concord" "nilesoft" "altsnap" "warp" "startup" -}}
+{{- /* One module per family of tools; the ones that differ per OS cover both OSes' apps. What each covers: */ -}}
+{{- /*   shell = ohmyposh, zsh, starship, fastfetch, btop; terminals = wezterm, alacritty, warp, Windows Terminal, Tern */ -}}
+{{- /*   multiplexers = tmux (and workmux, psmux), zellij, herdr (and herdr-auto-title); git = git, gitui, gh-dash */ -}}
+{{- /*   editors = zed, micro, yazi; package_managers = the bun, uv and pnpm configs; holded_tt = the work time tracker */ -}}
+{{- /*   ai_agents = .claude, .codex, .grok, .omp, .pi, .pi-lens, .agents, .config/{caveman,opencode} */ -}}
+{{- /*   desktop = Windows: the tiling desktop (komorebi, whkd, masir, YASB, AltSnap, Flow Launcher, their startup entries) and Nilesoft; Linux: DMS */ -}}
+{{- /*   tui_apps = cava, ytm-player, nchat, concord; desktop_apps = file managers (Strata, RustyFiles), chat apps (ZapFast, Yapfast and Serein themes), */ -}}
+{{- /*   media apps (FreeTube, Meiro) and the vice screen recorder; mail = himalaya, meli and the sieve filters (Linux) */ -}}
+{{- /* NixOS/Home Manager owns btop, fastfetch, starship and alacritty on Linux, so those are Windows files */ -}}
+{{- /* Junctions and startup entries are not modules: always on, the module of each entry filters it */ -}}
+{{- $common := list "shell" "terminals" "multiplexers" "git" "editors" "package_managers" "holded_tt" "ai_agents" "desktop" "tui_apps" "desktop_apps" -}}
+{{- $linuxOnly := list "mail" -}}
+{{- $windowsOnly := list -}}
+{{- /* Parked: off on every machine and never asked. aether = the old Windows desktop (Caelestia on Quickshell + AetherWM, ~/.config/{caelestia,hypr}); move it to $windowsOnly when it is used again */ -}}
+{{- $parked := list "aether" -}}
+{{- /* Modules turned off by the minimal profile; everything else stays on: the CLI, the shell and the desktop. Off: the apps, the coding agents, the work time tracker and mail */ -}}
+{{- $minimalOff := list "ai_agents" "holded_tt" "tui_apps" "desktop_apps" "mail" -}}
 {{- $active := concat $common (ternary $windowsOnly $linuxOnly $isWindows) -}}
-{{- $inactive := ternary $linuxOnly $windowsOnly $isWindows -}}
+{{- $inactive := concat (ternary $linuxOnly $windowsOnly $isWindows) $parked -}}
 {{- /* mail is decided here, not in the loop below, because its accounts are asked only when it is on */ -}}
 {{- $mailOn := false -}}
 {{- if not $isWindows -}}
@@ -37,7 +54,7 @@ encryption = "gpg"
 mode = "symlink"
 
 [gpg]
-    recipient = "2E5BD225E500AB50"
+    recipient = {{ $ownerKey | quote }}
     {{ if $isWindows -}}
     command = "C:/Program Files/GnuPG/bin/gpg.exe"
     {{- end }}

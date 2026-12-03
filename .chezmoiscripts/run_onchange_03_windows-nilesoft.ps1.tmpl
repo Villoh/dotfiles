@@ -1,4 +1,4 @@
-{{ if and (eq .chezmoi.os "windows") .enable_nilesoft -}}
+{{ if and (eq .chezmoi.os "windows") (not (and (hasKey . "enable_desktop") (not .enable_desktop))) -}}
 # run_onchange_ triggers when any of these change:
 {{ range (glob "program_files/nilesoft/imports/*.nss") -}}
 # {{ . }} {{ include . | sha256sum }}

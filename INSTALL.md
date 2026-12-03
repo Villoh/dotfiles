@@ -250,23 +250,41 @@ During initialization, chezmoi will:
 
 ### Install profile
 
-`chezmoi init` asks for a profile, stored as `install_profile` in `chezmoi.toml`:
+`chezmoi init` sets a profile, stored as `install_profile` in `chezmoi.toml`. It asks only the owner, meaning
+whoever holds the GPG key the files are encrypted for (`gpg --list-secret-keys` finds it); the owner picks
+`full` or `custom`. Every other machine gets `minimal` without being asked (the installer's Secondary mode):
 
 | Profile | Result |
 |---------|--------|
-| `full` | Every module for the current OS. Windows package profile = `full`. |
-| `minimal` | CLI and shell configs, and the desktop (Aether on Windows, DMS on Linux), for a new user; no coding-agent configs (`ai_agents`). Windows: no Nilesoft, Warp or startup entries. Windows package profile = `minimal`. |
-| `custom` | Asks `Enable <module>` for each module (Enter keeps the previous answer, default `true`). Windows package profile is chosen in fzf. |
+| `full` | Owner only. Every module for the current OS. Windows package profile = `full`. |
+| `minimal` | Everyone but the owner. CLI and shell configs, and the desktop (the tiling desktop on Windows, DMS on Linux), for a new user; no coding-agent configs (`ai_agents`), apps, work time tracker or mail. Windows package profile = `minimal`. |
+| `custom` | Owner only. Asks `Enable <module>` for each module (Enter keeps the previous answer, default `true`). Windows package profile is chosen in fzf. |
 
 Each answer lives in `[data]` as `enable_<module>`; edit `~/.config/chezmoi/chezmoi.toml`
-before `chezmoi apply` to change one without re-running init. The Windows desktop is one toggle,
-`enable_aether`: it installs Aether and deploys `~/.config/hypr/hyprland.conf` for AetherWM.
-`enable_ai_agents` covers the coding agents' configs (`.claude`, `.codex`, `.grok`,
-`.omp`, `.pi`, `.pi-lens`, `.agents`, `.config/caveman`, `.config/opencode`).
-`enable_package_managers` covers the bun, uv and pnpm configs, and `enable_tmux` includes workmux.
-btop, fastfetch, starship and alacritty are Windows modules: NixOS/Home Manager owns their Linux
-configs. On Linux, `enable_mail` covers the mail clients (himalaya, meli) and the sieve filters;
-minimal turns it off. The addresses are not in the repo: with mail on, `chezmoi init` asks for the Gmail
+before `chezmoi apply` to change one without re-running init. There are twelve modules, one per family of
+tools; where the OSes use different apps, a module covers both:
+
+| Module | Covers | `minimal` |
+|--------|--------|-----------|
+| `shell` | ohmyposh, zsh (Linux), starship, fastfetch, btop (Windows) | on |
+| `terminals` | wezterm, alacritty (Windows), Warp, Windows Terminal, Tern | on |
+| `multiplexers` | tmux (with workmux and psmux), zellij, herdr (with herdr-auto-title) | on |
+| `git` | git, gitui, gh-dash | on |
+| `editors` | zed, micro, yazi | on |
+| `package_managers` | the bun, uv and pnpm configs | on |
+| `desktop` | Windows: the tiling desktop (komorebi, whkd, masir, YASB, AltSnap, Flow Launcher) and Nilesoft; Linux: DMS, matugen | on |
+| `ai_agents` | `.claude`, `.codex`, `.grok`, `.omp`, `.pi`, `.pi-lens`, `.agents`, `.config/caveman`, `.config/opencode` | off |
+| `holded_tt` | the work time tracker | off |
+| `tui_apps` | cava, ytm-player, nchat and concord (Linux) | off |
+| `desktop_apps` | file managers (Strata on Linux, RustyFiles on Windows), chat apps (ZapFast, the Yapfast and Serein themes), media apps (FreeTube on Linux, Meiro on Windows), vice (Linux) | off |
+| `mail` | Linux: himalaya, meli and the sieve filters | off |
+
+Junctions and startup entries are not modules: they always run, and an entry of `junctions.json` or
+`startup.json` with a `"module"` is linked or registered only while that module is on. `enable_aether` (the
+old Aether desktop) is parked: always `false`, never asked, and its files are never deployed. btop, fastfetch,
+starship and alacritty are Windows files: NixOS/Home Manager owns their Linux configs. A machine whose last
+`chezmoi init` predates a module keeps it on until init asks.
+On Linux the mail addresses are not in the repo: with mail on, `chezmoi init` asks for the Gmail
 address and for the other accounts as `name:email:Display name`, comma separated (`name` picks the
 password file `~/.config/mail/<name>.asc`), and keeps them in `~/.config/chezmoi/chezmoi.toml`
 (`mail_gmail`, `mail_accounts`). An empty answer leaves that account out.
@@ -304,7 +322,7 @@ updates the system and its packages declaratively.
 
 | Script | What it does |
 |--------|--------------|
-| `run_once_after_04_windows-setup` | Starts the apps in `startup.json` once (`enable_startup`) |
+| `run_once_after_04_windows-setup` | Starts the apps in `startup.json` once |
 | `run_once_after_05_windows-mise-install` | Runs `mise install` once (minus `MISE_DISABLE_TOOLS`); later config changes need a manual `mise install` |
 | `run_onchange_after_05_windows-mise-integration` | Adds the mise shims to the user `PATH` and creates Start Menu shortcuts for the portable mise apps in `packages/windows/system/shortcuts.json` (re-runs when `mise.lock` or `config.toml` changes) |
 | `run_onchange_after_06_windows-startup` | Startup entries (registry, Startup folder, Task Scheduler). After mise, because some are portable mise apps (Hex, Yapfast, ZapFast) that a new machine only has once `mise install` has run |

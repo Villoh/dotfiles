@@ -52,7 +52,7 @@ repo under `docs/maintenance/` (updates, `nh`, recovery, cleanup).
   in `~/.config/hypr/dms/`; do not manage them with chezmoi or Home Manager.
 - Dux Shell (DMS) settings tracked here: `dot_config/dms/settings.json` and the
   GPG-encrypted `encrypted_plugin_settings.json.asc`. Both are ignored when
-  `enable_dms` is off.
+  `enable_desktop` is off.
 - Matugen templates: `dot_config/matugen/`.
 
 ## What chezmoi manages on NixOS

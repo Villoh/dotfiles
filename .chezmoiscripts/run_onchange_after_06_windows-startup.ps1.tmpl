@@ -1,13 +1,16 @@
-{{ if and (eq .chezmoi.os "windows") .enable_startup -}}
+{{ if eq .chezmoi.os "windows" -}}
+{{- /* A startup.json entry with a "module" is registered only while that module is on; a module added after init is not listed, so it stays on */ -}}
 # After run_onchange_after_05 (mise install) on purpose: the `tool` entries are portable mise apps, which a new
 # machine does not have before that. A script runs in its own process, so mise, installed in this same apply,
 # is found only with the PATH read again from the registry.
 # run_onchange_ triggers when any of these change:
 # startup.json {{ include "packages/windows/system/startup.json" | sha256sum }}
+# enabled modules {{ range $k, $v := . }}{{ if hasPrefix "enable_" $k }}{{ $k }}={{ $v }} {{ end }}{{ end }}
 # mise.lock    {{ include "dot_config/mise/mise.lock" | sha256sum }}
 # mise.windows.lock {{ include "dot_config/mise/mise.windows.lock" | sha256sum }} (a version bump moves the install dir of `tool` entries)
 $chezmoisrc = ("{{ .chezmoi.sourceDir }}").Replace('/', '\')
 $pkgDir     = "$chezmoisrc\packages\windows"
+$modules    = @{ {{ range $k, $v := . }}{{ if hasPrefix "enable_" $k }}{{ trimPrefix "enable_" $k }} = ${{ $v }}; {{ end }}{{ end }}}
 $ok = 0; $skip = 0; $fail = 0
 
 $env:PATH = [System.Environment]::GetEnvironmentVariable('PATH', 'Machine') + ';' +
@@ -31,6 +34,7 @@ if (Test-Path "$pkgDir\system\startup.json") {
     # -- HKCU\Run registry entries ------------------------------------------------
     $runPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
     foreach ($entry in $startup.registry) {
+        if ($entry.module -and $modules[$entry.module] -eq $false) { continue }
         $expanded = [System.Environment]::ExpandEnvironmentVariables($entry.path)
 
         if ($entry.glob) {
@@ -52,6 +56,7 @@ if (Test-Path "$pkgDir\system\startup.json") {
     # -- Startup folder shortcuts --------------------------------------------------
     $startupFolder = [System.Environment]::GetFolderPath("Startup")
     foreach ($entry in $startup.folder) {
+        if ($entry.module -and $modules[$entry.module] -eq $false) { continue }
         # `tool` + `exe` entries are portable mise apps: the install dir moves with each version.
         $expanded = if ($entry.tool) {
             $dir = if (Get-Command mise -ErrorAction SilentlyContinue) { @(& mise where $entry.tool 2>$null)[0] }

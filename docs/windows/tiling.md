@@ -12,11 +12,12 @@ manager of Aether); the Aether files are still in the repo until they are cleane
 | whkd | winget `LGUG2Z.whkd` | `dot_config/whkdrc`, `dot_config/komorebi/launch.ps1` | started by `komorebic start --whkd` |
 | masir | winget `LGUG2Z.masir` | none | started by `komorebic start --masir` |
 | YASB | winget `AmN.yasb` | `dot_config/yasb/config.yaml`, `styles.css` | `startup.json` (folder entry `YASB`) |
-| AltSnap | winget `AltSnap.AltSnap` | `AppData/Roaming/AltSnap/AltSnap.ini` (module `altsnap`) | `startup.json` (registry entry, `-hide`) |
-| Flow Launcher | winget `Flow-Launcher.Flow-Launcher` | `AppData/Roaming/FlowLauncher/` (module `flow_launcher`) | `startup.json` (registry entry `Flow.Launcher`) |
+| AltSnap | winget `AltSnap.AltSnap` | `AppData/Roaming/AltSnap/AltSnap.ini` (module `desktop`) | `startup.json` (registry entry, `-hide`) |
+| Flow Launcher | winget `Flow-Launcher.Flow-Launcher` | `AppData/Roaming/FlowLauncher/` (module `desktop`) | `startup.json` (registry entry `Flow.Launcher`) |
 
-All of them are in `packages/windows/winget/packages.json`; komorebi, whkd, masir, YASB, Flow Launcher and
-AltSnap are also in `minimal.json`. Config files are symlinks into the repo, so editing them in `~/.config` edits
+All of them are one module, `desktop` (with Nilesoft; on in `full` and `minimal`): its configs and its `startup.json` entries
+(`"module": "desktop"`) are deployed only while it is on. All of them are in `packages/windows/winget/packages.json`
+and in `minimal.json`. Config files are symlinks into the repo, so editing them in `~/.config` edits
 the source. komorebi is free for personal use only (Komorebi License).
 
 The startup command is:

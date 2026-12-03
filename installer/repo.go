@@ -36,7 +36,7 @@ var (
 	moduleRe    = regexp.MustCompile(`promptBool \(printf "([^"]*%s[^"]*)" \.\)`)
 	gmailRe     = regexp.MustCompile(`promptStringOnce \. "mail_gmail" "([^"]+)"`)
 	accountsRe  = regexp.MustCompile(`promptStringOnce \. "mail_accounts" "([^"]+)"`)
-	recipientRe = regexp.MustCompile(`recipient = "([^"]+)"`)
+	recipientRe = regexp.MustCompile(`\$ownerKey := "([^"]+)"`)
 )
 
 // parseConfigTemplate extracts prompts and the modules of goos from
@@ -80,8 +80,9 @@ func parseConfigTemplate(src, goos string) (repoInfo, error) {
 	if osList == "" {
 		return r, fmt.Errorf("no modules for %s: the installer supports Windows and Linux", goos)
 	}
-	if len(lists["common"]) == 0 || len(lists[osList]) == 0 {
-		return r, fmt.Errorf(".chezmoi.toml.tmpl: $common/$%s module lists not found", osList)
+	// $windowsOnly may be empty (`list` with no items), so only $common must be there
+	if len(lists["common"]) == 0 {
+		return r, fmt.Errorf(".chezmoi.toml.tmpl: $common module list not found")
 	}
 	r.Modules = append(slices.Clone(lists["common"]), lists[osList]...)
 	for _, m := range lists["minimalOff"] {

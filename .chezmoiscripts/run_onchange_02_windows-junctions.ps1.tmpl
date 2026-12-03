@@ -1,6 +1,7 @@
-{{ if and (eq .chezmoi.os "windows") .enable_junctions -}}
+{{ if eq .chezmoi.os "windows" -}}
 # run_onchange_ triggers when any of these change:
 # junctions.json {{ include "packages/windows/system/junctions.json" | sha256sum }}
+# enabled modules {{ range $k, $v := . }}{{ if hasPrefix "enable_" $k }}{{ $k }}={{ $v }} {{ end }}{{ end }}
 $chezmoisrc = ("{{ .chezmoi.sourceDir }}").Replace('/', '\')
 $pkgDir     = "$chezmoisrc\packages\windows"
 $logFile    = "$env:TEMP\chezmoi-junctions-$(Get-Date -Format 'yyyyMMdd-HHmmss').log"
@@ -11,6 +12,11 @@ $tmpScript  = "$env:TEMP\chezmoi-junctions.ps1"
 `$pkgDir     = "$pkgDir"
 `$logFile    = "$logFile"
 `$ok = 0; `$skip = 0; `$fail = 0
+# An entry with a "module" is linked only while that module is on; a module added after init is not listed, so it stays on.
+`$modules = @{}
+{{- range $k, $v := . }}{{ if hasPrefix "enable_" $k }}
+`$modules['{{ trimPrefix "enable_" $k }}'] = `${{ $v }}
+{{- end }}{{ end }}
 
 function Log    { param([string]`$pfx, [string]`$msg) Add-Content -Path "`$logFile" -Value "[`$(Get-Date -Format 'HH:mm:ss')] [`$pfx] `$msg" }
 function LogOk  { param([string]`$msg) Log "OK"   `$msg; `$script:ok++   }
@@ -33,6 +39,7 @@ if (Test-Path "`$pkgDir\system\junctions.json") {
 }
 
 foreach (`$j in `$junctions) {
+    if (`$j.module -and `$modules[`$j.module] -eq `$false) { continue }
     `$src    = "`$chezmoisrc\`$(`$j.src)"
     # A template is linked to the file chezmoi renders in the home folder. Derived from the name: asking
     # "chezmoi target-path" here, inside an apply, left the link pointing at a source file that does not exist.

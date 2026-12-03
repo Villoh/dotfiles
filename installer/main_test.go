@@ -30,17 +30,24 @@ func TestLoadRepo(t *testing.T) {
 	if !strings.Contains(r.SecretsPrompt, "secrets") {
 		t.Errorf("secrets prompt %q", r.SecretsPrompt)
 	}
-	for _, m := range []string{"zed", "aether", "startup", "btop", "starship", "package_managers"} {
+	for _, m := range []string{"shell", "terminals", "multiplexers", "git", "editors", "package_managers", "holded_tt", "ai_agents", "desktop", "tui_apps", "desktop_apps"} {
 		if !slices.Contains(r.Modules, m) {
 			t.Errorf("module %s missing from %v", m, r.Modules)
 		}
 	}
-	// On Windows it lists $common and $windowsOnly, never a Linux-only module.
-	if slices.Contains(r.Modules, "dms") {
-		t.Errorf("Linux-only module dms listed: %v", r.Modules)
+	// On Windows it lists $common (and an empty $windowsOnly), never a Linux-only module.
+	if slices.Contains(r.Modules, "mail") {
+		t.Errorf("Linux-only module mail listed: %v", r.Modules)
+	}
+	// aether is parked (off everywhere, never asked); startup and junctions are always on, not modules;
+	// the others were folded into the families above.
+	for _, m := range []string{"aether", "startup", "junctions", "tiling", "nilesoft", "altsnap", "flow_launcher", "dms", "zed", "warp"} {
+		if slices.Contains(r.Modules, m) {
+			t.Errorf("module %s listed: %v", m, r.Modules)
+		}
 	}
 	// Minimal keeps the desktop for new users and turns off the extras.
-	if slices.Contains(r.MinimalOff, "aether") || !slices.Contains(r.MinimalOff, "warp") || !slices.Contains(r.MinimalOff, "ai_agents") {
+	if slices.Contains(r.MinimalOff, "desktop") || !slices.Contains(r.MinimalOff, "desktop_apps") || !slices.Contains(r.MinimalOff, "holded_tt") || !slices.Contains(r.MinimalOff, "ai_agents") {
 		t.Errorf("minimal turns off %v", r.MinimalOff)
 	}
 	if len(r.Winget["full"]) == 0 || len(r.Winget["minimal"]) == 0 || len(r.Scoop["full"]) == 0 || len(r.Elevated) == 0 {
@@ -79,7 +86,7 @@ func TestLoadRepoLinux(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, m := range []string{"zed", "zsh", "dms", "ai_agents", "mail", "package_managers"} {
+	for _, m := range []string{"editors", "shell", "desktop", "ai_agents", "mail", "package_managers"} {
 		if !slices.Contains(r.Modules, m) {
 			t.Errorf("module %s missing from %v", m, r.Modules)
 		}
@@ -91,15 +98,15 @@ func TestLoadRepoLinux(t *testing.T) {
 			t.Errorf("module %s listed on Linux: %v", m, r.Modules)
 		}
 	}
-	if slices.Contains(r.Modules, "aether") || slices.Contains(r.Modules, "nilesoft") {
-		t.Errorf("Windows-only module listed: %v", r.Modules)
+	if slices.Contains(r.Modules, "aether") || slices.Contains(r.Modules, "tiling") {
+		t.Errorf("Windows-only or parked module listed: %v", r.Modules)
 	}
 	if slices.Contains(r.Modules, "aerc") {
 		t.Errorf("retired module aerc listed: %v", r.Modules)
 	}
 	// Minimal keeps the desktop on Linux too.
-	if slices.Contains(r.MinimalOff, "dms") {
-		t.Errorf("minimal turns off dms: %v", r.MinimalOff)
+	if slices.Contains(r.MinimalOff, "desktop") {
+		t.Errorf("minimal turns off desktop: %v", r.MinimalOff)
 	}
 	if len(r.Winget["full"])+len(r.Scoop["full"])+len(r.Elevated) != 0 {
 		t.Errorf("package lists on Linux: %v %v %v", r.Winget, r.Scoop, r.Elevated)
@@ -383,25 +390,69 @@ func TestLineWriter(t *testing.T) {
 	}
 }
 
-// Full and minimal show their modules; changing one switches to custom and
-// keeps what the profile enabled, its package lists too.
+// The owner (the GPG key) sees full; changing a module switches to custom and keeps what the
+// profile enabled, its package lists too.
 func TestModulesFollowProfile(t *testing.T) {
 	a := newAppFor("windows")
-	a.setRepo(repoInfo{Modules: []string{"zed", "git", "aether"}, MinimalOff: []string{"aether"}})
+	a.setRepo(repoInfo{Modules: []string{"zed", "git", "mail"}, MinimalOff: []string{"mail"}})
+	a.keyOK = true
+	a.clampProfile()
 	a.goTo("profile")
-	a.profile = "minimal"
 	tt := ui.NewTester(a.view, 1000, 760)
-	if !tt.HasText("Modules  2/3") {
-		t.Fatalf("minimal shows no module count: %q", tt.Texts())
+	if !tt.HasText("Modules  3/3") {
+		t.Fatalf("full shows no module count: %q", tt.Texts())
 	}
 	if err := tt.Click("zed"); err != nil {
 		t.Fatal(err)
 	}
-	if a.profile != "custom" || a.pkgVariant != "minimal" {
+	if a.profile != "custom" || a.pkgVariant != "full" {
 		t.Errorf("profile %s, package lists %s", a.profile, a.pkgVariant)
 	}
-	if a.modules["zed"] || !a.modules["git"] || a.modules["aether"] {
+	if a.modules["zed"] || !a.modules["git"] || !a.modules["mail"] {
 		t.Errorf("modules %v", a.modules)
+	}
+}
+
+// Only the owner (the GPG key) is offered full and custom; everyone else gets minimal and cannot change
+// its modules, as .chezmoi.toml.tmpl does.
+func TestProfilesByKey(t *testing.T) {
+	newView := func(key bool) (*app, *ui.Tester) {
+		a := newAppFor("windows")
+		a.setRepo(repoInfo{Modules: []string{"zed", "mail"}, MinimalOff: []string{"mail"}})
+		a.keyOK = key
+		a.clampProfile()
+		a.goTo("profile")
+		return a, ui.NewTester(a.view, 1000, 760)
+	}
+	a, tt := newView(true)
+	if a.profile != "full" || tt.Click("minimal") == nil || tt.Click("custom") != nil {
+		t.Errorf("owner: profile %s", a.profile)
+	}
+	a, tt = newView(false)
+	if a.profile != "minimal" || tt.Click("full") == nil || tt.Click("custom") == nil {
+		t.Errorf("no key: profile %s", a.profile)
+	}
+	if err := tt.Click("zed"); err != nil {
+		t.Fatal(err)
+	}
+	if a.profile != "minimal" || !a.modules["zed"] {
+		t.Errorf("no key changed its modules: profile %s, modules %v", a.profile, a.modules)
+	}
+	a.keyOK = true
+	a.clampProfile()
+	if a.profile != "full" {
+		t.Errorf("importing the key leaves profile %s", a.profile)
+	}
+}
+
+// The owner key that picks the profiles is the key the files are encrypted for.
+func TestOwnerKeyIsRecipient(t *testing.T) {
+	b, err := os.ReadFile("../.chezmoi.toml.tmpl")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(b), "recipient = {{ $ownerKey | quote }}") {
+		t.Error("[gpg] recipient is not $ownerKey")
 	}
 }
 
@@ -411,8 +462,9 @@ func TestMailCard(t *testing.T) {
 	shown := func(goos, profile string, r repoInfo) bool {
 		a := newAppFor(goos)
 		a.setRepo(r)
+		a.keyOK = profile != "minimal" // full is the owner's profile, minimal everyone else's
+		a.clampProfile()
 		a.goTo("profile")
-		a.profile = profile
 		return ui.NewTester(a.view, 1000, 900).HasText("Mail accounts")
 	}
 	if !shown("linux", "full", repo) {
@@ -446,6 +498,8 @@ func TestPackagesView(t *testing.T) {
 		Scoop:   map[string][]string{"full": {"fzf"}, "minimal": {"fzf"}},
 		Mise:    map[string][]string{"full": {"bun", "github:yapfast/yapfast"}, "minimal": {"github:yapfast/yapfast"}},
 	})
+	a.keyOK = true // the owner: full package lists
+	a.clampProfile()
 	a.goTo("packages")
 	tt := ui.NewTester(a.view, 920, 720)
 	if err := tt.Click("Spotify.Spotify"); err != nil {

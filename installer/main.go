@@ -96,7 +96,7 @@ func newAppFor(goos string) *app {
 		deps:       defaultDeps(goos),
 		sourceDir:  filepath.Join(home, ".local", "share", "chezmoi"),
 		mode:       modePersonal,
-		profile:    "full",
+		profile:    "minimal", // what a machine without the owner key gets
 		modules:    map[string]bool{},
 		pkgVariant: "full",
 		pkgs: []*pkgList{
@@ -170,6 +170,21 @@ func (a *app) moduleOn(m string) bool {
 		return !slices.Contains(a.repo.MinimalOff, m)
 	}
 	return a.modules[m]
+}
+
+// isOwner is .chezmoi.toml.tmpl's rule: whoever holds the GPG key the files are encrypted for picks full
+// or custom; every other machine gets minimal. It must not follow the Personal/Secondary choice: the template
+// asks gpg, and an owner offered only minimal would make chezmoi init refuse it.
+func (a *app) isOwner() bool { return a.keyOK }
+
+// clampProfile keeps the profile one the template accepts: minimal without the key, full or custom with it.
+func (a *app) clampProfile() {
+	switch {
+	case !a.isOwner():
+		a.profile = "minimal"
+	case a.profile == "minimal":
+		a.profile = "full"
+	}
 }
 
 // toCustom switches to the custom profile starting from what the current
@@ -628,15 +643,19 @@ func (a *app) profileView(c *ui.Context) {
 		return
 	}
 	ui.Row(c).Gap(12).AlignItems(ui.Stretch).Children(func() {
-		full, minimal := "Every module and the full package lists.", "CLI, shell and the Aether desktop."
+		full, minimal := "Every module and the full package lists.", "CLI, shell and the desktop."
 		if a.goos != "windows" {
 			full, minimal = "Every module for Linux.", "CLI and shell configs."
 		}
+		a.clampProfile()
 		for _, p := range []struct{ id, body string }{
 			{"full", full},
 			{"minimal", minimal + " Turns off " + strings.Join(a.repo.MinimalOff, ", ") + "."},
 			{"custom", "Choose the modules one by one."},
 		} {
+			if (p.id == "minimal") == a.isOwner() {
+				continue
+			}
 			if a.choiceCard(c, a.profile == p.id, "", p.id, p.body) {
 				a.profile = p.id
 			}
@@ -669,14 +688,20 @@ func (a *app) profileView(c *ui.Context) {
 		}
 		a.sectionTitle(c, fmt.Sprintf("Modules  %d/%d", n, len(a.repo.Modules)))
 		if a.profile != "custom" {
-			a.muted(c, "What "+a.profile+" enables. Changing one switches to custom and keeps the rest.")
+			what := "What " + a.profile + " enables."
+			if a.isOwner() {
+				what += " Changing one switches to custom and keeps the rest."
+			} else {
+				what += " Full and custom need the owner's GPG key."
+			}
+			a.muted(c, what)
 		}
 		ui.Row(c).Wrap().Gap(8).Children(func() {
 			for _, m := range a.repo.Modules {
 				was := a.moduleOn(m)
 				on := was
 				a.filterChip(c, &on, m)
-				if on != was {
+				if on != was && a.isOwner() {
 					a.toCustom()
 					a.modules[m] = on
 				}

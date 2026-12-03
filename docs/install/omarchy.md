@@ -217,18 +217,18 @@ a permanent silent loss.
 ### Decision — tmux Windows-only; herdr cross-platform
 
 Omarchy's simpler tmux defaults remain in use on Linux. Herdr config now
-deploys on both platforms when `enable_herdr` is true; platform-specific
+deploys on both platforms when `enable_multiplexers` is true; platform-specific
 settings are handled inside its template.
 
-- `.config/herdr/**` — ignored only when `enable_herdr` is false.
+- `.config/herdr/**` — ignored only when `enable_multiplexers` is false.
 - `.tmux.conf` / `.tmux-keys` — ignored unless `.chezmoi.os == "windows"`
-  (also controlled by `enable_tmux`).
+  (also controlled by `enable_multiplexers`).
 - Removed `dot_config/tmux/tmux.conf` (the `source-file ~/.tmux.conf`
   redirect from the previous entry) — pointless now, and would have broken
   tmux startup on Omarchy since `~/.tmux.conf` no longer gets deployed there
   either. Omarchy's own tmux config remains untouched on Linux.
 
-Herdr deployment is controlled by `enable_herdr` on both platforms.
+Herdr deployment is controlled by `enable_multiplexers` on both platforms.
 
 ### Decision — tmux config is Omarchy's, verbatim (reverses "Windows-only")
 

@@ -158,7 +158,7 @@ Not tracked: `~/.config/caelestia/<part>.json` (Aether regenerates them from `sh
 
 ### Full shell or only the window manager
 
-`desktop full|tiling|status` (`~/.config/desktop/desktop.ps1`, module `aether`):
+`desktop full|tiling|status` (`~/.config/desktop/desktop.ps1`, module `aether`, parked: never deployed while the tiling desktop is in use):
 
 | Mode | Runs | Config |
 |------|------|--------|
@@ -166,8 +166,8 @@ Not tracked: `~/.config/caelestia/<part>.json` (Aether regenerates them from `sh
 | `tiling` | AetherWM alone, with the Windows taskbar and Start menu | `hypr/tiling.conf`: `hyprland.conf` plus lock on `Super+Shift+L` |
 
 - Switching closes one and starts the other; the mode is saved per machine in `%LOCALAPPDATA%\dotfiles-desktop\mode`.
-- The logon task `Desktop` starts the saved mode. `run_onchange_after_07_windows-desktop` registers it (modules
-  `aether` and `startup`, one UAC prompt) and removes Aether's `Run\Caelestia`; do not turn "Start with Windows"
+- The logon task `Desktop` starts the saved mode. `run_onchange_after_07_windows-desktop` registers it (module
+  `aether`, one UAC prompt) and removes Aether's `Run\Caelestia`; do not turn "Start with Windows"
   back on in Aether's settings. A Startup folder shortcut would run 40 s later, after every `Run` program.
 - **Slow shell load:** Defender scans every file the shell opens. Aether's own setup offers to exclude its process
   (`qsw.exe` only; on by default, one UAC prompt), and Aether settings > Performance > "Start-up speed" turns it
