@@ -221,7 +221,7 @@ widgets:
         interval: 240
       scoop_update:
         enabled: true
-        label: "scoop {count}"
+        label: " scoop {count}"
         interval: 240
       windows_update:
         enabled: false
