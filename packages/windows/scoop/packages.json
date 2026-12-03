@@ -612,6 +612,11 @@
             "Source": "java"
         },
         {
+            "Name": "termscp",
+            "Version": "1.2.3",
+            "Source": "main"
+        },
+        {
             "Name": "tomcat",
             "Updated": "2026-08-19T09:16:28.5812062+02:00",
             "Info": "",
