@@ -668,25 +668,13 @@ func (a *app) profileView(c *ui.Context) {
 			}
 		}
 	})
-	a.card(c, func() {
-		ui.Row(c).Gap(16).Children(func() {
-			ui.Column(c).Gap(2).Grow(1).Shrink(1).Children(func() {
-				ui.Text(c, "Personal secrets").FontSize(16).TextColor(a.scheme.OnSurface)
-				if a.goos == "windows" {
-					a.muted(c, "Owner only: fetches API keys from Bitwarden.")
-				} else {
-					// Its script picks secrets with fzf and Bitwarden asks for the login: it
-					// needs a terminal, which a desktop launch does not give it.
-					a.muted(c, "Owner only. On Linux it needs a terminal: use install.sh.")
-				}
-			})
-			// owner only, as .chezmoi.toml.tmpl asks it: without the key it is false and not asked
-			if a.goos != "windows" || !a.isOwner() {
-				a.secrets = false
-			}
-			ui.Switch(c, &a.secrets).Label("Personal secrets").Disabled(a.goos != "windows" || !a.isOwner())
-		})
-	})
+	// Owner only, as .chezmoi.toml.tmpl asks it: without the key the card is not there and secrets is false
+	if !a.isOwner() {
+		a.secrets = false
+	}
+	if a.isOwner() {
+		a.secretsCard(c)
+	}
 	a.card(c, func() {
 		n := 0
 		for _, m := range a.repo.Modules {
@@ -699,8 +687,6 @@ func (a *app) profileView(c *ui.Context) {
 			what := "What " + a.profile + " enables."
 			if a.isOwner() {
 				what += " Changing one switches to custom and keeps the rest."
-			} else {
-				what += " The other profiles need the owner's GPG key."
 			}
 			a.muted(c, what)
 		}
@@ -717,6 +703,28 @@ func (a *app) profileView(c *ui.Context) {
 		})
 	})
 	a.mailCard(c)
+}
+
+// secretsCard is the Personal secrets switch (the owner's only).
+func (a *app) secretsCard(c *ui.Context) {
+	a.card(c, func() {
+		ui.Row(c).Gap(16).Children(func() {
+			ui.Column(c).Gap(2).Grow(1).Shrink(1).Children(func() {
+				ui.Text(c, "Personal secrets").FontSize(16).TextColor(a.scheme.OnSurface)
+				if a.goos == "windows" {
+					a.muted(c, "Owner only: fetches API keys from Bitwarden.")
+				} else {
+					// Its script picks secrets with fzf and Bitwarden asks for the login: it
+					// needs a terminal, which a desktop launch does not give it.
+					a.muted(c, "Owner only. On Linux it needs a terminal: use install.sh.")
+				}
+			})
+			if a.goos != "windows" {
+				a.secrets = false
+			}
+			ui.Switch(c, &a.secrets).Label("Personal secrets").Disabled(a.goos != "windows")
+		})
+	})
 }
 
 // mailCard asks for the mail addresses, which the repo does not hold. Owner only, as in the template, and Linux
