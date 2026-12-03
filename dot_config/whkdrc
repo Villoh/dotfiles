@@ -17,7 +17,11 @@ win + shift + v : & "$env:USERPROFILE\.config\komorebi\launch.ps1" Bitwarden
 win + shift + d : & "$env:USERPROFILE\.config\komorebi\launch.ps1" Yapfast
 win + shift + e : & "$env:USERPROFILE\.config\komorebi\launch.ps1" Zed
 win + alt + shift + m : & "$env:USERPROFILE\.config\komorebi\launch.ps1" MailCraft
-win + shift + f : explorer.exe $env:USERPROFILE
+# Win+E stays File Explorer; Win+Shift+F opens rustyfiles on the home folder
+win + e : explorer.exe
+win + shift + f : & "$env:USERPROFILE\scoop\apps\rustyfiles\current\rustyfiles.exe" "$env:USERPROFILE"
+ustyfilesrrent
+ustyfiles.exe" "$env:USERPROFILE"
 win + shift + t : wt.exe btop
 win + shift + l : rundll32.exe user32.dll,LockWorkStation
 win + alt + o : nircmd mutesysvolume 2
