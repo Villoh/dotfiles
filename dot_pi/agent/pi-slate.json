@@ -9,12 +9,12 @@
   ],
   "composerMetadata": "standard",
   "focused": false,
-  "sidebarPercent": 21,
+  "sidebarPercent": 22,
   "footer": "standard",
   "sidebarSections": {
-    "prompts": false,
+    "prompts": true,
     "skills": true,
-    "mcp": false
+    "mcp": true
   },
   "logo": "original"
 }
