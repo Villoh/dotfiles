@@ -46,6 +46,7 @@ bars:
       - open_meteo
       - wallpapers
       - github
+      - updates
       - notifications
       - volume
       - clock
@@ -211,6 +212,19 @@ widgets:
       label_offline: "komorebi offline"
       hide_empty_workspaces: false
       enable_scroll_switching: true
+  updates:
+    type: "yasb.update_check.UpdateCheckWidget"
+    options:
+      winget_update:
+        enabled: true
+        label: "winget {count}"
+        interval: 240
+      scoop_update:
+        enabled: true
+        label: "scoop {count}"
+        interval: 240
+      windows_update:
+        enabled: false
   clock:
     type: yasb.clock.ClockWidget
     options:
