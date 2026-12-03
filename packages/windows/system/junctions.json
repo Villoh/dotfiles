@@ -1,6 +1,7 @@
 [
   { "src": "dot_config\\btop\\btop.conf",     "dst": "%USERPROFILE%\\scoop\\persist\\btop\\btop.conf", "type": "file"     },
   { "src": "dot_config\\btop\\themes",         "dst": "%USERPROFILE%\\scoop\\persist\\btop\\themes",    "type": "junction" },
+  {"src": "dot_config\\rustyfiles\\settings.toml", "dst": "%USERPROFILE%\\scoop\\apps\\rustyfiles\\current\\data\\settings.toml", "type": "file"},
   { "src": "dot_config\\zed",                  "dst": "%APPDATA%\\Zed",                                 "type": "junction" },
   { "src": "dot_config\\yazi",                 "dst": "%APPDATA%\\yazi\\config",                        "type": "junction" },
   { "src": "dot_config\\zellij\\config.kdl",    "dst": "%APPDATA%\\Zellij\\config\\config.kdl",           "type": "file"    },
