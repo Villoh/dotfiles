@@ -5,6 +5,11 @@ $pkgDir     = "$chezmoisrc\packages\windows"
 $modules    = @{ {{ range $k, $v := . }}{{ if hasPrefix "enable_" $k }}{{ trimPrefix "enable_" $k }} = ${{ $v }}; {{ end }}{{ end }}}
 $ok = 0; $skip = 0; $fail = 0
 
+# The terminal that runs this may predate what winget just installed: komorebic needs komorebi.exe on PATH
+# (the Startup shortcut has it, this process may not), so read PATH from the registry again.
+$env:PATH = [System.Environment]::GetEnvironmentVariable('PATH', 'Machine') + ';' +
+            [System.Environment]::GetEnvironmentVariable('PATH', 'User')
+
 function LogOk   { param([string]$msg) Write-Host "  [OK]   $msg" -ForegroundColor Green;  $script:ok++   }
 function LogSkip { param([string]$msg) Write-Host "  [SKIP] $msg" -ForegroundColor Yellow; $script:skip++ }
 function LogFail { param([string]$msg) Write-Host "  [FAIL] $msg" -ForegroundColor Red;    $script:fail++ }
@@ -34,7 +39,7 @@ function Start-IfNotRunning {
     Start-Sleep -Milliseconds 500
     # A launcher (komorebic) exits 0 once it has started the real process: only a failing exit code is a failure.
     if (-not $proc -or ($proc.HasExited -and $proc.ExitCode -ne 0)) {
-        LogFail "$Name - process exited immediately"
+        LogFail "$Name - process exited immediately$(if ($proc) { " (exit code $($proc.ExitCode))" })"
     } else {
         LogOk $Name
     }
