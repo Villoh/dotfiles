@@ -1,0 +1,14 @@
+workplace_id = ""
+start = "08:30"
+end = "17:30"
+timezone = "Europe/Paris"
+jitter = 10
+max_extra = 10
+max_pause_extra = 5
+max_late = 90
+plan_at = "06:00"
+pause = [
+    "12:30-13:00",
+]
+
+[days]
