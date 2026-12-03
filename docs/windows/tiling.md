@@ -37,8 +37,8 @@ after changing them.
   `%LOCALAPPDATA%\Temp\komorebi.state.json` (komorebi keeps stale state there) and restart.
 - **Look:** 4 px gaps, 2 px border. Border colours come from the Vercel Dark palette: `#52a8ff` focused,
   `#00ac3a` stack, `#9440d5` monocle, `#2e2e2e` unfocused.
-- **Rules:** Calculator and Task Manager float, Snipping Tool is ignored. `rustyfiles.exe` needs both
-  `manage_rules` and `object_name_change_applications`: its window never sends the show event komorebi manages
+- **Rules:** Calculator and Task Manager float, Snipping Tool is ignored. `rustyfiles.exe` and `zen.exe` (Zen Browser, a Firefox) need both
+  `manage_rules` and `object_name_change_applications`: their windows never send the show event komorebi manages
   on, only name changes. Another app that stays floating may need the same pair. `komorebic visible-windows`
   lists what komorebi manages.
 - **Not set:** `focus_follows_mouse` (the `--ffm` flag is retired; masir does it) and the bar (YASB is the bar;

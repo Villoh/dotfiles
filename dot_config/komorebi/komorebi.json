@@ -38,12 +38,22 @@
       "kind": "Exe",
       "id": "rustyfiles.exe",
       "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "zen.exe",
+      "matching_strategy": "Equals"
     }
   ],
   "object_name_change_applications": [
     {
       "kind": "Exe",
       "id": "rustyfiles.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "zen.exe",
       "matching_strategy": "Equals"
     }
   ],
