@@ -680,10 +680,11 @@ func (a *app) profileView(c *ui.Context) {
 					a.muted(c, "Owner only. On Linux it needs a terminal: use install.sh.")
 				}
 			})
-			if a.goos != "windows" {
+			// owner only, as .chezmoi.toml.tmpl asks it: without the key it is false and not asked
+			if a.goos != "windows" || !a.isOwner() {
 				a.secrets = false
 			}
-			ui.Switch(c, &a.secrets).Label("Personal secrets").Disabled(a.goos != "windows")
+			ui.Switch(c, &a.secrets).Label("Personal secrets").Disabled(a.goos != "windows" || !a.isOwner())
 		})
 	})
 	a.card(c, func() {
@@ -718,9 +719,10 @@ func (a *app) profileView(c *ui.Context) {
 	a.mailCard(c)
 }
 
-// mailCard asks for the mail addresses, which the repo does not hold. Linux only: the mail module has no Windows side.
+// mailCard asks for the mail addresses, which the repo does not hold. Owner only, as in the template, and Linux
+// only: the mail module has no Windows side.
 func (a *app) mailCard(c *ui.Context) {
-	if a.repo.MailGmail == "" || !slices.Contains(a.repo.Modules, "mail") || !a.moduleOn("mail") {
+	if !a.isOwner() || a.repo.MailGmail == "" || !slices.Contains(a.repo.Modules, "mail") || !a.moduleOn("mail") {
 		return
 	}
 	a.card(c, func() {

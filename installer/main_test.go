@@ -427,6 +427,11 @@ func TestProfilesByKey(t *testing.T) {
 		t.Errorf("owner: profile %s", a.profile)
 	}
 	a, tt = newView(false)
+	a.secrets = true
+	tt.Frame()
+	if a.secrets {
+		t.Error("the secrets switch is on without the owner key")
+	}
 	if a.profile != "minimal" || tt.Click("full") == nil || tt.Click("custom") == nil {
 		t.Errorf("no key: profile %s", a.profile)
 	}

@@ -34,7 +34,7 @@
 {{- $inactive := concat (ternary $linuxOnly $windowsOnly $isWindows) $parked -}}
 {{- /* mail is decided here, not in the loop below, because its accounts are asked only when it is on */ -}}
 {{- $mailOn := false -}}
-{{- if not $isWindows -}}
+{{- if and $isOwner (not $isWindows) -}}
 {{- if eq $profile "full" -}}
 {{- $mailOn = true -}}
 {{- else if eq $profile "custom" -}}
@@ -43,7 +43,7 @@
 {{- $mailOn = promptBool "Enable mail" $mailDefault -}}
 {{- end -}}
 {{- end -}}
-{{- /* Typed here, kept in ~/.config/chezmoi/chezmoi.toml: the addresses never go in the repo */ -}}
+{{- /* Typed here by the owner, kept in ~/.config/chezmoi/chezmoi.toml: the addresses never go in the repo */ -}}
 {{- $mailGmail := "" -}}
 {{- $mailAccounts := "" -}}
 {{- if $mailOn -}}
@@ -80,7 +80,7 @@ mode = "symlink"
 {{- end }}
 
     # ── Owner-only — do NOT enable unless you are Villoh ─────────────────────
-    enable_secrets = {{ promptBool "Enable personal secrets (owner only — requires Bitwarden)" false }}
+    enable_secrets = {{ if $isOwner }}{{ promptBool "Enable personal secrets (owner only — requires Bitwarden)" false }}{{ else }}false{{ end }}
 
     # ── Modules for this OS (custom profile asks one by one; Enter keeps the previous answer) ──
 {{- range $active }}
