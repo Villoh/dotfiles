@@ -137,6 +137,10 @@ installs and the `uv` calls mise makes for `pypi:` tools.
 
 ## Desktop shell
 
+The tiling desktop in use now (komorebi, whkd, masir, YASB, AltSnap, Flow Launcher) is documented in
+[`tiling.md`](tiling.md). The rest of this section describes Aether and AetherWM, which it replaces and which are
+still in the repo until they are cleaned up.
+
 Aether (Caelestia on Quickshell) is the Windows desktop: bar, launcher, dashboard, notifications,
 lock screen, wallpaper and colours. AetherWM, its Hyprland-compatible window manager, reads
 `~/.config/hypr/hyprland.conf` (`dot_config/hypr/`, Windows only; on Linux NixOS owns Hyprland).

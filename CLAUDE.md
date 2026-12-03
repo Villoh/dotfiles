@@ -43,6 +43,7 @@ Load these only when the task is relevant to them:
 |------|-------------|
 | `docs/repo/structure.md` | Exploring the repo, adding new configs, understanding what's tracked |
 | `docs/windows/windows.md` | Any Windows-specific config, junctions, AppData, scripts, running PowerShell from bash |
+| `docs/windows/tiling.md` | The Windows tiling desktop: komorebi, whkd keys, masir, YASB, AltSnap, Flow Launcher, the Vercel Dark themes |
 | `docs/linux/linux.md` | Any Linux/Hyprland config, dot_config, dot_local/bin |
 | `docs/repo/commits.md` | Writing or reviewing commit messages |
 | `docs/install/bootstrap.md` | Common GPG/SSH/Git/chezmoi handoff after installing an operating system |
