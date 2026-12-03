@@ -1,0 +1,31 @@
+{{ if eq .chezmoi.os "windows" -}}
+# Installs the tools of the mise configs once. Runs right before
+# run_onchange_after_05_windows-mise-integration (same prefix, sorted by name).
+# After a config change, run `mise install` by hand or reset with `chezmoi state delete-bucket --bucket=scriptState`.
+# Here and not in run_once_00: scripts without after_ run before chezmoi writes
+# ~/.config/mise, so on a new machine mise would find no tools.
+
+# run_once_00 may have installed mise with scoop in this same apply; this process
+# started with the PATH from before that.
+$env:PATH = [System.Environment]::GetEnvironmentVariable('PATH', 'Machine') + ';' +
+            [System.Environment]::GetEnvironmentVariable('PATH', 'User')
+# The tools left out in run_once_00's package selection, which it also saved now.
+$env:MISE_DISABLE_TOOLS = [System.Environment]::GetEnvironmentVariable('MISE_DISABLE_TOOLS', 'User')
+# scoop's rustup sets these for the user in that same apply. Without them cargo (a rustup proxy)
+# looks in ~\.rustup, finds no toolchain and fails with "no default is configured".
+foreach ($name in 'CARGO_HOME', 'RUSTUP_HOME') {
+    $value = [System.Environment]::GetEnvironmentVariable($name, 'User')
+    if ($value) { Set-Item -Path "Env:$name" -Value $value }
+}
+
+if (-not (Get-Command mise -ErrorAction SilentlyContinue)) {
+    Write-Host "[windows-mise-install] mise not installed, skipped" -ForegroundColor Yellow
+    return
+}
+
+mise trust --all
+if ($LASTEXITCODE) { throw "mise trust failed: exit code $LASTEXITCODE" }
+mise install
+if ($LASTEXITCODE) { throw "mise install failed: exit code $LASTEXITCODE" }
+Write-Host "[windows-mise-install] done" -ForegroundColor Cyan
+{{ end -}}
