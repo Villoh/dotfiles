@@ -187,6 +187,15 @@ func (a *app) setKey(ok bool) {
 	a.clampProfile()
 }
 
+// shownModules is what the Profile and Install pages list: all of them for the owner, and for everyone else
+// only the ones minimal turns on, because the rest cannot be chosen.
+func (a *app) shownModules() []string {
+	if a.isOwner() {
+		return a.repo.Modules
+	}
+	return slices.DeleteFunc(slices.Clone(a.repo.Modules), func(m string) bool { return slices.Contains(a.repo.MinimalOff, m) })
+}
+
 // clampProfile keeps the profile one the template accepts: only minimal without the key.
 func (a *app) clampProfile() {
 	if !a.isOwner() {
@@ -676,13 +685,13 @@ func (a *app) profileView(c *ui.Context) {
 		a.secretsCard(c)
 	}
 	a.card(c, func() {
-		n := 0
-		for _, m := range a.repo.Modules {
+		n, shown := 0, a.shownModules()
+		for _, m := range shown {
 			if a.moduleOn(m) {
 				n++
 			}
 		}
-		a.sectionTitle(c, fmt.Sprintf("Modules  %d/%d", n, len(a.repo.Modules)))
+		a.sectionTitle(c, fmt.Sprintf("Modules  %d/%d", n, len(shown)))
 		if a.profile != "custom" {
 			what := "What " + a.profile + " enables."
 			if a.isOwner() {
@@ -691,7 +700,7 @@ func (a *app) profileView(c *ui.Context) {
 			a.muted(c, what)
 		}
 		ui.Row(c).Wrap().Gap(8).Children(func() {
-			for _, m := range a.repo.Modules {
+			for _, m := range shown {
 				was := a.moduleOn(m)
 				on := was
 				a.filterChip(c, &on, m)
@@ -833,12 +842,13 @@ func (a *app) installView(c *ui.Context) {
 		row("Profile", a.profile)
 		row("Secrets", map[bool]string{true: "on", false: "off"}[a.secrets])
 		var off []string
-		for _, m := range a.repo.Modules {
+		shown := a.shownModules()
+		for _, m := range shown {
 			if !a.moduleOn(m) {
 				off = append(off, m)
 			}
 		}
-		mods := fmt.Sprintf("%d of %d", len(a.repo.Modules)-len(off), len(a.repo.Modules))
+		mods := fmt.Sprintf("%d of %d", len(shown)-len(off), len(shown))
 		if len(off) > 0 {
 			mods += ", off: " + strings.Join(off, ", ")
 		}

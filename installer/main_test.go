@@ -432,6 +432,9 @@ func TestProfilesByKey(t *testing.T) {
 	a, tt = newView(false)
 	a.secrets = true
 	tt.Frame()
+	if !tt.HasText("Modules  1/1") || tt.Click("mail") == nil {
+		t.Errorf("no key: only the modules minimal turns on are listed, got %q", tt.Texts())
+	}
 	if a.secrets || tt.HasText("Personal secrets") {
 		t.Error("the secrets card shows, or the switch is on, without the owner key")
 	}
