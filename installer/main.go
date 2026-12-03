@@ -95,8 +95,8 @@ func newAppFor(goos string) *app {
 		goos:       goos,
 		deps:       defaultDeps(goos),
 		sourceDir:  filepath.Join(home, ".local", "share", "chezmoi"),
-		mode:       modePersonal,
-		profile:    "minimal", // what a machine without the owner key gets
+		mode:       modeSecondary, // most machines are not the owner's: no key, minimal
+		profile:    "minimal",     // what a machine without the owner key gets
 		modules:    map[string]bool{},
 		pkgVariant: "full",
 		pkgs: []*pkgList{
@@ -178,10 +178,11 @@ func (a *app) moduleOn(m string) bool {
 func (a *app) isOwner() bool { return a.keyOK }
 
 // setKey records whether the owner key is there. Without it the profile is minimal, the only one the
-// template accepts; the moment the key shows up the owner's default, full, comes back.
+// template accepts; the moment the key shows up the owner's defaults come back: full, and the Personal flow
+// (still changeable on the GPG key page).
 func (a *app) setKey(ok bool) {
 	if ok && !a.keyOK {
-		a.profile = "full"
+		a.profile, a.mode = "full", modePersonal
 	}
 	a.keyOK = ok
 	a.clampProfile()

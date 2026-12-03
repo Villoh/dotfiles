@@ -447,9 +447,12 @@ func TestProfilesByKey(t *testing.T) {
 	if a.profile != "minimal" || !a.modules["zed"] {
 		t.Errorf("no key changed its modules: profile %s, modules %v", a.profile, a.modules)
 	}
+	if a.mode != modeSecondary {
+		t.Errorf("a machine without the key starts in %s", a.mode)
+	}
 	a.setKey(true)
-	if a.profile != "full" {
-		t.Errorf("importing the key leaves profile %s", a.profile)
+	if a.profile != "full" || a.mode != modePersonal {
+		t.Errorf("importing the key leaves profile %s, flow %s", a.profile, a.mode)
 	}
 }
 
