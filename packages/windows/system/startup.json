@@ -1,6 +1,10 @@
 {
   "registry": [
     {
+      "name": "Flow.Launcher",
+      "path": "%LOCALAPPDATA%\\FlowLauncher\\Flow.Launcher.exe"
+    },
+    {
       "name": "AltSnap",
       "path": "%APPDATA%\\AltSnap\\AltSnap.exe",
       "args": "-hide"
