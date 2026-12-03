@@ -5,6 +5,12 @@
   "default_workspace_padding": 4,
   "default_container_padding": 4,
   "mouse_follows_focus": false,
+  "animation": {
+    "enabled": true,
+    "duration": 250,
+    "fps": 60,
+    "style": "EaseOutSine"
+  },
   "border": true,
   "border_width": 2,
   "border_offset": -1,
