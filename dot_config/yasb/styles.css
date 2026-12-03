@@ -945,6 +945,10 @@
     height: 12px;
     background-color: var(--yasb-accent);
 }
+/* Update checker: winget and scoop side by side, margin only on the side that faces the other one */
+.update-check-widget .widget-container.paired-left {
+    margin-left: 6px;
+}
 /* Komorebi workspaces: the same dots and pill as the Windows desktops widget had (empty labels, the CSS draws them) */
 .komorebi-workspaces .ws-btn {
     background-color: var(--yasb-surface-alt);
