@@ -488,6 +488,15 @@ func TestMailCard(t *testing.T) {
 	}
 }
 
+// winget exits non-zero when the package is already installed and has no upgrade; that is not a failure.
+func TestWingetAlreadyThere(t *testing.T) {
+	for code, want := range map[uint32]bool{0x8A15002B: true, 0x8A150061: true, 0x8A150010: false, 1: false, 0: false} {
+		if got := wingetAlreadyThere(code); got != want {
+			t.Errorf("wingetAlreadyThere(%#x) = %v", code, got)
+		}
+	}
+}
+
 func TestApplyArgs(t *testing.T) {
 	if got := strings.Join(applyArgs(false), " "); got != "apply --no-tty --exclude=encrypted" {
 		t.Errorf("secondary: %s", got)

@@ -38,6 +38,10 @@ func wingetInstallArgs(d dep) []string {
 	return append(args, "--accept-package-agreements", "--accept-source-agreements", "--silent")
 }
 
+// wingetAlreadyThere is winget's exit code for "installed, nothing to upgrade" (0x8A15002B) or "already
+// installed" (0x8A150061): the package is there, so it is not a failure.
+func wingetAlreadyThere(code uint32) bool { return code == 0x8A15002B || code == 0x8A150061 }
+
 func defaultDeps(goos string) []dep {
 	if goos != "windows" {
 		return []dep{{Name: "Git", Exe: "git"}, {Name: "GnuPG", Exe: "gpg"}, {Name: "chezmoi", Exe: "chezmoi"}}
@@ -49,18 +53,21 @@ func defaultDeps(goos string) []dep {
 	}
 }
 
-// findExe finds a tool on PATH, and gpg where Gpg4win puts it, which is the
-// path .chezmoi.toml.tmpl configures for chezmoi.
+// findExe finds a tool on PATH, and where its installer puts it when PATH lacks it: gpg in Gpg4win's
+// folder, which is the path .chezmoi.toml.tmpl configures for chezmoi, and git in Git for Windows'.
 func findExe(name string) string {
-	if name == "gpg" {
-		for _, p := range []string{`C:\Program Files\GnuPG\bin\gpg.exe`, `C:\Program Files (x86)\GnuPG\bin\gpg.exe`} {
-			if _, err := os.Stat(p); err == nil {
-				return p
-			}
+	if p, err := exec.LookPath(name); err == nil {
+		return p
+	}
+	for _, p := range map[string][]string{
+		"gpg": {`C:\Program Files\GnuPG\bin\gpg.exe`, `C:\Program Files (x86)\GnuPG\bin\gpg.exe`},
+		"git": {`C:\Program Files\Git\cmd\git.exe`, `C:\Program Files (x86)\Git\cmd\git.exe`},
+	}[name] {
+		if _, err := os.Stat(p); err == nil {
+			return p
 		}
 	}
-	p, _ := exec.LookPath(name)
-	return p
+	return ""
 }
 
 // ansiRe matches the color and cursor sequences tools print.
@@ -139,6 +146,8 @@ func (a *app) step(title string, fn func() error) {
 }
 
 func (a *app) checkDeps() {
+	// a terminal opened before Git or chezmoi were installed has the old PATH: read it again, as prepare does
+	refreshPath()
 	deps := defaultDeps(a.goos)
 	hasBrew := false
 	if a.goos != "windows" {
@@ -235,7 +244,11 @@ func (a *app) prepare() error {
 			continue
 		}
 		if err := a.run(false, "winget", wingetInstallArgs(d)...); err != nil {
-			return err
+			var exit *exec.ExitError
+			if !errors.As(err, &exit) || !wingetAlreadyThere(uint32(exit.ExitCode())) {
+				return err
+			}
+			a.logf("%s is already installed", d.Name)
 		}
 	}
 	refreshPath()
