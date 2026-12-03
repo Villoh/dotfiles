@@ -75,10 +75,10 @@ the ini); komorebi re-tiles the window when you let go.
 
 ## YASB
 
-`config.yaml` has one bar on the primary screen. The workspaces widget is the komorebi one
+`config.yaml` has one bar definition for every screen (`screens: ["*"]`), so each monitor gets its own bar with its own workspaces. The workspaces widget is the komorebi one
 (`komorebi.workspaces.WorkspaceWidget`): empty labels, and the CSS (`.komorebi-workspaces .ws-btn`) draws a dot
 per workspace and a pill for the active one, like the old Windows desktops widget. YASB reloads the config and
-the CSS on save. The wallpaper widget opens its gallery with `Alt+W` and reads
+the CSS on save, but not always when the file is a symlink edited through its target: run `yasbc reload` if a change does not show. The wallpaper widget opens its gallery with `Alt+W` and reads
 `C:/Users/mikel/Pictures/Wallpapers`: the widget does not expand `%USERPROFILE%`, so the path names the user.
 The GitHub token is in `%LOCALAPPDATA%\yasb\github_token`, outside the repo.
 

@@ -8,7 +8,7 @@ update_check: true
 bars:
   primary-bar:
     enabled: true
-    screens: ["primary"]
+    screens: ["*"]
     class_name: yasb-bar
     style: "adaptive"
     alignment:
