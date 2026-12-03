@@ -6,36 +6,43 @@ backend = "github:Microck/wallapop-cli"
 
 [tools."github:Microck/wallapop-cli"."platforms.linux-arm64"]
 checksum = "sha256:0f75095cf72201c04c736b5673402d7d5a78733023b2bb5d467fa0c081e7b13b"
+checksum_source = "mise-versions"
 url = "https://github.com/Microck/wallapop-cli/releases/download/v0.6.0/wallapop_0.6.0_linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/Microck/wallapop-cli/releases/assets/751502284"
 
 [tools."github:Microck/wallapop-cli"."platforms.linux-arm64-musl"]
 checksum = "sha256:0f75095cf72201c04c736b5673402d7d5a78733023b2bb5d467fa0c081e7b13b"
+checksum_source = "mise-versions"
 url = "https://github.com/Microck/wallapop-cli/releases/download/v0.6.0/wallapop_0.6.0_linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/Microck/wallapop-cli/releases/assets/751502284"
 
 [tools."github:Microck/wallapop-cli"."platforms.linux-x64"]
 checksum = "sha256:fc967ccba41c193f89d096908ff9b2b3ece6d1e95a41151feb8b465c1b4937e2"
+checksum_source = "mise-versions"
 url = "https://github.com/Microck/wallapop-cli/releases/download/v0.6.0/wallapop_0.6.0_linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/Microck/wallapop-cli/releases/assets/751502200"
 
 [tools."github:Microck/wallapop-cli"."platforms.linux-x64-musl"]
 checksum = "sha256:fc967ccba41c193f89d096908ff9b2b3ece6d1e95a41151feb8b465c1b4937e2"
+checksum_source = "mise-versions"
 url = "https://github.com/Microck/wallapop-cli/releases/download/v0.6.0/wallapop_0.6.0_linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/Microck/wallapop-cli/releases/assets/751502200"
 
 [tools."github:Microck/wallapop-cli"."platforms.macos-arm64"]
 checksum = "sha256:3167a0de7929ae6135c435abe1f760fff63559fd2ade918bb5310b607486f999"
+checksum_source = "mise-versions"
 url = "https://github.com/Microck/wallapop-cli/releases/download/v0.6.0/wallapop_0.6.0_darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/Microck/wallapop-cli/releases/assets/751502273"
 
 [tools."github:Microck/wallapop-cli"."platforms.macos-x64"]
 checksum = "sha256:fe37837e266730513bce8d22872215d3f22fc8777703e30a1e21bdac11a444ac"
+checksum_source = "mise-versions"
 url = "https://github.com/Microck/wallapop-cli/releases/download/v0.6.0/wallapop_0.6.0_darwin_amd64.tar.gz"
 url_api = "https://api.github.com/repos/Microck/wallapop-cli/releases/assets/751502191"
 
 [tools."github:Microck/wallapop-cli"."platforms.windows-x64"]
 checksum = "sha256:c7ce3a787334c127d63f8da058e8df04545f720a72c402e6d11c239bfee76074"
+checksum_source = "mise-versions"
 url = "https://github.com/Microck/wallapop-cli/releases/download/v0.6.0/wallapop_0.6.0_windows_amd64.zip"
 url_api = "https://api.github.com/repos/Microck/wallapop-cli/releases/assets/751502194"
 

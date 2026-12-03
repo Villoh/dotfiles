@@ -299,6 +299,7 @@ backend = "github:yapfast/yapfast"
 
 [tools."github:yapfast/yapfast"."platforms.windows-x64"]
 checksum = "sha256:39ef3d591078382df8b280125ee867f513cefa8611bd0df4b5b1e739eb905351"
+checksum_source = "mise-versions"
 url = "https://github.com/yapfast/yapfast/releases/download/v0.5.0-nightly.20261128.22/Yapfast-0.5.0-nightly.20261128.22-windows-x64.zip"
 url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/803184207"
 
@@ -339,6 +340,10 @@ backend = "pypi:masamune-tui"
 
 [tools."pypi:masamune-tui".options]
 uvx_args = "--python 3.14"
+
+[[tools."pypi:pre-commit"]]
+version = "4.7.0"
+backend = "pypi:pre-commit"
 
 [[tools."pypi:ytm-player"]]
 version = "2.3.0"
