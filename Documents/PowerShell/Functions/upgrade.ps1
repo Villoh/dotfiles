@@ -11,7 +11,9 @@ function Invoke-PackageUpdate {
     if ($Manager -contains 'scoop') { Invoke-ScoopUpgrade }
     if ($Manager -contains 'mise') { Invoke-MiseUpgrade }
 }
-Set-Alias -Name update -Value Invoke-PackageUpdate
+# A function, not an alias: scoop's own scripts call a function named `update`, and an alias outranks a function,
+# so `scoop update <app>` ran this command instead and failed on the app name. A function stays below scoop's.
+function update { Invoke-PackageUpdate @args }
 
 function Invoke-AllUpgrade {
     [CmdletBinding()]
