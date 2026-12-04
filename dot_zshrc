@@ -43,9 +43,12 @@ case "$HOST" in
   *)             export NH_OS_FLAKE="$HOME/nixos-config#desktop" ;;
 esac
 
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
+# mise via shims only, appended after the Nix paths: `mise activate` would put every tool's bin (and
+# the shims) before Nix. A tool installed in both (claude, codex) resolves to Nix; the rest to its shim.
+case ":$PATH:" in
+  *":${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims:"*) ;;
+  *) export PATH="$PATH:${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims" ;;
+esac
 
 # Load Wannme/HSQL environment.
 wannme-env() { source "$HOME/Development/work/wannme/keys/credentials.sh" "$@"; }
