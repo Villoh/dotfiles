@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="dotfiles logo">
+  <title>dotfiles</title>
+  <!-- Tile in Vercel Geist base: a quiet card on light backgrounds, blends on dark ones -->
+  <rect x="6" y="6" width="108" height="108" rx="28" fill="#0a0a0a"/>
+  <rect x="6" y="6" width="108" height="108" rx="28" fill="none" stroke="#454545" stroke-width="3"/>
+  <!-- The dot of "dotfiles" -->
+  <circle cx="60" cy="34" r="7.5" fill="#e5484d"/>
+  <!-- Two tildes: $HOME, drawn as Geist colours -->
+  <g fill="none" stroke-linecap="round" stroke-width="9">
+    <path d="M 30 60 C 39 48 51 48 60 60 C 69 72 81 72 90 60" stroke="#ffb224"/>
+    <path d="M 30 83 C 39 71 51 71 60 83 C 69 95 81 95 90 83" stroke="#0072f5"/>
+  </g>
+</svg>
