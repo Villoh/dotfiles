@@ -11,4 +11,6 @@ pause = [
     "12:30-13:00",
 ]
 
-[days]
+[days.fri]
+end = "15:30"
+pause = []
