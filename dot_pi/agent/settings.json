@@ -69,7 +69,7 @@
     "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.8.4",
     "{\"source\":\"npm:pi-claude-code\",\"scope\":\"user\"}": "1.8.0",
     "{\"source\":\"npm:pi-cc-extensions\",\"scope\":\"user\"}": "1.0.23",
-    "{\"source\":\"npm:pi-slate\",\"scope\":\"user\"}": "0.4.2"
+    "{\"source\":\"npm:pi-slate\",\"scope\":\"user\"}": "0.4.3"
   },
   "deviceId": "a1070be0-b6bf-4894-bb4d-9987e2e0bc14",
   "quietStartup": true
