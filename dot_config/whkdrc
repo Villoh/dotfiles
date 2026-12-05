@@ -14,7 +14,7 @@ win + shift + g : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.p
 win + shift + z : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" ZapFast
 win + shift + y : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" Meiro
 win + shift + v : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" Bitwarden
-win + shift + d : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" Yapfast
+win + shift + d : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" Serein
 win + shift + e : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" Zed
 win + alt + shift + m : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" MailCraft
 # Win+E stays File Explorer; Win+Shift+F opens rustyfiles on the home folder

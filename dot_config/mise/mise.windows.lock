@@ -293,22 +293,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/xdagiz/xytz/releases/download/v0.9.3/xytz-v0.9.3-windows-amd64.zip"
 url_api = "https://api.github.com/repos/xdagiz/xytz/releases/assets/549024357"
 
-[[tools."github:yapfast/yapfast"]]
-version = "0.5.0-nightly.20261128.22"
-backend = "github:yapfast/yapfast"
-
-[tools."github:yapfast/yapfast"."platforms.windows-x64"]
-checksum = "sha256:39ef3d591078382df8b280125ee867f513cefa8611bd0df4b5b1e739eb905351"
-checksum_source = "mise-versions"
-url = "https://github.com/yapfast/yapfast/releases/download/v0.5.0-nightly.20261128.22/Yapfast-0.5.0-nightly.20261128.22-windows-x64.zip"
-url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/803184207"
-
-[tools."github:yapfast/yapfast"."platforms.windows-x64-baseline"]
-checksum = "sha256:39ef3d591078382df8b280125ee867f513cefa8611bd0df4b5b1e739eb905351"
-checksum_source = "mise-versions"
-url = "https://github.com/yapfast/yapfast/releases/download/v0.5.0-nightly.20261128.22/Yapfast-0.5.0-nightly.20261128.22-windows-x64.zip"
-url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/803184207"
-
 [[tools."npm:happy"]]
 version = "1.2.7"
 backend = "npm:happy"

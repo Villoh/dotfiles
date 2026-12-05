@@ -327,7 +327,7 @@ updates the system and its packages declaratively.
 | `run_once_after_04_windows-setup` | Starts the apps in `startup.json` once |
 | `run_once_after_05_windows-mise-install` | Runs `mise install` once (minus `MISE_DISABLE_TOOLS`); later config changes need a manual `mise install` |
 | `run_onchange_after_05_windows-mise-integration` | Adds the mise shims to the user `PATH` and creates Start Menu shortcuts for the portable mise apps in `packages/windows/system/shortcuts.json` (re-runs when `mise.lock` or `config.toml` changes) |
-| `run_onchange_after_06_windows-startup` | Startup entries (registry, Startup folder, Task Scheduler). After mise, because some are portable mise apps (Hex, Yapfast, ZapFast) that a new machine only has once `mise install` has run |
+| `run_onchange_after_06_windows-startup` | Startup entries (registry, Startup folder, Task Scheduler). After mise, because some are portable mise apps (Hex, Serein, ZapFast) that a new machine only has once `mise install` has run |
 
 ---
 

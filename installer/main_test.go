@@ -515,7 +515,7 @@ func TestPackagesView(t *testing.T) {
 		Modules: []string{"zed"},
 		Winget:  map[string][]string{"full": {"Git.Git", "Spotify.Spotify"}, "minimal": {"Git.Git"}},
 		Scoop:   map[string][]string{"full": {"fzf"}, "minimal": {"fzf"}},
-		Mise:    map[string][]string{"full": {"bun", "github:yapfast/yapfast"}, "minimal": {"github:yapfast/yapfast"}},
+		Mise:    map[string][]string{"full": {"bun", "github:ViceVerse-cz/Serein"}, "minimal": {"github:ViceVerse-cz/Serein"}},
 	})
 	a.setKey(true) // the owner: full package lists
 	a.goTo("packages")
@@ -533,7 +533,7 @@ func TestPackagesView(t *testing.T) {
 	if sel["scoop profile>"] != "full" {
 		t.Errorf("scoop profile> %v", sel["scoop profile>"])
 	}
-	if got := sel["mise>"].([]string); !slices.Equal(got, []string{"bun", "github:yapfast/yapfast"}) {
+	if got := sel["mise>"].([]string); !slices.Equal(got, []string{"bun", "github:ViceVerse-cz/Serein"}) {
 		t.Errorf("mise> %q", got)
 	}
 	a.profile = "minimal"
