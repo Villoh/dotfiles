@@ -101,7 +101,8 @@ nordvpn_config() {
   printf '%s\n' "$file"
 }
 
-# Online NordVPN servers: host, country, country code, city, load, protocols (udp,tcp).
+# Online NordVPN servers, without Dedicated IP (paid add-on, rejects normal logins) and Onion over VPN
+# (discontinued): host, country, country code, city, load, protocols (udp,tcp).
 # Cached for a day; a failed refresh keeps the old cache.
 nordvpn_servers() {
   local cache="$CACHE_DIR/nordvpn-servers.tsv" tmp
@@ -111,7 +112,8 @@ nordvpn_servers() {
     mkdir -p -- "$CACHE_DIR"
     tmp=$(mktemp "$cache.XXXXXX")
     if curl -fsS --max-time 90 "$API/servers?limit=10000" | jq -r '
-      .[] | select(.status == "online") | . as $s
+      .[] | select(.status == "online")
+      | select(all(.groups[].identifier; . != "legacy_dedicated_ip" and . != "legacy_onion_over_vpn")) | . as $s
       | [$s.technologies[].identifier | select(startswith("openvpn_")) | sub("openvpn_"; "")] as $p
       | select($p | length > 0)
       | [($s.hostname | sub("\\.nordvpn\\.com$"; "")), ($s.locations[0].country.name // ""),
