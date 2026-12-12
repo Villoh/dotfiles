@@ -28,6 +28,7 @@ curl -L "https://example.com/file.zip" -o "$APPDATA/MyApp/file.zip"
 | Path in repo | Deployed to | Notes |
 |-------------|-------------|-------|
 | `AppData/Roaming/alacritty/` | `~/AppData/Roaming/alacritty/` | Terminal config |
+| `AppData/Roaming/GHelper/create_config.json` | `~/AppData/Roaming/GHelper/config.json` | Full copy with the Atlas power scheme in every mode (`scheme_0`..`2`), written only if missing (G-Helper replaces the file and stores runtime state in it, so it is not linked). Copy it here again after changing settings |
 | `AppData/Roaming/gnupg/` | `~/AppData/Roaming/gnupg/` | GPG config |
 | `AppData/Roaming/warp/` | `~/AppData/Roaming/warp/` | Only catppuccin_*.yml and purpulish.yaml themes tracked |
 | `AppData/Roaming/ytm-player/` | `~/AppData/Roaming/ytm-player/` | auth.json, history.db, session.json gitignored |

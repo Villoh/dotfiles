@@ -1,0 +1,21 @@
+{
+  "performance_mode": 2,
+  "start_count": 2,
+  "mode_base_3": 3,
+  "mode_name_3": "Full Speed",
+  "internal_display": "",
+  "screen_max": 120,
+  "max_frequency": 120,
+  "frequency": 60,
+  "overdrive": 0,
+  "gpu_mode": 1,
+  "charge_limit": 80,
+  "charge_full": 0,
+  "keyboard_brightness_ac": 2,
+  "services_disabled": 1,
+  "performance_0": 2,
+  "performance_1": 0,
+  "scheme_0": "11111111-1111-1111-1111-111111111111",
+  "scheme_1": "11111111-1111-1111-1111-111111111111",
+  "scheme_2": "11111111-1111-1111-1111-111111111111"
+}
