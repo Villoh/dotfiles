@@ -5,58 +5,58 @@ version = "branch:main"
 backend = "cargo:https://github.com/Villoh/pexels-cli"
 
 [[tools."github:UCSLabs/mailcraft"]]
-version = "0.15.0"
+version = "0.17.0"
 backend = "github:UCSLabs/mailcraft"
 
 [tools."github:UCSLabs/mailcraft".options]
 asset_pattern = "mailcraft-*-windows-x64-portable.zip"
 
 [tools."github:UCSLabs/mailcraft"."platforms.windows-x64"]
-checksum = "sha256:ec35033ade6ecb139c443b3740618a4f5fb055ca6b1aeb009085d21721bff820"
-url = "https://github.com/UCSLabs/mailcraft/releases/download/v0.15.0/mailcraft-0.15.0-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/UCSLabs/mailcraft/releases/assets/780203792"
+checksum = "sha256:5ad0ddf63529f193b158b1967f034b87ed8a3f1021d765a614d7cb41ba96ca6c"
+url = "https://github.com/UCSLabs/mailcraft/releases/download/v0.17.0/mailcraft-0.17.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/UCSLabs/mailcraft/releases/assets/856265962"
 provenance = "github-attestations"
 
 [tools."github:UCSLabs/mailcraft"."platforms.windows-x64-baseline"]
-checksum = "sha256:ec35033ade6ecb139c443b3740618a4f5fb055ca6b1aeb009085d21721bff820"
-url = "https://github.com/UCSLabs/mailcraft/releases/download/v0.15.0/mailcraft-0.15.0-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/UCSLabs/mailcraft/releases/assets/780203792"
+checksum = "sha256:5ad0ddf63529f193b158b1967f034b87ed8a3f1021d765a614d7cb41ba96ca6c"
+url = "https://github.com/UCSLabs/mailcraft/releases/download/v0.17.0/mailcraft-0.17.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/UCSLabs/mailcraft/releases/assets/856265962"
 provenance = "github-attestations"
 
 [[tools."github:ViceVerse-cz/Serein"]]
-version = "1.0.0-nightly.20261125.104"
+version = "1.0.0-nightly.20261208.122"
 backend = "github:ViceVerse-cz/Serein"
 
 [tools."github:ViceVerse-cz/Serein".options]
 asset_pattern = "serein-*-Windows-X64.zip"
 
 [tools."github:ViceVerse-cz/Serein"."platforms.windows-x64"]
-checksum = "sha256:247c23cd744429eb9ee94aaada079087c1fc77b8d0d35a5b23ea35a13ecfad7b"
-url = "https://github.com/ViceVerse-cz/Serein/releases/download/v1.0.0-nightly.20261125.104/serein-v1.0.0-nightly.20261125.104-Windows-X64.zip"
-url_api = "https://api.github.com/repos/ViceVerse-cz/Serein/releases/assets/791780238"
+checksum = "sha256:c0034c5d54744f8c3793feff6dd556c4b399694fabf6937019aea63b7d710b99"
+url = "https://github.com/ViceVerse-cz/Serein/releases/download/v1.0.0-nightly.20261208.122/serein-v1.0.0-nightly.20261208.122-Windows-X64.zip"
+url_api = "https://api.github.com/repos/ViceVerse-cz/Serein/releases/assets/850601994"
 provenance = "github-attestations"
 
 [tools."github:ViceVerse-cz/Serein"."platforms.windows-x64-baseline"]
-checksum = "sha256:247c23cd744429eb9ee94aaada079087c1fc77b8d0d35a5b23ea35a13ecfad7b"
-url = "https://github.com/ViceVerse-cz/Serein/releases/download/v1.0.0-nightly.20261125.104/serein-v1.0.0-nightly.20261125.104-Windows-X64.zip"
-url_api = "https://api.github.com/repos/ViceVerse-cz/Serein/releases/assets/791780238"
+checksum = "sha256:c0034c5d54744f8c3793feff6dd556c4b399694fabf6937019aea63b7d710b99"
+url = "https://github.com/ViceVerse-cz/Serein/releases/download/v1.0.0-nightly.20261208.122/serein-v1.0.0-nightly.20261208.122-Windows-X64.zip"
+url_api = "https://api.github.com/repos/ViceVerse-cz/Serein/releases/assets/850601994"
 provenance = "github-attestations"
 
 [[tools."github:anomalyco/hex"]]
-version = "3.4.0"
+version = "3.7.0"
 backend = "github:anomalyco/hex"
 
 [tools."github:anomalyco/hex"."platforms.windows-x64"]
-checksum = "sha256:90bf9543dee8c3c799de95cbb4ccd1c05bcb29863c7212c1bd641979e287af9e"
+checksum = "sha256:140f6868e7f756b139955ab00751025127228c711ced360d530ae21b06efa104"
 checksum_source = "mise-versions"
-url = "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-windows-x64.exe"
-url_api = "https://api.github.com/repos/anomalyco/hex/releases/assets/734130049"
+url = "https://github.com/anomalyco/hex/releases/download/v3.7.0/hex-3.7.0-windows-x64.exe"
+url_api = "https://api.github.com/repos/anomalyco/hex/releases/assets/847305307"
 
 [tools."github:anomalyco/hex"."platforms.windows-x64-baseline"]
-checksum = "sha256:90bf9543dee8c3c799de95cbb4ccd1c05bcb29863c7212c1bd641979e287af9e"
+checksum = "sha256:140f6868e7f756b139955ab00751025127228c711ced360d530ae21b06efa104"
 checksum_source = "mise-versions"
-url = "https://github.com/anomalyco/hex/releases/download/v3.4.0/hex-3.4.0-windows-x64.exe"
-url_api = "https://api.github.com/repos/anomalyco/hex/releases/assets/734130049"
+url = "https://github.com/anomalyco/hex/releases/download/v3.7.0/hex-3.7.0-windows-x64.exe"
+url_api = "https://api.github.com/repos/anomalyco/hex/releases/assets/847305307"
 
 [[tools."github:cakama3a/Polling"]]
 version = "1.3.1.4"
@@ -75,237 +75,237 @@ url = "https://github.com/cakama3a/Polling/releases/download/1.3.1.4/Polling.exe
 url_api = "https://api.github.com/repos/cakama3a/Polling/releases/assets/299652566"
 
 [[tools."github:crmne/zapfast"]]
-version = "0.21.3"
+version = "0.22.0"
 backend = "github:crmne/zapfast"
 
 [tools."github:crmne/zapfast"."platforms.windows-x64"]
-checksum = "sha256:00c4b9665e45312829572993ea2dd01cfa698ae0489326a777975ece51c0c147"
-url = "https://github.com/crmne/zapfast/releases/download/v0.21.3/zapfast-v0.21.3-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/crmne/zapfast/releases/assets/757719637"
+checksum = "sha256:be9879f0863819fff6b310ebc5ee48439cabca5644d35fd195b3fd5334982c85"
+url = "https://github.com/crmne/zapfast/releases/download/v0.22.0/zapfast-v0.22.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/crmne/zapfast/releases/assets/856920930"
 provenance = "github-attestations"
 
 [tools."github:crmne/zapfast"."platforms.windows-x64-baseline"]
-checksum = "sha256:00c4b9665e45312829572993ea2dd01cfa698ae0489326a777975ece51c0c147"
-url = "https://github.com/crmne/zapfast/releases/download/v0.21.3/zapfast-v0.21.3-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/crmne/zapfast/releases/assets/757719637"
+checksum = "sha256:be9879f0863819fff6b310ebc5ee48439cabca5644d35fd195b3fd5334982c85"
+url = "https://github.com/crmne/zapfast/releases/download/v0.22.0/zapfast-v0.22.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/crmne/zapfast/releases/assets/856920930"
 provenance = "github-attestations"
 
 [[tools."github:elianiva/meiro"]]
-version = "0.8.3"
+version = "0.9.2"
 backend = "github:elianiva/meiro"
 
 [tools."github:elianiva/meiro".options]
 version_prefix = "desktop-v"
 
 [tools."github:elianiva/meiro"."platforms.windows-x64"]
-checksum = "sha256:4343b28fdebbeae484bc47bd3c5ad4f5bd823c6fe5768aae79e294c92858bf6f"
+checksum = "sha256:8ef05cf776c7c2355dfdfcfd8195176f861635d915aca859acc3b790e641bfea"
 checksum_source = "mise-versions"
-url = "https://github.com/elianiva/meiro/releases/download/desktop-v0.8.3/meiro-0.8.3-windows-amd64.tar.gz"
-url_api = "https://api.github.com/repos/elianiva/meiro/releases/assets/792240214"
+url = "https://github.com/elianiva/meiro/releases/download/desktop-v0.9.2/meiro-0.9.2-windows-amd64.tar.gz"
+url_api = "https://api.github.com/repos/elianiva/meiro/releases/assets/855694152"
 
 [tools."github:elianiva/meiro"."platforms.windows-x64-baseline"]
-checksum = "sha256:4343b28fdebbeae484bc47bd3c5ad4f5bd823c6fe5768aae79e294c92858bf6f"
+checksum = "sha256:8ef05cf776c7c2355dfdfcfd8195176f861635d915aca859acc3b790e641bfea"
 checksum_source = "mise-versions"
-url = "https://github.com/elianiva/meiro/releases/download/desktop-v0.8.3/meiro-0.8.3-windows-amd64.tar.gz"
-url_api = "https://api.github.com/repos/elianiva/meiro/releases/assets/792240214"
+url = "https://github.com/elianiva/meiro/releases/download/desktop-v0.9.2/meiro-0.9.2-windows-amd64.tar.gz"
+url_api = "https://api.github.com/repos/elianiva/meiro/releases/assets/855694152"
 
 [[tools."github:flectar/mail"]]
-version = "0.1.0-alpha.7"
+version = "0.1.0-beta.1"
 backend = "github:flectar/mail"
 
 [tools."github:flectar/mail".options]
 asset_pattern = "flectar-mail-*-windows-x64.zip"
 
 [tools."github:flectar/mail"."platforms.windows-x64"]
-checksum = "sha256:37d0366f3c20235097c7b59b733c347002e092b78c8b499b90e018c67282cc1a"
-url = "https://github.com/flectar/mail/releases/download/v0.1.0-alpha.7/flectar-mail-0.1.0-alpha.7-windows-x64.zip"
-url_api = "https://api.github.com/repos/flectar/mail/releases/assets/622833721"
+checksum = "sha256:09633f32face040c93747273fdf83602b3d3fd1f57a2e0acd4cf57e8ef090c6f"
+url = "https://github.com/flectar/mail/releases/download/v0.1.0-beta.1/flectar-mail-0.1.0-beta.1-windows-x64.zip"
+url_api = "https://api.github.com/repos/flectar/mail/releases/assets/829386224"
 provenance = "github-attestations"
 
 [tools."github:flectar/mail"."platforms.windows-x64-baseline"]
-checksum = "sha256:37d0366f3c20235097c7b59b733c347002e092b78c8b499b90e018c67282cc1a"
-url = "https://github.com/flectar/mail/releases/download/v0.1.0-alpha.7/flectar-mail-0.1.0-alpha.7-windows-x64.zip"
-url_api = "https://api.github.com/repos/flectar/mail/releases/assets/622833721"
+checksum = "sha256:09633f32face040c93747273fdf83602b3d3fd1f57a2e0acd4cf57e8ef090c6f"
+url = "https://github.com/flectar/mail/releases/download/v0.1.0-beta.1/flectar-mail-0.1.0-beta.1-windows-x64.zip"
+url_api = "https://api.github.com/repos/flectar/mail/releases/assets/829386224"
 provenance = "github-attestations"
 
 [[tools."github:storytold/deckcraft"]]
-version = "0.19.1"
+version = "0.20.0"
 backend = "github:storytold/deckcraft"
 
 [tools."github:storytold/deckcraft".options]
 asset_pattern = "deckcraft-*-windows-x64-portable.zip"
 
 [tools."github:storytold/deckcraft"."platforms.windows-x64"]
-checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
+checksum = "sha256:742230a2cc80460cac8346d91454e80bdde6b3d722055a517cf61ab8aa9e14b5"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
+url = "https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/805974542"
 
 [tools."github:storytold/deckcraft"."platforms.windows-x64-baseline"]
-checksum = "sha256:f2b46bf227b389c3e5443080b5c5380d70351706cc5137c1be7014e71152d52d"
+checksum = "sha256:742230a2cc80460cac8346d91454e80bdde6b3d722055a517cf61ab8aa9e14b5"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/792810064"
+url = "https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/deckcraft/releases/assets/805974542"
 
 [[tools."github:storytold/filmcraft"]]
-version = "0.20.1"
+version = "0.21.1"
 backend = "github:storytold/filmcraft"
 
 [tools."github:storytold/filmcraft".options]
 asset_pattern = "filmcraft-*-windows-x64-portable.zip"
 
 [tools."github:storytold/filmcraft"."platforms.windows-x64"]
-checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
+checksum = "sha256:f30e9b77f48a443ad7a226b2a61e7eae12cb72a7cfa242213a768f46f6a14890"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
+url = "https://github.com/storytold/filmcraft/releases/download/v0.21.1/filmcraft-0.21.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/843958390"
 
 [tools."github:storytold/filmcraft"."platforms.windows-x64-baseline"]
-checksum = "sha256:bfb00e2089df5f13e6f76aab117a4572a8d005d009c5818989688b140a502710"
+checksum = "sha256:f30e9b77f48a443ad7a226b2a61e7eae12cb72a7cfa242213a768f46f6a14890"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/737426146"
+url = "https://github.com/storytold/filmcraft/releases/download/v0.21.1/filmcraft-0.21.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/filmcraft/releases/assets/843958390"
 
 [[tools."github:storytold/gridcraft"]]
-version = "0.19.1"
+version = "0.20.0"
 backend = "github:storytold/gridcraft"
 
 [tools."github:storytold/gridcraft".options]
 asset_pattern = "gridcraft-*-windows-x64-portable.zip"
 
 [tools."github:storytold/gridcraft"."platforms.windows-x64"]
-checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
+checksum = "sha256:947fc02b71b3b9a7ee69fa4e3f3c769427349f2e2da588a2c06bf471021563ca"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
+url = "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/807071801"
 
 [tools."github:storytold/gridcraft"."platforms.windows-x64-baseline"]
-checksum = "sha256:0b4bf8535f4904fac654326a360ff6d74ea6f4d184a8257c106388fafe74c9ac"
+checksum = "sha256:947fc02b71b3b9a7ee69fa4e3f3c769427349f2e2da588a2c06bf471021563ca"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/737373470"
+url = "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/gridcraft/releases/assets/807071801"
 
 [[tools."github:storytold/pdfcraft"]]
-version = "0.22.0"
+version = "0.23.2"
 backend = "github:storytold/pdfcraft"
 
 [tools."github:storytold/pdfcraft".options]
 asset_pattern = "pdfcraft-*-windows-x64-portable.zip"
 
 [tools."github:storytold/pdfcraft"."platforms.windows-x64"]
-checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
+checksum = "sha256:8ff837be2c27953da6e22eea943915e491352eb0c7e70440850d88712ab17f4d"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/821836957"
 
 [tools."github:storytold/pdfcraft"."platforms.windows-x64-baseline"]
-checksum = "sha256:193394d15b923510e917912c0142b38119a8d4369b30693d97ef086444e9e314"
+checksum = "sha256:8ff837be2c27953da6e22eea943915e491352eb0c7e70440850d88712ab17f4d"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/781277224"
+url = "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/pdfcraft/releases/assets/821836957"
 
 [[tools."github:storytold/photocraft"]]
-version = "0.23.1"
+version = "0.24.5"
 backend = "github:storytold/photocraft"
 
 [tools."github:storytold/photocraft".options]
 asset_pattern = "photocraft-*-windows-x64-portable.zip"
 
 [tools."github:storytold/photocraft"."platforms.windows-x64"]
-checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
+checksum = "sha256:91c88553dc360916a10bb02d0851c8a8761b8498e43813146485bfe165309d0a"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
+url = "https://github.com/storytold/photocraft/releases/download/v0.24.5/photocraft-0.24.5-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/858879098"
 
 [tools."github:storytold/photocraft"."platforms.windows-x64-baseline"]
-checksum = "sha256:6317e764ecfa804227c38079311bea489283ab383ef040c81ef2fd6d86bd60b1"
+checksum = "sha256:91c88553dc360916a10bb02d0851c8a8761b8498e43813146485bfe165309d0a"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/737933580"
+url = "https://github.com/storytold/photocraft/releases/download/v0.24.5/photocraft-0.24.5-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/858879098"
 
 [[tools."github:storytold/soundcraft"]]
-version = "0.20.1"
+version = "0.21.0"
 backend = "github:storytold/soundcraft"
 
 [tools."github:storytold/soundcraft".options]
 asset_pattern = "soundcraft-*-windows-x64-portable.zip"
 
 [tools."github:storytold/soundcraft"."platforms.windows-x64"]
-checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
+checksum = "sha256:52d35b6977e48404110b3a70f5b817191543d51906da609e12940d0abd89ae90"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
+url = "https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/807523318"
 
 [tools."github:storytold/soundcraft"."platforms.windows-x64-baseline"]
-checksum = "sha256:9769223e26f727866b249fc5176caa8b3791a98c7d89e901b78f5f48aff03b82"
+checksum = "sha256:52d35b6977e48404110b3a70f5b817191543d51906da609e12940d0abd89ae90"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/737505202"
+url = "https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/soundcraft/releases/assets/807523318"
 
 [[tools."github:storytold/wordcraft"]]
-version = "0.19.1"
+version = "0.21.0"
 backend = "github:storytold/wordcraft"
 
 [tools."github:storytold/wordcraft".options]
 asset_pattern = "wordcraft-*-windows-x64-portable.zip"
 
 [tools."github:storytold/wordcraft"."platforms.windows-x64"]
-checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
+checksum = "sha256:84a967c288c661a6ed08575501e33608cc975da788725a1a3fce170a714b66e0"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/855703108"
 
 [tools."github:storytold/wordcraft"."platforms.windows-x64-baseline"]
-checksum = "sha256:15156fb90ad8d1fee5ba154ff87a76e9c85ebe0d013ffadb6e5ff776ec1ae8f2"
+checksum = "sha256:84a967c288c661a6ed08575501e33608cc975da788725a1a3fce170a714b66e0"
 checksum_source = "mise-versions"
-url = "https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/792788696"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/855703108"
 
 [[tools."github:vertopolkaLF/silence"]]
-version = "2.5.0"
+version = "2.5.1"
 backend = "github:vertopolkaLF/silence"
 
 [tools."github:vertopolkaLF/silence"."platforms.windows-x64"]
-checksum = "sha256:8e3e8576fc8494a9d4882985f19b5c0ea06005302e6a2986103abeab92587cf6"
+checksum = "sha256:eca0213dc78d926bb901239127303ad5d0984bdf17634b358e3a74b907b3724b"
 checksum_source = "mise-versions"
-url = "https://github.com/vertopolkaLF/silence/releases/download/v2.5.0/silence-2.5.0-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/vertopolkaLF/silence/releases/assets/723964181"
+url = "https://github.com/vertopolkaLF/silence/releases/download/v2.5.1/silence-2.5.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/vertopolkaLF/silence/releases/assets/818705254"
 
 [tools."github:vertopolkaLF/silence"."platforms.windows-x64-baseline"]
-checksum = "sha256:8e3e8576fc8494a9d4882985f19b5c0ea06005302e6a2986103abeab92587cf6"
+checksum = "sha256:eca0213dc78d926bb901239127303ad5d0984bdf17634b358e3a74b907b3724b"
 checksum_source = "mise-versions"
-url = "https://github.com/vertopolkaLF/silence/releases/download/v2.5.0/silence-2.5.0-windows-x64-portable.zip"
-url_api = "https://api.github.com/repos/vertopolkaLF/silence/releases/assets/723964181"
+url = "https://github.com/vertopolkaLF/silence/releases/download/v2.5.1/silence-2.5.1-windows-x64-portable.zip"
+url_api = "https://api.github.com/repos/vertopolkaLF/silence/releases/assets/818705254"
 
 [[tools."github:xdagiz/xytz"]]
-version = "0.9.3"
+version = "0.9.4"
 backend = "github:xdagiz/xytz"
 
 [tools."github:xdagiz/xytz"."platforms.windows-x64"]
-checksum = "sha256:4e23615259c581ddd1c2c7806fc50d0ec5c0b390d4716882c343465723e26d21"
+checksum = "sha256:64faf78c8982ee8f8453d45002945c67b064e9f99d03a7de247caa8e2d99a360"
 checksum_source = "mise-versions"
-url = "https://github.com/xdagiz/xytz/releases/download/v0.9.3/xytz-v0.9.3-windows-amd64.zip"
-url_api = "https://api.github.com/repos/xdagiz/xytz/releases/assets/549024357"
+url = "https://github.com/xdagiz/xytz/releases/download/v0.9.4/xytz-v0.9.4-windows-amd64.zip"
+url_api = "https://api.github.com/repos/xdagiz/xytz/releases/assets/822776703"
 
 [tools."github:xdagiz/xytz"."platforms.windows-x64-baseline"]
-checksum = "sha256:4e23615259c581ddd1c2c7806fc50d0ec5c0b390d4716882c343465723e26d21"
+checksum = "sha256:64faf78c8982ee8f8453d45002945c67b064e9f99d03a7de247caa8e2d99a360"
 checksum_source = "mise-versions"
-url = "https://github.com/xdagiz/xytz/releases/download/v0.9.3/xytz-v0.9.3-windows-amd64.zip"
-url_api = "https://api.github.com/repos/xdagiz/xytz/releases/assets/549024357"
+url = "https://github.com/xdagiz/xytz/releases/download/v0.9.4/xytz-v0.9.4-windows-amd64.zip"
+url_api = "https://api.github.com/repos/xdagiz/xytz/releases/assets/822776703"
 
 [[tools."npm:happy"]]
-version = "1.2.7"
+version = "1.2.8"
 backend = "npm:happy"
 
 [tools."npm:happy".options]
 allow_builds = '["happy"]'
 
 [[tools."npm:tokscale"]]
-version = "4.23.1"
+version = "4.25.0"
 backend = "npm:tokscale"
 
 [[tools."pypi:goopdl"]]
-version = "2.0.3"
+version = "2.0.5"
 backend = "pypi:goopdl"
 
 [tools."pypi:goopdl".options]
