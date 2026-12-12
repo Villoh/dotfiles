@@ -1,6 +1,11 @@
 {
   "mcpServers": {
-    "atlassian": {
+{{ if eq .chezmoi.os "windows" }}    "cua-driver": {
+      "command": "cua-driver",
+      "args": ["mcp"],
+      "description": "Inspect and operate native Windows apps and browsers: screenshots, UI Automation tree, clicks, typing"
+    },
+{{ end }}    "atlassian": {
       "url": "https://mcp.atlassian.com/v2/mcp?tools=all",
       "description": "Wannme Jira and Confluence (wannme.atlassian.net): attach files to issues, read and search",
       "toolExposure": {

@@ -41,6 +41,11 @@
       "command": ["computer-use-linux", "mcp"],
       "enabled": true
     },
+{{ end }}{{ if eq .chezmoi.os "windows" }}    "cua-driver": {
+      "type": "local",
+      "command": ["cua-driver", "mcp"],
+      "enabled": true
+    },
 {{ end }}    "caveman-shrink": {
       "type": "local",
       "command": [
