@@ -39,11 +39,10 @@
       "id": "rustyfiles.exe",
       "matching_strategy": "Equals"
     },
-    {
-      "kind": "Exe",
-      "id": "zen.exe",
-      "matching_strategy": "Equals"
-    }
+    [
+      { "kind": "Exe", "id": "zen.exe", "matching_strategy": "Equals" },
+      { "kind": "Class", "id": "MozillaWindowClass", "matching_strategy": "Equals" }
+    ]
   ],
   "object_name_change_applications": [
     {
