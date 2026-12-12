@@ -1280,6 +1280,14 @@
 .audio-visualizer-widget .audio-visualizer-canvas {
     -qproperty-fillbrush: linear-gradient(to top, #8A9AFF, #8A8AFF, #C38AFF);
 }
+/* Battery widget */
+.battery-widget:hover {
+    background-color: var(--yasb-white-alpha-20);
+}
+.battery-widget .icon.status-critical,
+.battery-widget .label.status-critical {
+    color: #ef4747;
+}
 /* Wallpapers widget */
 .wallpapers-widget:hover {
     background-color: var(--yasb-white-alpha-20);
