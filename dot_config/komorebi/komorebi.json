@@ -23,6 +23,11 @@
   },
   "floating_applications": [
     {
+      "kind": "Class",
+      "id": "#32770",
+      "matching_strategy": "Equals"
+    },
+    {
       "kind": "Exe",
       "id": "CalculatorApp.exe",
       "matching_strategy": "Equals"
@@ -34,11 +39,10 @@
     }
   ],
   "manage_rules": [
-    {
-      "kind": "Exe",
-      "id": "rustyfiles.exe",
-      "matching_strategy": "Equals"
-    },
+    [
+      { "kind": "Exe", "id": "rustyfiles.exe", "matching_strategy": "Equals" },
+      { "kind": "Class", "id": "Zed::Window", "matching_strategy": "Equals" }
+    ],
     [
       { "kind": "Exe", "id": "zen.exe", "matching_strategy": "Equals" },
       { "kind": "Class", "id": "MozillaWindowClass", "matching_strategy": "Equals" }
