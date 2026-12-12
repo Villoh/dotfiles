@@ -36,4 +36,3 @@ EclipseAdoptium.Temurin.25.JDK
 
 # ── Installed from elevated.json (the winget (elevated) list), not from packages.json ──
 Nilesoft.Shell
-OpenAI.ChatGPT
