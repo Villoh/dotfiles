@@ -304,7 +304,7 @@ chezmoi runs scripts automatically in this order:
 
 | Script | What it does |
 |--------|--------------|
-| `run_once_00_windows-install` | Bootstrap (Scoop, fzf, mise, Dev Mode) + interactive package install (winget, scoop, PowerShell modules) + the choice of mise tools: full offers every tool that runs on Windows, minimal offers none (they are personal apps and CLIs); what is not chosen goes to the user variable `MISE_DISABLE_TOOLS`, so mise ignores it from then on. ESC in the menu keeps the previous choice, or with none what is installed |
+| `run_once_00_windows-install` | Bootstrap (Scoop, fzf, mise, Dev Mode) + interactive package install (winget, scoop, PowerShell modules) + the choice of mise tools: full offers every tool that runs on Windows, minimal offers none (they are personal apps and CLIs); what is not chosen goes to the user variable `MISE_DISABLE_TOOLS`, so mise ignores it from then on. The menu starts with the active tools marked, and ESC keeps them |
 | `run_onchange_01_windows-secrets` | (needs `enable_secrets`) Fetches API keys from Bitwarden (or prompts manually) and writes them to `~/Documents/PowerShell/Secrets/api-keys.ps1` |
 | `run_onchange_02_windows-junctions` | Junctions for apps that can't use chezmoi symlinks |
 | `run_onchange_03_windows-nilesoft` | Copies the Nilesoft Shell imports into Program Files |

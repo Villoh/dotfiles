@@ -56,7 +56,8 @@ function Select-WithFzf {
     param(
         [string[]]$Items,
         [string]$Prompt,
-        [string]$Header = "TAB=toggle  CTRL-A=toggle-all  ENTER=confirm  ESC=skip"
+        [string]$Header = "TAB=toggle  CTRL-A=toggle-all  ENTER=confirm  ESC=skip",
+        [string[]]$Marked = @()
     )
     if (-not $Items -or $Items.Count -eq 0) { return @() }
     if ($preset) { return Select-FromPreset $Items $Prompt }
@@ -64,8 +65,13 @@ function Select-WithFzf {
         Log "  [WARN] fzf not found - installing all $($Items.Count) items" "Yellow"
         return $Items
     }
+    # fzf has no option to start with items marked: walk to each one and select it
+    $mark = @(for ($i = 0; $i -lt $Items.Count; $i++) {
+        if ($Items[$i] -in $Marked) { "pos($($i + 1))+select" }
+    })
+    $markArgs = @(if ($mark) { '--sync', "--bind=start:$($mark -join '+')+first" })
     $selected = $Items | fzf --multi --prompt="  $Prompt " --header="$Header" `
-        --layout=reverse --border --bind='ctrl-a:toggle-all' --bind='tab:toggle'
+        --layout=reverse --border --bind='ctrl-a:toggle-all' --bind='tab:toggle' @markArgs
     if ($LASTEXITCODE -ne 0) { return @() }
     return @($selected | Where-Object { $_ })
 }
@@ -270,21 +276,22 @@ if ($selectedManagers -contains "scoop") {
 # installs what is chosen: the rest go to MISE_DISABLE_TOOLS, so mise ignores them there
 # and in every later install or upgrade, while tools added to the config later still install.
 $allMiseTools      = @(Get-MiseTools $miseConfig | Sort-Object)
+# What is on now: the previous choice; with none saved, everything once mise has
+# installed something, and nothing on a new machine.
+$previous    = [Environment]::GetEnvironmentVariable("MISE_DISABLE_TOOLS", "User")
+$activeTools = @(if ($previous) {
+    $allMiseTools | Where-Object { $_ -notin ($previous -split ',') }
+} elseif ((mise ls --installed --json | ConvertFrom-Json).PSObject.Properties.Name) {
+    $allMiseTools
+})
 $selectedMiseTools = @()
 if ($selectedManagers -contains "mise") {
     $miseOffer         = if ($installProfile -eq "minimal") { @() } else { $allMiseTools }
-    $selectedMiseTools = @(Select-WithFzf $miseOffer "mise>")
+    $selectedMiseTools = @(Select-WithFzf $miseOffer "mise>" -Marked $activeTools)
 }
-# ESC in the menu skips, so it must not turn off tools in use: keep the previous
-# choice, or with none keep what is installed. In the GUI an empty choice is real.
+# ESC in the menu skips, so it keeps what is on. In the GUI an empty choice is real.
 if (-not $selectedMiseTools -and -not $preset -and $installProfile -ne "minimal") {
-    $previous = [Environment]::GetEnvironmentVariable("MISE_DISABLE_TOOLS", "User")
-    $selectedMiseTools = @(if ($previous) {
-        $allMiseTools | Where-Object { $_ -notin ($previous -split ',') }
-    } else {
-        (mise ls --installed --json | ConvertFrom-Json).PSObject.Properties.Name |
-            Where-Object { $_ -in $allMiseTools }
-    })
+    $selectedMiseTools = $activeTools
 }
 $miseDisabled = @($allMiseTools | Where-Object { $_ -notin $selectedMiseTools }) -join ','
 [Environment]::SetEnvironmentVariable("MISE_DISABLE_TOOLS", $(if ($miseDisabled) { $miseDisabled } else { $null }), "User")

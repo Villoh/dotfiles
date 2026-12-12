@@ -103,6 +103,17 @@ if (Test-Path $file) {
             # Always set, so removing "args" clears them. Shortcuts do not expand %VARS% in arguments.
             $shortcut.Arguments        = [System.Environment]::ExpandEnvironmentVariables([string]$entry.args)
             $shortcut.Save()
+            # Apps that start with Windows save their own Startup shortcut with the versioned path.
+            $startup = Join-Path ([System.Environment]::GetFolderPath("Startup")) "$($entry.name).lnk"
+            if ($entry.tool -and (Test-Path $startup)) {
+                $auto = (New-Object -ComObject WScript.Shell).CreateShortcut($startup)
+                if ($auto.TargetPath -like "$dataDir\installs\*") {
+                    $auto.TargetPath       = $exe
+                    $auto.WorkingDirectory = Split-Path $exe
+                    $auto.IconLocation     = "$exe,0"
+                    $auto.Save()
+                }
+            }
         }
     }
 } else {
