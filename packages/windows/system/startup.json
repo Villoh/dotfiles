@@ -10,6 +10,10 @@
       "module": "desktop",
       "path": "%APPDATA%\\AltSnap\\AltSnap.exe",
       "args": "-hide"
+    },
+    {
+      "name": "GHelper",
+      "path": "%LOCALAPPDATA%\\Microsoft\\WinGet\\Packages\\seerge.g-helper_Microsoft.Winget.Source_8wekyb3d8bbwe\\ghelper.exe"
     }
   ],
   "msix": [],
