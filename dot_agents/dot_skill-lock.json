@@ -1,116 +1,115 @@
 {
-  "version": 3,
+  "dismissed": {},
+  "lastSelectedAgents": [
+    "pi",
+    "codex",
+    "claude-code",
+    "antigravity"
+  ],
   "skills": {
     "agent-browser": {
+      "commit": "8e9f220d597179f9176e1b0c99f569fd2ef40f8e",
+      "installedAt": "2026-12-12T16:42:17.001Z",
+      "pluginName": "agent-browser",
+      "skillFolderHash": "d75a393c9a371295c6d6be46c34938e76ef21184",
+      "skillPath": "skills/agent-browser/SKILL.md",
       "source": "vercel-labs/agent-browser",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
-      "skillPath": "skills/agent-browser/SKILL.md",
-      "skillFolderHash": "dd491d53824ad9286ec950aee667098446332429a6d41fe28b4ba11f1959264c",
-      "installedAt": "2026-08-09T11:58:45.687Z",
-      "updatedAt": "2026-09-30T16:32:01Z",
-      "computedHash": "dd491d53824ad9286ec950aee667098446332429a6d41fe28b4ba11f1959264c"
+      "updatedAt": "2026-12-12T16:42:17.001Z"
     },
     "archify": {
+      "commit": "e49d268e89f10970039b2e14975a2da39720fa73",
+      "installedAt": "2026-12-12T16:42:48.185Z",
+      "skillFolderHash": "daf4c4b8f234956f3fe267b5063780040e1e1c00",
+      "skillPath": "archify/SKILL.md",
       "source": "tt-a1i/archify",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tt-a1i/archify.git",
-      "skillPath": "archify/SKILL.md",
-      "skillFolderHash": "97190f1668a81e3228b4f69263ddba479b3bd537e58b1065da4034781129f76f",
-      "installedAt": "2026-07-17T12:44:54.538Z",
-      "updatedAt": "2026-09-30T16:32:01Z",
-      "computedHash": "97190f1668a81e3228b4f69263ddba479b3bd537e58b1065da4034781129f76f"
+      "updatedAt": "2026-12-12T16:42:48.185Z"
+    },
+    "cf-cli": {
+      "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+      "installedAt": "2026-12-12T16:50:49.679Z",
+      "skillFolderHash": "8e399d7a336715d7fbf36b2554c9260591026407",
+      "skillPath": "skills/cf-cli/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-12T16:50:49.679Z"
     },
     "find-skills": {
+      "commit": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
+      "installedAt": "2026-12-12T16:42:36.977Z",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "913b9d37d0d54047dd65222bb8c67b2bf04e3cb87dcad1729068d7a8b2c8c396",
-      "installedAt": "2026-04-16T21:03:53.393Z",
-      "updatedAt": "2026-09-30T16:32:01Z",
-      "computedHash": "913b9d37d0d54047dd65222bb8c67b2bf04e3cb87dcad1729068d7a8b2c8c396"
+      "updatedAt": "2026-12-12T17:23:08.699Z"
     },
     "frontend-slides": {
+      "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
+      "installedAt": "2026-12-12T16:42:50.077Z",
+      "skillFolderHash": "9906a34d640d2111f724544cbc50f7f130569ae1",
+      "skillPath": "SKILL.md",
       "source": "zarazhangrui/frontend-slides",
       "sourceType": "github",
       "sourceUrl": "https://github.com/zarazhangrui/frontend-slides.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "000d3359f7e63d5671f76270d7db249bc0593e6610fdbf601c3cf656e8f603b5",
-      "installedAt": "2026-08-17T11:18:10.893Z",
-      "updatedAt": "2026-09-30T16:32:01Z",
-      "computedHash": "000d3359f7e63d5671f76270d7db249bc0593e6610fdbf601c3cf656e8f603b5"
+      "updatedAt": "2026-12-12T16:42:50.077Z"
     },
     "gh-stack": {
+      "commit": "80b6d6e910cc1b7eaa26b961d7721ade21084fed",
+      "installedAt": "2026-12-12T16:42:30.852Z",
+      "skillFolderHash": "1f58c48379bc9fcab68e8a37cb41aad3ad937419",
+      "skillPath": "skills/gh-stack/SKILL.md",
       "source": "github/gh-stack",
       "sourceType": "github",
       "sourceUrl": "https://github.com/github/gh-stack.git",
-      "skillPath": "skills/gh-stack/SKILL.md",
-      "skillFolderHash": "28d42250d52f33424b807add6fbdec75736e835f98752311db321ab51733fea6",
-      "installedAt": "2026-07-30T18:48:14.250Z",
-      "updatedAt": "2026-09-30T16:32:01Z",
-      "computedHash": "28d42250d52f33424b807add6fbdec75736e835f98752311db321ab51733fea6"
+      "updatedAt": "2026-12-12T16:42:30.852Z"
     },
     "playwright-cli": {
+      "commit": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
+      "installedAt": "2026-12-12T16:42:28.699Z",
+      "skillFolderHash": "8ab5bb5ee5954f2f8f4317209b2a08c4a0a530e2",
+      "skillPath": "skills/playwright-cli/SKILL.md",
       "source": "microsoft/playwright-cli",
       "sourceType": "github",
       "sourceUrl": "https://github.com/microsoft/playwright-cli.git",
-      "skillPath": "skills/playwright-cli/SKILL.md",
-      "skillFolderHash": "ffbd59a973d4e2c19c6ecc31254a14497069c362f1d1820b6a6cfbe62de34a73",
-      "installedAt": "2026-09-09T21:02:06.228Z",
-      "updatedAt": "2026-09-30T16:32:01Z",
-      "computedHash": "ffbd59a973d4e2c19c6ecc31254a14497069c362f1d1820b6a6cfbe62de34a73"
+      "updatedAt": "2026-12-12T16:42:28.699Z"
     },
     "supabase": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "installedAt": "2026-12-12T16:42:35.338Z",
+      "pluginName": "supabase",
+      "skillFolderHash": "57b975708a53ce7a56df25822871b71da6d9312a",
+      "skillPath": "skills/supabase/SKILL.md",
       "source": "supabase/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/supabase/agent-skills.git",
-      "skillPath": "skills/supabase/SKILL.md",
-      "skillFolderHash": "17ee0fac5225bb5311e6b7ac9b35b4eb51535146444383a3047d21b191a4f240",
-      "pluginName": "supabase",
-      "installedAt": "2026-08-17T10:31:40.727Z",
-      "updatedAt": "2026-09-30T16:32:01Z",
-      "computedHash": "17ee0fac5225bb5311e6b7ac9b35b4eb51535146444383a3047d21b191a4f240"
+      "updatedAt": "2026-12-12T16:42:35.338Z"
     },
     "supabase-postgres-best-practices": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "installedAt": "2026-12-12T16:42:35.343Z",
+      "pluginName": "postgres-best-practices",
+      "skillFolderHash": "27bde25111c4cd5e6f803fc9db5fbffe27bb26cf",
+      "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
       "source": "supabase/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/supabase/agent-skills.git",
-      "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
-      "skillFolderHash": "e14e276241805c97dbcfe40dcbea1a3035269cc7293cac4b1832dda41a835e60",
-      "pluginName": "postgres-best-practices",
-      "installedAt": "2026-08-17T10:31:40.740Z",
-      "updatedAt": "2026-09-30T16:32:01Z",
-      "computedHash": "e14e276241805c97dbcfe40dcbea1a3035269cc7293cac4b1832dda41a835e60"
+      "updatedAt": "2026-12-12T16:42:35.343Z"
     },
     "vercel-cli": {
+      "commit": "155eacfa16840e68ae54bc50ee72fc8e16733857",
+      "installedAt": "2026-12-12T16:42:33.448Z",
+      "skillFolderHash": "4b3e91db63c903dc4af846b10ad2cf979bf2df10",
+      "skillPath": "skills/vercel-cli/SKILL.md",
       "source": "vercel/vercel",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel/vercel.git",
-      "skillPath": "skills/vercel-cli/SKILL.md",
-      "skillFolderHash": "f44187982f783fb73f383fe05f0b42ce0917277cf3f412ca56b72da25cdf4711",
-      "installedAt": "2026-08-09T19:54:10.757Z",
-      "updatedAt": "2026-09-30T16:32:01Z",
-      "computedHash": "f44187982f783fb73f383fe05f0b42ce0917277cf3f412ca56b72da25cdf4711"
+      "updatedAt": "2026-12-12T16:42:33.448Z"
     }
   },
-  "dismissed": {
-    "findSkillsPrompt": true
-  },
-  "lastSelectedAgents": [
-    "amp",
-    "antigravity",
-    "antigravity-cli",
-    "cline",
-    "codex",
-    "cursor",
-    "deepagents",
-    "gemini-cli",
-    "github-copilot",
-    "kimi-code-cli",
-    "opencode",
-    "warp",
-    "zed",
-    "claude-code"
-  ]
+  "version": 3
 }
