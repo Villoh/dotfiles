@@ -4,6 +4,8 @@ function Invoke-HarnessUpgrade {
     Invoke-SkillsUpgrade
     Invoke-Context7Upgrade
     Invoke-CavemanUpgrade
+    Invoke-PonytailUpgrade
+    Invoke-RtkUpgrade
     Invoke-HeadroomUpgrade
     Invoke-SerenaUpgrade
     Invoke-ImpeccableUpgrade
@@ -28,10 +30,31 @@ function Invoke-Context7Upgrade {
 
 function Invoke-CavemanUpgrade {
     if (-not (Get-Command npx -ErrorAction SilentlyContinue)) { Write-Warning "npx not found; skipping caveman."; return }
-    Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating Caveman for OpenCode..." -ForegroundColor Cyan
-    npx -y github:JuliusBrussee/caveman -- --only opencode --force --non-interactive
+    Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating Caveman for OpenCode and Codex..." -ForegroundColor Cyan
+    # --hook-node node: the Codex hook follows the node on PATH instead of an absolute install-time path.
+    npx -y github:JuliusBrussee/caveman -- --only opencode --only codex --hook-node node --force --non-interactive
     if ($LASTEXITCODE -eq 0) { Write-Host "Caveman updated." -ForegroundColor Green }
     else { Write-Warning "Caveman update failed (exit code $LASTEXITCODE)." }
+}
+
+function Invoke-PonytailUpgrade {
+    if (-not (Get-Command codex -ErrorAction SilentlyContinue)) { Write-Warning "codex not found; skipping ponytail."; return }
+    Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating Ponytail for Codex..." -ForegroundColor Cyan
+    # Refresh the git marketplace, then reinstall the plugin so the cached copy follows it.
+    codex plugin marketplace upgrade ponytail
+    if ($LASTEXITCODE -eq 0) { codex plugin add ponytail@ponytail }
+    if ($LASTEXITCODE -eq 0) { Write-Host "ponytail updated." -ForegroundColor Green }
+    else { Write-Warning "ponytail update failed (exit code $LASTEXITCODE)." }
+}
+
+function Invoke-RtkUpgrade {
+    if (-not (Get-Command rtk -ErrorAction SilentlyContinue)) { Write-Warning "rtk not found."; return }
+    if (-not (Get-Command codex -ErrorAction SilentlyContinue)) { Write-Warning "codex not found; skipping rtk."; return }
+    Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating RTK for Codex..." -ForegroundColor Cyan
+    # Refreshes RTK.md and keeps the PreToolUse hook in hooks.json.
+    rtk init -g --codex
+    if ($LASTEXITCODE -eq 0) { Write-Host "rtk updated." -ForegroundColor Green }
+    else { Write-Warning "rtk update failed (exit code $LASTEXITCODE)." }
 }
 
 function Invoke-HeadroomUpgrade {
@@ -69,8 +92,14 @@ Set-Alias -Name update-serena  -Value Invoke-SerenaUpgrade
 Set-Alias -Name upgrade-serena -Value Invoke-SerenaUpgrade
 Set-Alias -Name update-context7 -Value Invoke-Context7Upgrade
 Set-Alias -Name upgrade-context7 -Value Invoke-Context7Upgrade
+Set-Alias -Name update-ctx7  -Value Invoke-Context7Upgrade
+Set-Alias -Name upgrade-ctx7 -Value Invoke-Context7Upgrade
 Set-Alias -Name update-caveman  -Value Invoke-CavemanUpgrade
 Set-Alias -Name upgrade-caveman -Value Invoke-CavemanUpgrade
+Set-Alias -Name update-ponytail  -Value Invoke-PonytailUpgrade
+Set-Alias -Name upgrade-ponytail -Value Invoke-PonytailUpgrade
+Set-Alias -Name update-rtk  -Value Invoke-RtkUpgrade
+Set-Alias -Name upgrade-rtk -Value Invoke-RtkUpgrade
 Set-Alias -Name update-headroom  -Value Invoke-HeadroomUpgrade
 Set-Alias -Name upgrade-headroom -Value Invoke-HeadroomUpgrade
 Set-Alias -Name update-skills  -Value Invoke-SkillsUpgrade

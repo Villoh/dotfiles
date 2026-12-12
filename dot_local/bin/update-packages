@@ -76,7 +76,7 @@ Usage: update-packages [--all | manager...]
        update-packages --harness
 
 Managers: system flatpak brew mise skills caveman ponytail rtk
-          impeccable context7 headroom serena
+          impeccable context7 (alias ctx7) headroom serena
 Use --manager or manager; no arguments opens interactive menu.
 EOF
         exit 0
@@ -119,7 +119,7 @@ choice_for() {
         ponytail) echo "🐴 ponytail (codex)" ;;
         rtk) echo "✂️  rtk (codex)" ;;
         impeccable) echo "🧩 Impeccable" ;;
-        context7) echo "📚 Context7 (CLI skills)" ;;
+        context7|ctx7) echo "📚 Context7 (CLI skills)" ;;
         headroom) echo "🗜️  headroom" ;;
         serena) echo "🧭 serena" ;;
         *) return 1 ;;
