@@ -2,20 +2,20 @@
 {{- /* The repo holds only what we set. Codex Desktop owns the rest of config.toml and rewrites it: node_repl (nix store paths of
        the installed app), per-machine trusted [projects.*], [hooks.*], [shell_environment_policy.*]. Those tables are kept
        from the file already on disk and appended, so apply never wipes them. */ -}}
-# Modelo que Codex usará de forma predeterminada para las tareas.
-model = "gpt-6-luna"
-# Esfuerzo de razonamiento: medium equilibra velocidad y profundidad de análisis.
+# Model Codex uses by default for tasks.
+model = "gpt-6.2-sol"
+# Reasoning effort: higher values trade speed for depth of analysis.
 model_reasoning_effort = "xhigh"
-# Estilo de comunicación predeterminado; cambia el tono, no las capacidades del modelo.
+# Default communication style; changes the tone, not the model's capabilities.
 personality = "pragmatic"
-# Nivel de detalle de las respuestas; low produce respuestas más breves en proveedores Responses API.
+# Response verbosity; low gives shorter answers on Responses API providers.
 model_verbosity = "low"
-# Grado de detalle del resumen visible del razonamiento generado por el modelo.
+# Detail level of the visible reasoning summary.
 model_reasoning_summary = "concise"
 
-# Controla cuándo Codex solicita aprobación antes de ejecutar acciones.
+# Controls when Codex asks for approval before running actions.
 # approval_policy = "on-request"
-# Limita las escrituras al workspace y mantiene aislado el resto del sistema.
+# Limits writes to the workspace and keeps the rest of the system isolated.
 # sandbox_mode = "workspace-write"
 
 # # Use CLIProxyAPI as the default provider.
