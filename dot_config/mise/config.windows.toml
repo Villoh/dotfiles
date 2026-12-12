@@ -30,6 +30,10 @@
 "github:storytold/wordcraft" = { version = "latest", asset_pattern = "wordcraft-*-windows-x64-portable.zip", os = ["windows"] }
 "github:storytold/filmcraft" = { version = "latest", asset_pattern = "filmcraft-*-windows-x64-portable.zip", os = ["windows"] }
 "github:storytold/soundcraft" = { version = "latest", asset_pattern = "soundcraft-*-windows-x64-portable.zip", os = ["windows"] }
+# Cua Driver: MCP server that lets agents inspect and operate native Windows apps (registered in opencode.json and Pi's mcp.json).
+# The repo is a monorepo, so take only the cua-driver-rs-vX.Y.Z tags; they are published as prereleases. `cua-driver mcp` runs
+# without the daemon, so the install script's autostart task and its connect step (it edits the Claude/Codex/Cursor configs) are not needed.
+"github:trycua/cua" = { version = "latest", version_prefix = "cua-driver-rs-v", prerelease = true, asset_pattern = "cua-driver-rs-*-windows-x86_64.zip", os = ["windows"] }
 # Moved here from config.toml: NixOS provides them on Linux (llm-agents input), nothing else does on Windows.
 "npm:happy" = { version = "latest", allow_builds = ["happy"], os = ["windows"] }
 "npm:tokscale" = { version = "latest", os = ["windows"] }

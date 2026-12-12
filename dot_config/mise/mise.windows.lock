@@ -261,6 +261,26 @@ checksum_source = "mise-versions"
 url = "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-windows-x64-portable.zip"
 url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/855703108"
 
+[[tools."github:trycua/cua"]]
+version = "0.73.7"
+backend = "github:trycua/cua"
+
+[tools."github:trycua/cua".options]
+asset_pattern = "cua-driver-rs-*-windows-x86_64.zip"
+version_prefix = "cua-driver-rs-v"
+
+[tools."github:trycua/cua"."platforms.windows-x64"]
+checksum = "sha256:d8a984cfad3207abab60fdf80e14b9aeefb81f7676d6f71941611efa264abf7c"
+checksum_source = "mise-versions"
+url = "https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.73.7/cua-driver-rs-0.73.7-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/trycua/cua/releases/assets/850322258"
+
+[tools."github:trycua/cua"."platforms.windows-x64-baseline"]
+checksum = "sha256:d8a984cfad3207abab60fdf80e14b9aeefb81f7676d6f71941611efa264abf7c"
+checksum_source = "mise-versions"
+url = "https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.73.7/cua-driver-rs-0.73.7-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/trycua/cua/releases/assets/850322258"
+
 [[tools."github:vertopolkaLF/silence"]]
 version = "2.5.1"
 backend = "github:vertopolkaLF/silence"
