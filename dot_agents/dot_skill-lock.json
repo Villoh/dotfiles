@@ -89,17 +89,6 @@
       "sourceUrl": "https://github.com/supabase/agent-skills.git",
       "updatedAt": "2026-12-12T16:42:35.338Z"
     },
-    "supabase-postgres-best-practices": {
-      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
-      "installedAt": "2026-12-12T16:42:35.343Z",
-      "pluginName": "postgres-best-practices",
-      "skillFolderHash": "27bde25111c4cd5e6f803fc9db5fbffe27bb26cf",
-      "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
-      "source": "supabase/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/supabase/agent-skills.git",
-      "updatedAt": "2026-12-12T16:42:35.343Z"
-    },
     "vercel-cli": {
       "commit": "155eacfa16840e68ae54bc50ee72fc8e16733857",
       "installedAt": "2026-12-12T16:42:33.448Z",
