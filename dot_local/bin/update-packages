@@ -20,6 +20,11 @@ update_ponytail_codex() {
     codex plugin marketplace upgrade ponytail && codex plugin add ponytail@ponytail
 }
 
+# Re-run RTK's own Codex setup: refreshes RTK.md and keeps the PreToolUse hook in hooks.json.
+update_rtk_codex() {
+    rtk init -g --codex </dev/null
+}
+
 run_harness() {
     local harness_failed=0
 
@@ -35,6 +40,12 @@ run_harness() {
         run_harness_step 'Ponytail for Codex' update_ponytail_codex
     else
         printf '→ Skipping Ponytail: codex not found\n' >&2
+    fi
+
+    if command_exists rtk && command_exists codex; then
+        run_harness_step 'RTK for Codex' update_rtk_codex
+    else
+        printf '→ Skipping RTK: rtk or codex not found\n' >&2
     fi
 
     if command_exists ctx7; then
@@ -64,7 +75,7 @@ case "${1:-}" in
 Usage: update-packages [--all | manager...]
        update-packages --harness
 
-Managers: system flatpak brew mise skills caveman ponytail
+Managers: system flatpak brew mise skills caveman ponytail rtk
           impeccable context7 headroom serena
 Use --manager or manager; no arguments opens interactive menu.
 EOF
@@ -86,6 +97,7 @@ command_exists mise && choices+=("🧰 mise")
 command_exists npx && choices+=("🎯 skills.sh")
 command_exists npx && choices+=("🦴 caveman (opencode, codex)")
 command_exists codex && choices+=("🐴 ponytail (codex)")
+command_exists rtk && command_exists codex && choices+=("✂️  rtk (codex)")
 command_exists npx && choices+=("🧩 Impeccable")
 command_exists ctx7 && choices+=("📚 Context7 (CLI skills)")
 command_exists mise && choices+=("🗜️  headroom")
@@ -105,6 +117,7 @@ choice_for() {
         skills) echo "🎯 skills.sh" ;;
         caveman) echo "🦴 caveman (opencode, codex)" ;;
         ponytail) echo "🐴 ponytail (codex)" ;;
+        rtk) echo "✂️  rtk (codex)" ;;
         impeccable) echo "🧩 Impeccable" ;;
         context7) echo "📚 Context7 (CLI skills)" ;;
         headroom) echo "🗜️  headroom" ;;
@@ -184,6 +197,7 @@ while IFS= read -r choice <&3; do
         "🎯 skills.sh") run "skills.sh skills" npx --yes skills update -g -y ;;
         "🦴 caveman (opencode, codex)") run "Caveman for OpenCode and Codex" npx -y github:JuliusBrussee/caveman -- --only opencode --only codex --hook-node node --force --non-interactive ;;
         "🐴 ponytail (codex)") run "Ponytail for Codex" update_ponytail_codex ;;
+        "✂️  rtk (codex)") run "RTK for Codex" update_rtk_codex ;;
         "🧩 Impeccable") run "Impeccable" npx impeccable update -y --providers=codex,cursor,opencode,pi --scope=global ;;
         "📚 Context7 (CLI skills)") run "Context7 CLI skills" ctx7 setup --cli --opencode --claude --codex --yes ;;
         # Keep Headroom's dependency exclusions in the mise tool configuration.
