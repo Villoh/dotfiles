@@ -3,7 +3,8 @@
   "Sources": [
     {
       "Packages": [
-        { "PackageIdentifier": "Nilesoft.Shell" }
+        { "PackageIdentifier": "Nilesoft.Shell" },
+        { "PackageIdentifier": "OpenAI.ChatGPT" }
       ],
       "SourceDetails": {
         "Argument": "https://cdn.winget.microsoft.com/cache",
