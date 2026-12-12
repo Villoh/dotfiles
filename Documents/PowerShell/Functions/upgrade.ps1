@@ -42,6 +42,14 @@ function Invoke-MiseUpgrade {
     if (-not (Get-Command mise -ErrorAction SilentlyContinue)) { Write-Warning "mise not found; skipping upgrade."; return }
     mise upgrade
     if ($LASTEXITCODE -ne 0) { Write-Warning "mise upgrade failed (exit code $LASTEXITCODE)." }
+
+    # Upgrades move the install directories that the Start Menu and Startup shortcuts point to.
+    if (-not (Get-Command chezmoi -ErrorAction SilentlyContinue)) { Write-Warning "chezmoi not found; shortcuts not refreshed."; return }
+    $template = Join-Path (chezmoi source-path) '.chezmoiscripts\run_onchange_after_05_windows-mise-integration.ps1.tmpl'
+    $script = Join-Path ([System.IO.Path]::GetTempPath()) 'mise-integration.ps1'
+    Get-Content $template -Raw | chezmoi execute-template | Set-Content $script
+    pwsh -NoProfile -File $script
+    Remove-Item $script -ErrorAction SilentlyContinue
 }
 Set-Alias -Name update-mise  -Value Invoke-MiseUpgrade
 Set-Alias -Name upgrade-mise -Value Invoke-MiseUpgrade

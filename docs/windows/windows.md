@@ -119,8 +119,8 @@ mise install
 
 `restore -Manager mise` (or the bootstrap script) does exactly that.
 `update -Manager mise` (also `update-mise` / `upgrade-mise`) runs
-`mise upgrade`, preserving version ranges without `--bump`. `update-all` /
-`upgrade-all` includes it. The mise executable itself is managed by Scoop.
+`mise upgrade`, preserving version ranges without `--bump`, then refreshes the
+Start Menu and Startup shortcuts. `update-all` / `upgrade-all` includes it. The mise executable itself is managed by Scoop.
 The pnpm/uv/npm configuration files stay: they only harden project-level
 installs and the `uv` calls mise makes for `pypi:` tools.
 
