@@ -1,0 +1,154 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* The repo holds only what we set. Codex Desktop owns the rest of config.toml and rewrites it: node_repl (nix store paths of
+       the installed app), per-machine trusted [projects.*], [hooks.*], [shell_environment_policy.*]. Those tables are kept
+       from the file already on disk and appended, so apply never wipes them. */ -}}
+# Modelo que Codex usará de forma predeterminada para las tareas.
+model = "gpt-6-luna"
+# Esfuerzo de razonamiento: medium equilibra velocidad y profundidad de análisis.
+model_reasoning_effort = "xhigh"
+# Estilo de comunicación predeterminado; cambia el tono, no las capacidades del modelo.
+personality = "pragmatic"
+# Nivel de detalle de las respuestas; low produce respuestas más breves en proveedores Responses API.
+model_verbosity = "low"
+# Grado de detalle del resumen visible del razonamiento generado por el modelo.
+model_reasoning_summary = "concise"
+
+# Controla cuándo Codex solicita aprobación antes de ejecutar acciones.
+# approval_policy = "on-request"
+# Limita las escrituras al workspace y mantiene aislado el resto del sistema.
+# sandbox_mode = "workspace-write"
+
+# # Use CLIProxyAPI as the default provider.
+# model_provider = "cliproxyapi"
+
+notify = [ "C:\\Users\\mikel\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\7f75cff94511d5f8\\bin\\node_modules\\@oai\\sky\\bin\\windows\\codex-computer-use.exe", "turn-ended" ]
+[model_providers.cliproxyapi]
+name = "CLIProxyAPI (Tunnel Agent)"
+base_url = "http://127.0.0.1:8317/v1"
+wire_api = "responses"
+
+[tui]
+screen_reader_detection_done = true
+
+[tui.model_availability_nux]
+"gpt-5.5" = 2
+
+[desktop]
+followUpQueueMode = "queue"
+appearanceTheme = "dark"
+appearanceDarkCodeThemeId = "codex"
+usePointerCursors = true
+show-context-window-usage = true
+notifications-turn-mode = "always"
+conversationDetailMode = "STEPS_PROSE"
+selected-avatar-id = "null-signal"
+ambient-suggestions-enabled = false
+
+[desktop.appearanceDarkChromeTheme]
+accent = "#0169cc"
+contrast = 50
+ink = "#fcfcfc"
+opaqueWindows = true
+surface = "#111111"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+code = '"Geist Mono", ui-monospace, "SFMono-Regular"'
+ui = "Geist, Inter"
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#00a240"
+diffRemoved = "#e02e2a"
+skill = "#b06dff"
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "/home/mikel/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[marketplaces.caveman]
+last_updated = "2026-08-17T14:59:52Z"
+last_revision = "766dce6b1394ebb56a3090748d5a0240a5aefb36"
+source_type = "git"
+source = "https://github.com/JuliusBrussee/caveman.git"
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = "/home/mikel/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[marketplaces.ponytail]
+last_updated = "2026-08-09T16:14:21Z"
+last_revision = "2ed6c52c9d7e5e56942508591085fd45dea277d3"
+source_type = "git"
+source = "https://github.com/DietrichGebert/ponytail.git"
+
+[marketplaces.obsidian-skills]
+last_updated = "2026-07-23T21:35:33Z"
+last_revision = "a1dc48e68138490d522c04cbf5822214c6eb1202"
+source_type = "git"
+source = "https://github.com/kepano/obsidian-skills.git"
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."caveman@caveman"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."ponytail@ponytail"]
+enabled = true
+
+[plugins."obsidian@obsidian-skills"]
+enabled = true
+
+[plugins."vercel@openai-curated"]
+enabled = true
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."plan@openai-bundled"]
+enabled = true
+
+[features]
+hooks = true
+js_repl = false
+memories = true
+default_mode_request_user_input = true
+
+[mcp_servers.fff]
+command = "fff-mcp"
+args = []
+
+[windows]
+sandbox = "elevated"
+
+[memories]
+generate_memories = true
+use_memories = true
+
+{{ range regexFindAll `(?m)^\[(?:mcp_servers\.node_repl|projects\.|hooks\.|shell_environment_policy\.)[^\n]*\n(?:[^\[\n][^\n]*(?:\n|\z))*` .chezmoi.stdin -1 -}}
+{{ . | trim }}
+
+{{ end -}}
