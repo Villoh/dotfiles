@@ -93,7 +93,7 @@ anything — simplest and what "leave Windows for when I'm forced" implies.
       `~/.config/hypr.old`, read by nothing).
 - [x] Moved the 3 keybind files worth keeping as reference
       (`keybindings.conf`, `windowrules.conf`, `userprefs.conf`) to
-      `other_config/hypr-old-keybinds/` (reference-only, never deployed).
+      `other_config/hypr-old-keybinds/` (reference-only, never deployed; deleted later).
 - [x] Deleted `hypr.old/hyprlock/` (theme files, unrelated to keybinds) and
       its 2 submodules (`catppuccin/hyprlock`, `vivek-hyprlock-styles`);
       `.gitmodules` cleaned.
@@ -377,8 +377,8 @@ genuinely Windows-only concepts (registry, WSL) — correctly have no Linux coun
 
 **Follow-up cleanup, same pass**: also deleted `dot_local/bin/fit-launcher-update`,
 `cliphist.sh`, `dontkillsteam.sh`, `screenshot.sh`, `screenshot-menu.sh` — only
-referenced from the frozen `other_config/hypr-old-keybinds/keybindings.conf`
-(reference-only, never deployed), no live callers. Also dropped a dead
+referenced from the frozen Hyprland keybinds reference (`other_config/hypr-old-keybinds/`,
+never deployed and deleted later), no live callers. Also dropped a dead
 `docs/linux/linux.md` row for `hytale-launcher`, which never actually existed as a
 file in the repo. **This section (PowerShell ↔ bash parity) is done.**
 
