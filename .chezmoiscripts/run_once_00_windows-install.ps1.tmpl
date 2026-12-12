@@ -275,6 +275,17 @@ if ($selectedManagers -contains "mise") {
     $miseOffer         = if ($installProfile -eq "minimal") { @() } else { $allMiseTools }
     $selectedMiseTools = @(Select-WithFzf $miseOffer "mise>")
 }
+# ESC in the menu skips, so it must not turn off tools in use: keep the previous
+# choice, or with none keep what is installed. In the GUI an empty choice is real.
+if (-not $selectedMiseTools -and -not $preset -and $installProfile -ne "minimal") {
+    $previous = [Environment]::GetEnvironmentVariable("MISE_DISABLE_TOOLS", "User")
+    $selectedMiseTools = @(if ($previous) {
+        $allMiseTools | Where-Object { $_ -notin ($previous -split ',') }
+    } else {
+        (mise ls --installed --json | ConvertFrom-Json).PSObject.Properties.Name |
+            Where-Object { $_ -in $allMiseTools }
+    })
+}
 $miseDisabled = @($allMiseTools | Where-Object { $_ -notin $selectedMiseTools }) -join ','
 [Environment]::SetEnvironmentVariable("MISE_DISABLE_TOOLS", $(if ($miseDisabled) { $miseDisabled } else { $null }), "User")
 Log "  mise: $($selectedMiseTools.Count) of $($allMiseTools.Count) tools" "Cyan"
