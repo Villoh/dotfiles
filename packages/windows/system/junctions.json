@@ -2,6 +2,7 @@
   { "module": "shell", "src": "dot_config\\btop\\btop.conf",     "dst": "%USERPROFILE%\\scoop\\persist\\btop\\btop.conf", "type": "file"     },
   { "module": "shell", "src": "dot_config\\btop\\themes",         "dst": "%USERPROFILE%\\scoop\\persist\\btop\\themes",    "type": "junction" },
   { "module": "desktop_apps", "src": "dot_config\\rustyfiles\\settings.toml", "dst": "%USERPROFILE%\\scoop\\apps\\rustyfiles\\current\\data\\settings.toml", "type": "file"},
+  { "module": "desktop_apps", "src": "dot_config\\rustyfiles\\themes",        "dst": "%USERPROFILE%\\scoop\\apps\\rustyfiles\\current\\data\\themes",        "type": "junction"},
   { "module": "editors", "src": "dot_config\\zed",                  "dst": "%APPDATA%\\Zed",                                 "type": "junction" },
   { "module": "editors", "src": "dot_config\\yazi",                 "dst": "%APPDATA%\\yazi\\config",                        "type": "junction" },
   { "module": "multiplexers", "src": "dot_config\\zellij\\config.kdl",    "dst": "%APPDATA%\\Zellij\\config\\config.kdl",           "type": "file"    },

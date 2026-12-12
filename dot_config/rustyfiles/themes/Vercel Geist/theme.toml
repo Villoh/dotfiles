@@ -1,0 +1,25 @@
+# Vercel Geist (dark), same palette as Alacritty, btop and the komorebi borders.
+# rustyfiles shows these as they are only with Background material set to Solid.
+
+[dark]
+window_bg = "#000000"
+titlebar_bg = "#000000"
+sidebar_bg = "#000000"
+content_bg = "#0A0A0A"
+card_bg = "#0A0A0A"
+bar_bg = "#0A0A0A"
+tile_bg = "#0A0A0A"
+tile_hover = "#1F1F1F"
+border = "#2E2E2E"
+divider = "#2E2E2E"
+text = "#EDEDED"
+text_secondary = "#A1A1A1"
+text_tertiary = "#8F8F8F"
+accent = "#52A8FF"
+accent_text = "#0A0A0A"
+hover = "#1A1A1A"
+pressed = "#292929"
+selection = "#52A8FF2E"
+selection_border = "#52A8FF"
+tab_active = "#1A1A1A"
+danger = "#E5484D"
