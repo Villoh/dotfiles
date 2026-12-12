@@ -4,8 +4,8 @@
 # Apps. launch.ps1 opens an app by its Start Menu name; whkd runs every key through cmd: pwsh with its profile took 1.5 s per key.
 win + return : wt.exe
 win + alt + return : wt.exe tmux
-win + shift + return : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" Zen
-win + shift + b : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" Zen
+win + shift + return : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" Helium
+win + shift + b : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" Helium
 win + shift + m : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" "Flectar Mail"
 win + shift + c : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" "Flectar Mail"
 win + shift + q : pwsh -NoProfile -File "%USERPROFILE%\.config\komorebi\launch.ps1" Qalculate
