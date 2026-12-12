@@ -30,9 +30,6 @@ wire_api = "responses"
 [tui]
 screen_reader_detection_done = true
 
-[tui.model_availability_nux]
-"gpt-5.5" = 2
-
 [desktop]
 followUpQueueMode = "queue"
 appearanceTheme = "dark"
