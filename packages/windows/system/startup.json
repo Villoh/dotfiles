@@ -7,6 +7,12 @@
       "args": "-hide"
     },
     {
+      "name": "rustyfiles",
+      "module": "desktop_apps",
+      "path": "%USERPROFILE%\\scoop\\apps\\rustyfiles\\current\\current\\rustyfiles.exe",
+      "args": "--background"
+    },
+    {
       "name": "GHelper",
       "path": "%LOCALAPPDATA%\\Microsoft\\WinGet\\Packages\\seerge.g-helper_Microsoft.Winget.Source_8wekyb3d8bbwe\\ghelper.exe"
     }
