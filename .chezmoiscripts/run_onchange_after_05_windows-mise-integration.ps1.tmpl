@@ -33,11 +33,8 @@ foreach ($name in 'CARGO_HOME', 'RUSTUP_HOME') {
     if ($value) { Set-Item -Path "Env:$name" -Value $value }
 }
 
-if (-not (Get-Command mise -ErrorAction SilentlyContinue)) {
-    LogSkip "mise not installed"
-    Write-Host "[windows-mise-integration] $ok OK  $skip skipped  $fail failed" -ForegroundColor Cyan
-    return
-}
+# Without mise only the `path` entries of shortcuts.json can be done.
+$hasMise = [bool](Get-Command mise -ErrorAction SilentlyContinue)
 
 # -- User PATH: mise shims -----------------------------------------------------
 # `mise activate pwsh` only covers PowerShell sessions. Shims on the user PATH make global
@@ -47,7 +44,7 @@ LogSec "mise shims on the user PATH"
 $dataDir = if ($env:MISE_DATA_DIR) { $env:MISE_DATA_DIR } else { "$env:LOCALAPPDATA\mise" }
 $shims   = "$dataDir\shims"
 
-TryRun "PATH: $shims" {
+if (-not $hasMise) { LogSkip "mise not installed" } else { TryRun "PATH: $shims" {
     $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("Environment", $true)
     try {
         # Read unexpanded so %VARS% already in the user PATH survive the rewrite.
@@ -63,11 +60,11 @@ TryRun "PATH: $shims" {
             [Environment]::SetEnvironmentVariable("CHEZMOI_PATH_REFRESH", $null, "User")
         }
     } finally { $key.Close() }
-}
+} }
 
-# -- Start Menu shortcuts for portable mise apps -------------------------------
-# mise only unpacks the release archive: no shortcut, so launchers and Windows search never
-# see the app. The shortcut targets the real .exe (not the shim) to keep the app's icon.
+# -- Start Menu shortcuts for portable apps ------------------------------------
+# mise and winget portable packages only drop the .exe: no shortcut, so launchers and Windows search never
+# see the app. An entry is `tool` + `exe` (mise) or `path` (any other .exe). The shortcut targets the real .exe (not the shim) to keep the app's icon.
 LogSec "Start Menu shortcuts"
 
 $programs = Join-Path ([System.Environment]::GetFolderPath("Programs")) ""
@@ -77,17 +74,25 @@ if (Test-Path $file) {
     foreach ($entry in (Get-Content $file | ConvertFrom-Json).shortcuts) {
         # Not `| Select-Object -First 1` with a check of $LASTEXITCODE: stopping the pipeline early leaves
         # the exit code of an earlier command, and every entry after the first came out "not installed".
-        $dir = @(& mise where $entry.tool 2>$null)[0]
-        if (-not $dir -or -not (Test-Path $dir)) {
-            LogSkip "$($entry.name) ($($entry.tool) not installed)"
-            continue
-        }
+        if ($entry.path) {
+            $exe = [System.Environment]::ExpandEnvironmentVariables($entry.path)
+            if (-not (Test-Path $exe)) {
+                LogSkip "$($entry.name) (exe not found)"
+                continue
+            }
+        } else {
+            $dir = if ($hasMise) { @(& mise where $entry.tool 2>$null)[0] }
+            if (-not $dir -or -not (Test-Path $dir)) {
+                LogSkip "$($entry.name) ($($entry.tool) not installed)"
+                continue
+            }
 
-        $exe = Get-ChildItem $dir -Recurse -Filter $entry.exe -File -ErrorAction SilentlyContinue |
-            Select-Object -First 1 -ExpandProperty FullName
-        if (-not $exe) {
-            LogSkip "$($entry.name) ($($entry.exe) not found in $dir)"
-            continue
+            $exe = Get-ChildItem $dir -Recurse -Filter $entry.exe -File -ErrorAction SilentlyContinue |
+                Select-Object -First 1 -ExpandProperty FullName
+            if (-not $exe) {
+                LogSkip "$($entry.name) ($($entry.exe) not found in $dir)"
+                continue
+            }
         }
 
         TryRun "shortcut: $($entry.name)" {

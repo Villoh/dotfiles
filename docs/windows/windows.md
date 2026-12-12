@@ -132,7 +132,7 @@ installs and the `uv` calls mise makes for `pypi:` tools.
 | `.chezmoiscripts/run_onchange_02_windows-junctions.ps1.tmpl` | Creates the junctions in `junctions.json` |
 | `.chezmoiscripts/run_onchange_03_windows-nilesoft.ps1.tmpl` | Nilesoft Shell context menu imports |
 | `.chezmoiscripts/run_once_after_04_windows-setup.ps1.tmpl` | Starts the `startup.json` apps once |
-| `.chezmoiscripts/run_onchange_after_05_windows-mise-integration.ps1.tmpl` | Adds the mise shims to the user `PATH` and creates Start Menu shortcuts for the portable mise apps in `packages/windows/system/shortcuts.json` (re-runs when `mise.lock` changes) |
+| `.chezmoiscripts/run_onchange_after_05_windows-mise-integration.ps1.tmpl` | Adds the mise shims to the user `PATH` and creates Start Menu shortcuts for the portable apps (mise, or any `.exe` path) in `packages/windows/system/shortcuts.json` (re-runs when `mise.lock` changes) |
 | `.chezmoiscripts/run_onchange_after_06_windows-startup.ps1.tmpl` | Registers the entries in `startup.json`, after mise installs the portable apps some of them point to |
 
 ## Desktop shell

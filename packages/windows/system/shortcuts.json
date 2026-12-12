@@ -13,6 +13,7 @@
     { "name": "DeckCraft", "tool": "github:storytold/deckcraft", "exe": "deckcraft.exe" },
     { "name": "WordCraft", "tool": "github:storytold/wordcraft", "exe": "wordcraft.exe" },
     { "name": "FilmCraft", "tool": "github:storytold/filmcraft", "exe": "filmcraft.exe" },
-    { "name": "SoundCraft", "tool": "github:storytold/soundcraft", "exe": "soundcraft.exe" }
+    { "name": "SoundCraft", "tool": "github:storytold/soundcraft", "exe": "soundcraft.exe" },
+    { "name": "G-Helper", "path": "%LOCALAPPDATA%\\Microsoft\\WinGet\\Packages\\seerge.g-helper_Microsoft.Winget.Source_8wekyb3d8bbwe\\ghelper.exe" }
   ]
 }
