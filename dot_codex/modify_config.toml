@@ -80,12 +80,6 @@ last_revision = "2ed6c52c9d7e5e56942508591085fd45dea277d3"
 source_type = "git"
 source = "https://github.com/DietrichGebert/ponytail.git"
 
-[marketplaces.obsidian-skills]
-last_updated = "2026-07-23T21:35:33Z"
-last_revision = "a1dc48e68138490d522c04cbf5822214c6eb1202"
-source_type = "git"
-source = "https://github.com/kepano/obsidian-skills.git"
-
 [plugins."visualize@openai-bundled"]
 enabled = true
 
@@ -111,9 +105,6 @@ enabled = true
 enabled = true
 
 [plugins."ponytail@ponytail"]
-enabled = true
-
-[plugins."obsidian@obsidian-skills"]
 enabled = true
 
 [plugins."vercel@openai-curated"]
