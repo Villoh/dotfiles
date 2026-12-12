@@ -3,18 +3,18 @@ theme:
   light: light
 symbolPreset: nerd
 modelRoles: 
-  default: tunnel-agent-cliproxy/gpt-5.6-sol:high
+  default: tunnel-agent-cliproxy/gpt-6.2-sol:high
   smol: tunnel-agent-cliproxy/gpt-5.4-mini:low
   slow: tunnel-agent-cliproxy-anthropic/claude-opus-4-8:max
-  plan: tunnel-agent-cliproxy/gpt-5.6-sol:max
+  plan: tunnel-agent-cliproxy/gpt-6.2-sol:max
   commit: tunnel-agent-cliproxy-anthropic/claude-haiku-4-5-20251001:low
-  task: tunnel-agent-cliproxy/gpt-5.6-sol:high
+  task: tunnel-agent-cliproxy/gpt-6.2-sol:high
   advisor: tunnel-agent-cliproxy-anthropic/claude-opus-4-8:max
 enabledModels: 
   - tunnel-agent-cliproxy/gpt-5.4-mini
   - tunnel-agent-cliproxy/gpt-5.5
   - tunnel-agent-cliproxy/gpt-5.6-luna
-  - tunnel-agent-cliproxy/gpt-5.6-sol
+  - tunnel-agent-cliproxy/gpt-6.2-sol
   - tunnel-agent-cliproxy/gpt-5.6-terra
   - tunnel-agent-cliproxy/codex-auto-review
   - tunnel-agent-cliproxy-anthropic/claude-haiku-4-5-20251001
