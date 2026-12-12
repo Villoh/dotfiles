@@ -21,13 +21,13 @@ function Install-ClaudePlugins {
 Set-Alias install-claude-plugins Install-ClaudePlugins
 
 function Invoke-ClaudeX {
-    $env:CLAUDE_CODE_SUBAGENT_MODEL = 'gpt-5.6-sol'
+    $env:CLAUDE_CODE_SUBAGENT_MODEL = 'gpt-6.2-sol'
     $env:CLAUDE_CODE_ALWAYS_ENABLE_EFFORT = '1'
     $env:CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY = '3'
     $env:ENABLE_TOOL_SEARCH = 'false'
 
     try {
-        claude --model gpt-5.6-sol @args
+        claude --model gpt-6.2-sol @args
     }
     finally {
         Remove-Item Env:\CLAUDE_CODE_SUBAGENT_MODEL, Env:\CLAUDE_CODE_ALWAYS_ENABLE_EFFORT, Env:\CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY, Env:\ENABLE_TOOL_SEARCH -ErrorAction SilentlyContinue

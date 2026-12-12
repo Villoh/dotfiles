@@ -162,7 +162,7 @@ Managers: `winget`, `scoop`, `mise`, `herdr`. mise is the only manager for globa
 | `update-harness` / `upgrade-harness` | Update the whole agent harness: skills, Context7, Caveman, headroom, Serena and impeccable |
 | `update-skills`, `update-context7`, `update-caveman`, `update-headroom`, `update-serena`, `update-impeccable` | Update a single piece (every one also has an `upgrade-` alias) |
 | `install-claude-plugins` | Install the Claude Code plugins listed in `enabledPlugins` that are missing |
-| `claudex` | Run Claude Code against `gpt-5.6-sol` with its subagent and tool settings |
+| `claudex` | Run Claude Code against `gpt-6.2-sol` with its subagent and tool settings |
 
 ### Git
 
