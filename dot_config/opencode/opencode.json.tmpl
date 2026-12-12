@@ -36,14 +36,12 @@
       "command": ["fff-mcp"],
       "enabled": true
     },
-{{ if eq .chezmoi.os "linux" -}}
-    "computer-use-linux": {
+{{ if eq .chezmoi.os "linux" }}    "computer-use-linux": {
       "type": "local",
       "command": ["computer-use-linux", "mcp"],
       "enabled": true
     },
-{{ end -}}
-    "caveman-shrink": {
+{{ end }}    "caveman-shrink": {
       "type": "local",
       "command": [
         "npx",

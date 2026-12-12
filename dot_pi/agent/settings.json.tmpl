@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "defaultThinkingLevel": "high",
   "defaultTools": [
     "+codemode"
@@ -19,15 +19,16 @@
     "npm:@gotgenes/pi-permission-system",
     "npm:@gotgenes/pi-subagents",
     "npm:@narumitw/pi-plan-mode",
-    "npm:@injaneity/pi-computer-use",
-    "npm:@narumitw/pi-goal",
+{{ if ne .chezmoi.os "linux" }}    "npm:@injaneity/pi-computer-use",
+{{ end }}    "npm:@narumitw/pi-goal",
     "npm:@juicesharp/rpiv-todo",
     "npm:pi-web-access",
     "npm:pi-claude-marketplace",
     "npm:pi-context-view",
     "npm:@quintinshaw/pi-dynamic-workflows",
     "npm:pi-slate",
-    "npm:pi-btw"
+    "npm:pi-btw"{{ if eq .chezmoi.os "linux" }},
+    "npm:@avifen/computer-use-linux"{{ end }}
   ],
   "powerline": {
     "preset": "default",
