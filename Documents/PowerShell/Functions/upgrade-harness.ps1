@@ -50,6 +50,7 @@ function Invoke-PonytailUpgrade {
     $hasClaude = [bool](Get-Command claude -ErrorAction SilentlyContinue)
     if (-not ($hasCodex -or $hasClaude)) { Write-Warning "codex and claude not found; skipping ponytail."; return }
     Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating Ponytail for Codex and Claude..." -ForegroundColor Cyan
+    # OpenCode is not here: its @dietrichgebert/ponytail@latest entry updates itself on startup and every 24 h.
     $failed = $false
     # Refresh the marketplace, then update the plugin so the cached copy follows it.
     if ($hasCodex) {
@@ -70,12 +71,15 @@ function Invoke-RtkUpgrade {
     if (-not (Get-Command rtk -ErrorAction SilentlyContinue)) { Write-Warning "rtk not found."; return }
     $hasCodex = [bool](Get-Command codex -ErrorAction SilentlyContinue)
     $hasClaude = [bool](Get-Command claude -ErrorAction SilentlyContinue)
-    if (-not ($hasCodex -or $hasClaude)) { Write-Warning "codex and claude not found; skipping rtk."; return }
-    Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating RTK for Codex and Claude..." -ForegroundColor Cyan
+    $hasOpenCode = [bool](Get-Command opencode -ErrorAction SilentlyContinue)
+    if (-not ($hasCodex -or $hasClaude -or $hasOpenCode)) { Write-Warning "codex, claude and opencode not found; skipping rtk."; return }
+    Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating RTK for Codex, Claude and OpenCode..." -ForegroundColor Cyan
     $failed = $false
-    # Refreshes RTK.md and keeps the PreToolUse hook (hooks.json for Codex, settings.json for Claude).
+    # Refreshes RTK.md and keeps the hook (hooks.json for Codex, settings.json for Claude, plugins/rtk.ts for OpenCode).
+    # --opencode also does the Claude setup, so it replaces the plain Claude run.
     if ($hasCodex) { rtk init -g --codex; if ($LASTEXITCODE -ne 0) { $failed = $true } }
-    if ($hasClaude) { rtk init -g --auto-patch; if ($LASTEXITCODE -ne 0) { $failed = $true } }
+    if ($hasOpenCode) { rtk init -g --opencode --auto-patch; if ($LASTEXITCODE -ne 0) { $failed = $true } }
+    elseif ($hasClaude) { rtk init -g --auto-patch; if ($LASTEXITCODE -ne 0) { $failed = $true } }
     if (-not $failed) { Write-Host "rtk updated." -ForegroundColor Green }
     else { Write-Warning "rtk update failed (exit code $LASTEXITCODE)." }
 }

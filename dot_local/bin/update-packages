@@ -27,6 +27,7 @@ update_caveman() {
 }
 
 # Refresh the marketplace, then update the plugin so the cached copy follows it, in every agent that is installed.
+# OpenCode is not here: its `@dietrichgebert/ponytail@latest` entry updates itself on startup and every 24 h.
 update_ponytail() {
     local rc=0
     if command_exists codex; then
@@ -38,11 +39,16 @@ update_ponytail() {
     return "$rc"
 }
 
-# Re-run RTK's own setup: refreshes RTK.md and keeps the PreToolUse hook (hooks.json for Codex, settings.json for Claude).
+# Re-run RTK's own setup: refreshes RTK.md and keeps the hook (hooks.json for Codex, settings.json for Claude, plugins/rtk.ts for OpenCode).
+# `--opencode` also does the Claude setup, so it replaces the plain Claude run.
 update_rtk() {
     local rc=0
     if command_exists codex; then rtk init -g --codex </dev/null || rc=1; fi
-    if command_exists claude; then rtk init -g --auto-patch </dev/null || rc=1; fi
+    if command_exists opencode; then
+        rtk init -g --opencode --auto-patch </dev/null || rc=1
+    elif command_exists claude; then
+        rtk init -g --auto-patch </dev/null || rc=1
+    fi
     return "$rc"
 }
 
@@ -63,10 +69,10 @@ run_harness() {
         printf '→ Skipping Ponytail: codex and claude not found\n' >&2
     fi
 
-    if command_exists rtk && { command_exists codex || command_exists claude; }; then
-        run_harness_step 'RTK for Codex and Claude' update_rtk
+    if command_exists rtk && { command_exists codex || command_exists claude || command_exists opencode; }; then
+        run_harness_step 'RTK for Codex, Claude and OpenCode' update_rtk
     else
-        printf '→ Skipping RTK: rtk, or codex and claude, not found\n' >&2
+        printf '→ Skipping RTK: rtk, or codex, claude and opencode, not found\n' >&2
     fi
 
     if command_exists ctx7; then
@@ -118,7 +124,7 @@ command_exists mise && choices+=("🧰 mise")
 command_exists npx && choices+=("🎯 skills.sh")
 command_exists npx && choices+=("🦴 caveman (opencode, codex, claude)")
 { command_exists codex || command_exists claude; } && choices+=("🐴 ponytail (codex, claude)")
-command_exists rtk && { command_exists codex || command_exists claude; } && choices+=("✂️  rtk (codex, claude)")
+command_exists rtk && { command_exists codex || command_exists claude || command_exists opencode; } && choices+=("✂️  rtk (codex, claude, opencode)")
 command_exists npx && choices+=("🧩 Impeccable")
 command_exists ctx7 && choices+=("📚 Context7 (CLI skills)")
 command_exists mise && choices+=("🗜️  headroom")
@@ -138,7 +144,7 @@ choice_for() {
         skills) echo "🎯 skills.sh" ;;
         caveman) echo "🦴 caveman (opencode, codex, claude)" ;;
         ponytail) echo "🐴 ponytail (codex, claude)" ;;
-        rtk) echo "✂️  rtk (codex, claude)" ;;
+        rtk) echo "✂️  rtk (codex, claude, opencode)" ;;
         impeccable) echo "🧩 Impeccable" ;;
         context7|ctx7) echo "📚 Context7 (CLI skills)" ;;
         headroom) echo "🗜️  headroom" ;;
@@ -218,7 +224,7 @@ while IFS= read -r choice <&3; do
         "🎯 skills.sh") run "skills.sh skills" npx --yes skills update -g -y ;;
         "🦴 caveman (opencode, codex, claude)") run "Caveman for OpenCode, Codex and Claude" update_caveman ;;
         "🐴 ponytail (codex, claude)") run "Ponytail for Codex and Claude" update_ponytail ;;
-        "✂️  rtk (codex, claude)") run "RTK for Codex and Claude" update_rtk ;;
+        "✂️  rtk (codex, claude, opencode)") run "RTK for Codex, Claude and OpenCode" update_rtk ;;
         "🧩 Impeccable") run "Impeccable" npx impeccable update -y --providers=codex,cursor,opencode,pi --scope=global ;;
         "📚 Context7 (CLI skills)") run "Context7 CLI skills" ctx7 setup --cli --opencode --claude --codex --yes ;;
         # Keep Headroom's dependency exclusions in the mise tool configuration.
