@@ -1,6 +1,6 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /* The repo holds only what we set. Codex Desktop owns the rest of config.toml and rewrites it: node_repl (nix store paths of
-       the installed app), per-machine trusted [projects.*], [hooks.*], [shell_environment_policy.*]. Those tables are kept
+       the installed app), the local openai-* marketplaces (paths of this machine), per-machine trusted [projects.*], [hooks.*], [shell_environment_policy.*]. Those tables are kept
        from the file already on disk and appended, so apply never wipes them. */ -}}
 # Model Codex uses by default for tasks.
 model = "gpt-6.2-sol"
@@ -57,14 +57,6 @@ diffAdded = "#00a240"
 diffRemoved = "#e02e2a"
 skill = "#b06dff"
 
-[marketplaces.openai-bundled]
-source_type = "local"
-source = "/home/mikel/.codex/.tmp/bundled-marketplaces/openai-bundled"
-
-[marketplaces.openai-primary-runtime]
-source_type = "local"
-source = "/home/mikel/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
-
 [marketplaces.ponytail]
 last_updated = "2026-08-09T16:14:21Z"
 last_revision = "2ed6c52c9d7e5e56942508591085fd45dea277d3"
@@ -91,7 +83,7 @@ sandbox = "elevated"
 generate_memories = true
 use_memories = true
 
-{{ range regexFindAll `(?m)^\[(?:mcp_servers\.node_repl|projects\.|hooks\.|shell_environment_policy\.)[^\n]*\n(?:[^\[\n][^\n]*(?:\n|\z))*` .chezmoi.stdin -1 -}}
+{{ range regexFindAll `(?m)^\[(?:mcp_servers\.node_repl|marketplaces\.openai-|projects\.|hooks\.|shell_environment_policy\.)[^\n]*\n(?:[^\[\n][^\n]*(?:\n|\z))*` .chezmoi.stdin -1 -}}
 {{ . | trim }}
 
 {{ end -}}
