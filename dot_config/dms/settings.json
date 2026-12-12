@@ -512,10 +512,6 @@
           "enabled": false
         },
         {
-          "id": "orbitBluetooth",
-          "enabled": true
-        },
-        {
           "id": "controlCenterButton",
           "enabled": true,
           "showMicPercent": true,
@@ -665,10 +661,6 @@
         {
           "id": "vpn",
           "enabled": false
-        },
-        {
-          "id": "orbitBluetooth",
-          "enabled": true
         },
         {
           "id": "controlCenterButton",
@@ -944,8 +936,9 @@
   "acProfileName": "2",
   "batteryProfileName": "0",
   "batteryChargeLimit": 80,
-  "batteryNotifyChargeLimit": true,
+  "batteryNotifyChargeLimit": false,
   "batteryChargeLimitNotificationType": 1,
   "batteryNotifyLow": true,
-  "batteryLowNotificationType": 1
+  "batteryLowNotificationType": 1,
+  "cornerRadius": 9
 }
