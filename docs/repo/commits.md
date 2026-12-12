@@ -20,7 +20,7 @@ This repo uses [Conventional Commits](https://www.conventionalcommits.org/) for 
 | `fix` | Correcting a broken config, script, or symlink |
 | `refactor` | Restructuring without changing behavior (e.g. renaming, moving files) |
 | `chore` | Maintenance: updating package lists, submodule bumps, chezmoi housekeeping |
-| `docs` | Changes to files in `docs/`, `CLAUDE.md`, or `README.md` |
+| `docs` | Changes to files in `docs/`, `AGENTS.md`, or `README.md` |
 | `style` | Formatting-only changes (whitespace, indentation) |
 | `revert` | Reverting a previous commit |
 

@@ -165,7 +165,6 @@ flake.lock
 result
 other_config/**
 docs/**
-CLAUDE.md
 AGENTS.md
 INSTALL.md
 LICENSE
