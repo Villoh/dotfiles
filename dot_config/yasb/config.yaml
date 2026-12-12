@@ -322,6 +322,28 @@ widgets:
           show_recent: true
           max_recent: 5
           show_description: true
+        bookmarks:
+          enabled: true
+        calculator:
+          enabled: true
+        clipboard_history:
+          enabled: true
+        emoji:
+          enabled: true
+        file_search:
+          enabled: true
+        kill_process:
+          enabled: true
+        settings:
+          enabled: true
+        system_commands:
+          enabled: true
+        unit_converter:
+          enabled: true
+        web_search:
+          enabled: true
+        window_switcher:
+          enabled: true
       popup:
         width: 720
         height: 480

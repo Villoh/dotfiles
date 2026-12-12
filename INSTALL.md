@@ -275,7 +275,7 @@ tools; where the OSes use different apps, a module covers both:
 | `git` | git, gitui, gh-dash | on |
 | `editors` | zed, micro, yazi | on |
 | `package_managers` | the bun, uv and pnpm configs | on |
-| `desktop` | Windows: the tiling desktop (komorebi, whkd, masir, YASB, AltSnap, Flow Launcher) and Nilesoft; Linux: DMS, matugen | on |
+| `desktop` | Windows: the tiling desktop (komorebi, whkd, masir, YASB, AltSnap) and Nilesoft; Linux: DMS, matugen | on |
 | `ai_agents` | `.claude`, `.codex`, `.grok`, `.omp`, `.pi`, `.pi-lens`, `.agents`, `.config/caveman`, `.config/opencode` | off |
 | `tui_apps` | cava, ytm-player, holded-tt (the work time tracker), nchat and concord (Linux) | off |
 | `desktop_apps` | file managers (Strata on Linux, RustyFiles on Windows), chat apps (ZapFast, the Yapfast and Serein themes), media apps (FreeTube on Linux, Meiro on Windows), vice (Linux) | off |

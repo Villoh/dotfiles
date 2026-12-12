@@ -139,7 +139,7 @@ installs and the `uv` calls mise makes for `pypi:` tools.
 
 ## Desktop shell
 
-The tiling desktop in use now (komorebi, whkd, masir, YASB, AltSnap, Flow Launcher) is documented in
+The tiling desktop in use now (komorebi, whkd, masir, YASB, AltSnap) is documented in
 [`tiling.md`](tiling.md). The rest of this section describes Aether and AetherWM, which it replaces and which are
 still in the repo until they are cleaned up.
 

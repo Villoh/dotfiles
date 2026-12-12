@@ -1,7 +1,7 @@
-# Tiling desktop on Windows (komorebi, whkd, masir, YASB, AltSnap, Flow Launcher)
+# Tiling desktop on Windows (komorebi, whkd, masir, YASB, AltSnap)
 
 Windows is tiled by komorebi, with whkd for the keys, masir for focus-follows-mouse, YASB as the bar, AltSnap for
-dragging windows with the Windows key and Flow Launcher as the launcher. It replaces AetherWM (Hyprland-like
+dragging windows with the Windows key. YASB's Quick Launch is the launcher. It replaces AetherWM (Hyprland-like
 manager of Aether); the Aether files are still in the repo until they are cleaned up (see `windows.md`).
 
 ## What is installed and where
@@ -13,7 +13,6 @@ manager of Aether); the Aether files are still in the repo until they are cleane
 | masir | winget `LGUG2Z.masir` | none | started by `komorebic start --masir` |
 | YASB | winget `AmN.yasb` | `dot_config/yasb/config.yaml`, `styles.css` | `startup.json` (folder entry `YASB`) |
 | AltSnap | winget `AltSnap.AltSnap` | `AppData/Roaming/AltSnap/AltSnap.ini` (module `desktop`) | `startup.json` (registry entry, `-hide`) |
-| Flow Launcher | winget `Flow-Launcher.Flow-Launcher` | `AppData/Roaming/FlowLauncher/` (module `desktop`) | `startup.json` (registry entry `Flow.Launcher`) |
 
 All of them are one module, `desktop` (with Nilesoft; on in `full` and `minimal`): its configs and its `startup.json` entries
 (`"module": "desktop"`) are deployed only while it is on. All of them are in `packages/windows/winget/packages.json`
@@ -83,11 +82,14 @@ the CSS on save, but not always when the file is a symlink edited through its ta
 `C:/Users/mikel/Pictures/Wallpapers`: the widget does not expand `%USERPROFILE%`, so the path names the user.
 The GitHub token is in `%LOCALAPPDATA%\yasb\github_token`, outside the repo.
 
-## Flow Launcher
+## Quick Launch
 
-`Settings.json` (theme `Vercel Geist`, `Alt+Space`) and `Themes/Vercel Geist.xaml` are tracked; plugins, cache and
-history are ignored. The start-with-Windows value is registered from `startup.json` under the name Flow itself
-uses (`Flow.Launcher`), so there is no duplicate.
+YASB's `quick_launch` widget opens with `Alt+Space`. Apps show without a prefix; `=` calculator, `?` web search,
+`>` system commands, `@` Windows settings, `!` kill process, `:` emoji, `/` files, `cb` clipboard history, `~` units,
+`win` window switcher.
+
+Flow Launcher is no longer installed or started. Its `Settings.json` and `Vercel Geist` theme stay tracked in
+`AppData/Roaming/FlowLauncher/` in case it comes back.
 
 ## Themes (Vercel Dark)
 
@@ -108,4 +110,4 @@ Yapfast stores an imported copy of its theme: delete the old `shell` in Appearan
 - **Workspaces on the wrong monitor, or duplicated:** delete `komorebi.state.json` in `%LOCALAPPDATA%\Temp` and
   restart komorebi.
 - **A window floats when it should tile:** see Rules above.
-- **Alt+Space:** Flow Launcher owns it; rustyfiles logs that its own quick search hotkey is taken.
+- **Alt+Space:** YASB owns it; rustyfiles logs that its own quick search hotkey is taken.

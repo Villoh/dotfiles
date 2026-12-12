@@ -45,7 +45,6 @@
 | ---------- | ------ | -------- |
 | Window Manager | [komorebi](https://github.com/LGUG2Z/komorebi) · [whkd](https://github.com/LGUG2Z/whkd) · [masir](https://github.com/LGUG2Z/masir) | [⚙️](dot_config/komorebi/) · [⚙️](dot_config/whkdrc) |
 | Bar | [YASB](https://github.com/amnweb/yasb) | [⚙️](dot_config/yasb/) |
-| Launcher | [Flow Launcher](https://www.flowlauncher.com/) | [⚙️](AppData/Roaming/FlowLauncher/) |
 | Window Dragging | [AltSnap](https://github.com/RamonUnch/AltSnap) | [⚙️](AppData/Roaming/AltSnap/) |
 | Shell | PowerShell 7 | [⚙️](Documents/PowerShell/) |
 | Prompt | [Starship](https://starship.rs/) · [Oh My Posh](https://ohmyposh.dev/) | [⚙️](dot_config/starship.toml) · [⚙️](dot_config/ohmyposh/) |
@@ -117,7 +116,7 @@ curl -fsSL https://raw.githubusercontent.com/Villoh/dotfiles/main/install-gui.sh
 
 ## Credits
 
-The Windows desktop is [komorebi](https://github.com/LGUG2Z/komorebi) with [YASB](https://github.com/amnweb/yasb), [AltSnap](https://github.com/RamonUnch/AltSnap) and [Flow Launcher](https://www.flowlauncher.com/): simple, pretty and far more stable on Windows than a Quickshell shell.
+The Windows desktop is [komorebi](https://github.com/LGUG2Z/komorebi) with [YASB](https://github.com/amnweb/yasb) and [AltSnap](https://github.com/RamonUnch/AltSnap): simple, pretty and far more stable on Windows than a Quickshell shell.
 
 The PowerShell profile comes from [Villoh/powershell-profile](https://github.com/Villoh/powershell-profile), a fork of
 [ChrisTitusTech/powershell-profile](https://github.com/ChrisTitusTech/powershell-profile).

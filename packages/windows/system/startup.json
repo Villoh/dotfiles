@@ -1,11 +1,6 @@
 {
   "registry": [
     {
-      "name": "Flow.Launcher",
-      "module": "desktop",
-      "path": "%LOCALAPPDATA%\\FlowLauncher\\Flow.Launcher.exe"
-    },
-    {
       "name": "AltSnap",
       "module": "desktop",
       "path": "%APPDATA%\\AltSnap\\AltSnap.exe",
