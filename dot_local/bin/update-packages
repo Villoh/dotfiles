@@ -15,15 +15,26 @@ run_harness_step() {
     fi
 }
 
+# Refresh the git marketplace, then reinstall the plugin so the cached copy follows it.
+update_ponytail_codex() {
+    codex plugin marketplace upgrade ponytail && codex plugin add ponytail@ponytail
+}
+
 run_harness() {
     local harness_failed=0
 
     if command_exists npx; then
         run_harness_step 'skills.sh skills' npx --yes skills update -g -y
-        run_harness_step 'Caveman for OpenCode' npx -y github:JuliusBrussee/caveman -- --only opencode --force --non-interactive
+        run_harness_step 'Caveman for OpenCode and Codex' npx -y github:JuliusBrussee/caveman -- --only opencode --only codex --hook-node node --force --non-interactive
         run_harness_step 'Impeccable' npx impeccable update -y --providers=codex,cursor,opencode,pi --scope=global
     else
         printf '→ Skipping skills.sh, Caveman and Impeccable: npx not found\n' >&2
+    fi
+
+    if command_exists codex; then
+        run_harness_step 'Ponytail for Codex' update_ponytail_codex
+    else
+        printf '→ Skipping Ponytail: codex not found\n' >&2
     fi
 
     if command_exists ctx7; then
@@ -53,7 +64,7 @@ case "${1:-}" in
 Usage: update-packages [--all | manager...]
        update-packages --harness
 
-Managers: system flatpak brew mise skills caveman
+Managers: system flatpak brew mise skills caveman ponytail
           impeccable context7 headroom serena
 Use --manager or manager; no arguments opens interactive menu.
 EOF
@@ -73,7 +84,8 @@ command_exists flatpak && choices+=("📱 flatpak")
 command_exists brew && choices+=("🍺 brew")
 command_exists mise && choices+=("🧰 mise")
 command_exists npx && choices+=("🎯 skills.sh")
-command_exists npx && choices+=("🦴 caveman (opencode)")
+command_exists npx && choices+=("🦴 caveman (opencode, codex)")
+command_exists codex && choices+=("🐴 ponytail (codex)")
 command_exists npx && choices+=("🧩 Impeccable")
 command_exists ctx7 && choices+=("📚 Context7 (CLI skills)")
 command_exists mise && choices+=("🗜️  headroom")
@@ -91,7 +103,8 @@ choice_for() {
         brew) echo "🍺 brew" ;;
         mise) echo "🧰 mise" ;;
         skills) echo "🎯 skills.sh" ;;
-        caveman) echo "🦴 caveman (opencode)" ;;
+        caveman) echo "🦴 caveman (opencode, codex)" ;;
+        ponytail) echo "🐴 ponytail (codex)" ;;
         impeccable) echo "🧩 Impeccable" ;;
         context7) echo "📚 Context7 (CLI skills)" ;;
         headroom) echo "🗜️  headroom" ;;
@@ -169,7 +182,8 @@ while IFS= read -r choice <&3; do
             ;;
         "🧰 mise") run "mise tools" mise upgrade ;;
         "🎯 skills.sh") run "skills.sh skills" npx --yes skills update -g -y ;;
-        "🦴 caveman (opencode)") run "Caveman for OpenCode" npx -y github:JuliusBrussee/caveman -- --only opencode --force --non-interactive ;;
+        "🦴 caveman (opencode, codex)") run "Caveman for OpenCode and Codex" npx -y github:JuliusBrussee/caveman -- --only opencode --only codex --hook-node node --force --non-interactive ;;
+        "🐴 ponytail (codex)") run "Ponytail for Codex" update_ponytail_codex ;;
         "🧩 Impeccable") run "Impeccable" npx impeccable update -y --providers=codex,cursor,opencode,pi --scope=global ;;
         "📚 Context7 (CLI skills)") run "Context7 CLI skills" ctx7 setup --cli --opencode --claude --codex --yes ;;
         # Keep Headroom's dependency exclusions in the mise tool configuration.
