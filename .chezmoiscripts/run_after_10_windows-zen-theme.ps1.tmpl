@@ -1,0 +1,37 @@
+{{ if eq .chezmoi.os "windows" -}}
+# Links the Zen theme (other_config/zen) into Zen's default profile, whose folder name is random.
+# run_after_, not run_onchange_: on a new machine the profile only exists after Zen's first start.
+$ini = "$env:APPDATA\zen\profiles.ini"
+if (-not (Test-Path $ini)) { return }
+
+# The [Install...] section names the profile Zen opens: Default=Profiles/<name>
+$relative = Select-String -Path $ini -Pattern '^Default=(Profiles/.+)$' |
+    Select-Object -First 1 | ForEach-Object { $_.Matches[0].Groups[1].Value }
+if (-not $relative) { return }
+$zenProfile = Join-Path "$env:APPDATA\zen" $relative.Replace('/', '\')
+$chrome     = Join-Path $zenProfile 'chrome'
+New-Item -ItemType Directory -Force $chrome | Out-Null
+
+foreach ($name in 'colours.css', 'userChrome.css') {
+    $source = ("{{ .chezmoi.sourceDir }}/other_config/zen/$name").Replace('/', '\')
+    $link   = Join-Path $chrome $name
+    $item   = Get-Item $link -Force -ErrorAction SilentlyContinue
+    if ($item.LinkType -eq 'SymbolicLink' -and $item.Target -eq $source) { continue }
+    if ($item) { Move-Item $link "$link.bak" -Force }
+    # mklink, not New-Item: Windows PowerShell 5.1 asks for admin even with Developer Mode on
+    cmd /c mklink "$link" "$source" | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        if ($item) { Move-Item "$link.bak" $link }
+        Write-Host "[zen-theme] [FAIL] could not link $name" -ForegroundColor Red
+        continue
+    }
+    Write-Host "[zen-theme] [OK] $name" -ForegroundColor Green
+}
+
+# Zen ignores userChrome.css without this preference
+$userJs = Join-Path $zenProfile 'user.js'
+$pref   = 'toolkit.legacyUserProfileCustomizations.stylesheets'
+if (-not (Select-String -Path $userJs -SimpleMatch $pref -Quiet -ErrorAction SilentlyContinue)) {
+    Add-Content $userJs "user_pref(`"$pref`", true);"
+}
+{{ end -}}

@@ -1,0 +1,26 @@
+/* Zen colours (static Vercel Geist). */
+:root, #main-window {
+  --zen-primary-color: #52a8ff !important;
+  --zen-colors-primary: #0f2a4a !important;
+  --zen-colors-primary-foreground: #cfe5ff !important;
+  --zen-colors-secondary: #1f1f1f !important;
+  --zen-colors-tertiary: #171717 !important;
+  --zen-colors-border: #2e2e2e !important;
+  --zen-colors-border-contrast: #454545 !important;
+  --zen-colors-hover-bg: #1f1f1f !important;
+  --zen-colors-input-bg: #111111 !important;
+  --zen-main-browser-background: #0a0a0a !important;
+  --zen-main-browser-background-toolbar: #0a0a0a !important;
+  --zen-themed-toolbar-bg-transparent: #0a0a0a !important;
+  --zen-dialog-background: #111111 !important;
+  --zen-urlbar-background: #171717 !important;
+  --toolbar-bgcolor: #0a0a0a !important;
+  --toolbar-color: #ededed !important;
+  --toolbar-field-background-color: #171717 !important;
+  --toolbar-field-color: #ededed !important;
+  --tab-selected-bgcolor: #1f1f1f !important;
+  --tab-selected-textcolor: #ededed !important;
+  --arrowpanel-background: #111111 !important;
+  --arrowpanel-color: #ededed !important;
+  --focus-outline-color: #52a8ff !important;
+}
