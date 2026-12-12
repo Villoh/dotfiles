@@ -30,30 +30,53 @@ function Invoke-Context7Upgrade {
 
 function Invoke-CavemanUpgrade {
     if (-not (Get-Command npx -ErrorAction SilentlyContinue)) { Write-Warning "npx not found; skipping caveman."; return }
-    Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating Caveman for OpenCode and Codex..." -ForegroundColor Cyan
-    # --hook-node node: the Codex hook follows the node on PATH instead of an absolute install-time path.
+    Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating Caveman for OpenCode, Codex and Claude..." -ForegroundColor Cyan
+    $failed = $false
+    # OpenCode and Codex go through the installer; --hook-node node makes the Codex hook follow the node on PATH.
     npx -y github:JuliusBrussee/caveman -- --only opencode --only codex --hook-node node --force --non-interactive
-    if ($LASTEXITCODE -eq 0) { Write-Host "Caveman updated." -ForegroundColor Green }
+    if ($LASTEXITCODE -ne 0) { $failed = $true }
+    # Claude Code takes caveman as a plugin.
+    if (Get-Command claude -ErrorAction SilentlyContinue) {
+        claude plugin marketplace update caveman
+        if ($LASTEXITCODE -eq 0) { claude plugin update caveman@caveman }
+        if ($LASTEXITCODE -ne 0) { $failed = $true }
+    }
+    if (-not $failed) { Write-Host "Caveman updated." -ForegroundColor Green }
     else { Write-Warning "Caveman update failed (exit code $LASTEXITCODE)." }
 }
 
 function Invoke-PonytailUpgrade {
-    if (-not (Get-Command codex -ErrorAction SilentlyContinue)) { Write-Warning "codex not found; skipping ponytail."; return }
-    Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating Ponytail for Codex..." -ForegroundColor Cyan
-    # Refresh the git marketplace, then reinstall the plugin so the cached copy follows it.
-    codex plugin marketplace upgrade ponytail
-    if ($LASTEXITCODE -eq 0) { codex plugin add ponytail@ponytail }
-    if ($LASTEXITCODE -eq 0) { Write-Host "ponytail updated." -ForegroundColor Green }
+    $hasCodex = [bool](Get-Command codex -ErrorAction SilentlyContinue)
+    $hasClaude = [bool](Get-Command claude -ErrorAction SilentlyContinue)
+    if (-not ($hasCodex -or $hasClaude)) { Write-Warning "codex and claude not found; skipping ponytail."; return }
+    Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating Ponytail for Codex and Claude..." -ForegroundColor Cyan
+    $failed = $false
+    # Refresh the marketplace, then update the plugin so the cached copy follows it.
+    if ($hasCodex) {
+        codex plugin marketplace upgrade ponytail
+        if ($LASTEXITCODE -eq 0) { codex plugin add ponytail@ponytail }
+        if ($LASTEXITCODE -ne 0) { $failed = $true }
+    }
+    if ($hasClaude) {
+        claude plugin marketplace update ponytail
+        if ($LASTEXITCODE -eq 0) { claude plugin update ponytail@ponytail }
+        if ($LASTEXITCODE -ne 0) { $failed = $true }
+    }
+    if (-not $failed) { Write-Host "ponytail updated." -ForegroundColor Green }
     else { Write-Warning "ponytail update failed (exit code $LASTEXITCODE)." }
 }
 
 function Invoke-RtkUpgrade {
     if (-not (Get-Command rtk -ErrorAction SilentlyContinue)) { Write-Warning "rtk not found."; return }
-    if (-not (Get-Command codex -ErrorAction SilentlyContinue)) { Write-Warning "codex not found; skipping rtk."; return }
-    Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating RTK for Codex..." -ForegroundColor Cyan
-    # Refreshes RTK.md and keeps the PreToolUse hook in hooks.json.
-    rtk init -g --codex
-    if ($LASTEXITCODE -eq 0) { Write-Host "rtk updated." -ForegroundColor Green }
+    $hasCodex = [bool](Get-Command codex -ErrorAction SilentlyContinue)
+    $hasClaude = [bool](Get-Command claude -ErrorAction SilentlyContinue)
+    if (-not ($hasCodex -or $hasClaude)) { Write-Warning "codex and claude not found; skipping rtk."; return }
+    Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating RTK for Codex and Claude..." -ForegroundColor Cyan
+    $failed = $false
+    # Refreshes RTK.md and keeps the PreToolUse hook (hooks.json for Codex, settings.json for Claude).
+    if ($hasCodex) { rtk init -g --codex; if ($LASTEXITCODE -ne 0) { $failed = $true } }
+    if ($hasClaude) { rtk init -g --auto-patch; if ($LASTEXITCODE -ne 0) { $failed = $true } }
+    if (-not $failed) { Write-Host "rtk updated." -ForegroundColor Green }
     else { Write-Warning "rtk update failed (exit code $LASTEXITCODE)." }
 }
 
