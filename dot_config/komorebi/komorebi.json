@@ -65,6 +65,11 @@
       "kind": "Exe",
       "id": "SnippingTool.exe",
       "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "vodka.exe",
+      "matching_strategy": "Equals"
     }
   ],
   "display_index_preferences": {

@@ -26,6 +26,7 @@ bars:
       always_on_top: true
       windows_app_bar: true
       auto_hide: false
+      hide_on_fullscreen: true
     dimensions:
       width: "100%"
       height: 36
