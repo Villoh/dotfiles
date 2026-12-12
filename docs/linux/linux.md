@@ -52,7 +52,6 @@ All scripts use `$(chezmoi source-path)` instead of hardcoded paths.
 | `bwp` | Bitwarden Plus CLI helpers with shell-independent runtime session |
 | `web-search` | Search DDG, Google, Brave, Wikipedia, GitHub, Stack Overflow, or Arch Wiki with `w3m` |
 | `docker-service` | Start, stop, or inspect Docker systemd service |
-| `extract-claude-config` | Export Claude config docs to `other_config/claude/` |
 | `cleanup` | System cleanup (cache, logs, orphan packages) |
 | `prune` | Gum-interactive cache cleanup for mise/go/dotnet/docker |
 | `update-packages` | Interactive updater for user-level tools; do not use it to replace NixOS updates |
