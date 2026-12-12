@@ -23,8 +23,6 @@ if (-not (Get-Command mise -ErrorAction SilentlyContinue)) {
     return
 }
 
-mise trust --all
-if ($LASTEXITCODE) { throw "mise trust failed: exit code $LASTEXITCODE" }
 mise install
 if ($LASTEXITCODE) { throw "mise install failed: exit code $LASTEXITCODE" }
 Write-Host "[windows-mise-install] done" -ForegroundColor Cyan
