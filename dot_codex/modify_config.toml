@@ -1,7 +1,25 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /* The repo holds only what we set. Codex Desktop owns the rest of config.toml and rewrites it: node_repl (nix store paths of
-       the installed app), [desktop*] (app preferences), the local openai-* marketplaces (paths of this machine), per-machine trusted [projects.*], [hooks.*], [shell_environment_policy.*]. Those tables are kept
+       the installed app), [tui] (screen reader detection flag), the local openai-* marketplaces (paths of this machine), per-machine trusted [projects.*], [hooks.*], [shell_environment_policy.*]. Those tables are kept
        from the file already on disk and appended, so apply never wipes them. */ -}}
+{{- /* [desktop] is merged key by key: the keys set below win, any other key or [desktop.*] table the app wrote is kept from disk. */ -}}
+{{- /* notify is a top-level key (Codex Desktop writes the path of its computer-use runtime): kept from disk, before any table. */ -}}
+{{- $notify := regexFind `(?m)^notify = [^\n]*` (regexFind `\A(?:[^\[\n][^\n]*(?:\n|\z)|\n)*` .chezmoi.stdin) -}}
+{{- $ownKeys := list "followUpQueueMode" "appearanceTheme" "usePointerCursors" "show-context-window-usage" "conversationDetailMode" "ambient-suggestions-enabled" -}}
+{{- $ownTables := list "[desktop.appearanceDarkChromeTheme]" "[desktop.appearanceDarkChromeTheme.fonts]" "[desktop.appearanceDarkChromeTheme.semanticColors]" -}}
+{{- $extraKeys := "" -}}
+{{- range (regexFind `(?m)^\[desktop\]\n(?:[^\[\n][^\n]*(?:\n|\z))*` .chezmoi.stdin | splitList "\n") -}}
+{{-   $k := regexFind `^[^ =#\[]+` . -}}
+{{-   if and $k (not (has $k $ownKeys)) -}}
+{{-     $extraKeys = printf "%s%s\n" $extraKeys . -}}
+{{-   end -}}
+{{- end -}}
+{{- $extraTables := "" -}}
+{{- range regexFindAll `(?m)^\[desktop\.[^\n]*\n(?:[^\[\n][^\n]*(?:\n|\z))*` .chezmoi.stdin -1 -}}
+{{-   if not (has (regexFind `^[^\n]*` .) $ownTables) -}}
+{{-     $extraTables = printf "%s%s\n\n" $extraTables (trim .) -}}
+{{-   end -}}
+{{- end -}}
 # Model Codex uses by default for tasks.
 model = "gpt-6.2-sol"
 # Reasoning effort: higher values trade speed for depth of analysis.
@@ -21,15 +39,51 @@ model_reasoning_summary = "concise"
 # # Use CLIProxyAPI as the default provider.
 # model_provider = "cliproxyapi"
 
-notify = [ "C:\\Users\\mikel\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\7f75cff94511d5f8\\bin\\node_modules\\@oai\\sky\\bin\\windows\\codex-computer-use.exe", "turn-ended" ]
+{{ if $notify }}{{ $notify }}
+
+{{ end -}}
 [model_providers.cliproxyapi]
 name = "CLIProxyAPI (Tunnel Agent)"
 base_url = "http://127.0.0.1:8317/v1"
 wire_api = "responses"
 
-[tui]
-screen_reader_detection_done = true
+# Codex Desktop app preferences. Only the settings below are pinned from the repo;
+# every other key the app writes under [desktop] is kept as it is on disk.
+[desktop]
+# How follow-up prompts behave while a turn is running: "queue" waits for the turn to finish (app default: "steer").
+followUpQueueMode = "queue"
+# App colour mode: "dark", "light" or "system" (app default: "system").
+appearanceTheme = "dark"
+# Use the pointer (hand) cursor on interactive controls (app default: false).
+usePointerCursors = true
+# Show the context window usage in the composer (app default: false).
+show-context-window-usage = true
+# How much detail of a turn is shown; STEPS_PROSE instead of the app default STEPS_COMMANDS.
+conversationDetailMode = "STEPS_PROSE"
+# Home-page ambient suggestions (app default: true).
+ambient-suggestions-enabled = false
+{{ $extraKeys }}
+# Dark chrome theme: Vercel Geist, to match the rest of the setup. Needs the Geist and Geist Mono fonts installed.
+# accent = highlight colour, ink = text, surface = backgrounds, contrast = 0-100, opaqueWindows = no transparency.
+[desktop.appearanceDarkChromeTheme]
+accent = "#0169cc"
+contrast = 50
+ink = "#fcfcfc"
+opaqueWindows = true
+surface = "#111111"
 
+# Fonts used by the app: code blocks and UI text.
+[desktop.appearanceDarkChromeTheme.fonts]
+code = '"Geist Mono", ui-monospace, "SFMono-Regular"'
+ui = "Geist, Inter"
+
+# Colours for diffs (added / removed lines) and for skills.
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#00a240"
+diffRemoved = "#e02e2a"
+skill = "#b06dff"
+
+{{ $extraTables -}}
 [marketplaces.ponytail]
 last_updated = "2026-08-09T16:14:21Z"
 last_revision = "2ed6c52c9d7e5e56942508591085fd45dea277d3"
@@ -56,7 +110,7 @@ sandbox = "elevated"
 generate_memories = true
 use_memories = true
 
-{{ range regexFindAll `(?m)^\[(?:mcp_servers\.node_repl|desktop|marketplaces\.openai-|projects\.|hooks\.|shell_environment_policy\.)[^\n]*\n(?:[^\[\n][^\n]*(?:\n|\z))*` .chezmoi.stdin -1 -}}
+{{ range regexFindAll `(?m)^\[(?:mcp_servers\.node_repl|tui|marketplaces\.openai-|projects\.|hooks\.|shell_environment_policy\.)[^\n]*\n(?:[^\[\n][^\n]*(?:\n|\z))*` .chezmoi.stdin -1 -}}
 {{ . | trim }}
 
 {{ end -}}
