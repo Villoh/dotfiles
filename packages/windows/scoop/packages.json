@@ -558,6 +558,11 @@
             "Source": "main"
         },
         {
+            "Name": "rustcord",
+            "Version": "0.4.48",
+            "Source": "rustcord"
+        },
+        {
             "Name": "rustup",
             "Updated": "2026-09-03T09:35:31.1624864+02:00",
             "Info": "",
@@ -758,6 +763,11 @@
             "Source": "https://github.com/Villoh/scoop-bucket",
             "Updated": "2026-11-28T16:00:00+01:00",
             "Manifests": 4
+        },
+        {
+            "Name": "rustcord",
+            "Source": "https://github.com/VRonGitHub/RustCord",
+            "Manifests": 1
         },
         {
             "Name": "rustyfiles",
