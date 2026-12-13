@@ -14,6 +14,7 @@
     { "name": "WordCraft", "tool": "github:storytold/wordcraft", "exe": "wordcraft.exe" },
     { "name": "FilmCraft", "tool": "github:storytold/filmcraft", "exe": "filmcraft.exe" },
     { "name": "SoundCraft", "tool": "github:storytold/soundcraft", "exe": "soundcraft.exe" },
-    { "name": "G-Helper", "path": "%LOCALAPPDATA%\\Microsoft\\WinGet\\Packages\\seerge.g-helper_Microsoft.Winget.Source_8wekyb3d8bbwe\\ghelper.exe" }
+    { "name": "G-Helper", "path": "%LOCALAPPDATA%\\Microsoft\\WinGet\\Packages\\seerge.g-helper_Microsoft.Winget.Source_8wekyb3d8bbwe\\ghelper.exe" },
+    { "name": "Restart PC into NixOS", "path": "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\pwsh.exe", "args": "-NoProfile -File \"%USERPROFILE%\\.config\\boot-linux\\boot-linux.ps1\"" }
   ]
 }

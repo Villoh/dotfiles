@@ -46,6 +46,7 @@ AppData/Local/yapfast-theme/**{{ end }}
 .config/yasb/yasb.log
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/aether-theme/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/desktop/**{{ end }}
+{{ if ne .chezmoi.os "windows" }}.config/boot-linux/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}AppData/Local/caelestia/**{{ end }}
 {{ if $multiplexersOff }}.config/herdr/**
 .config/herdr-auto-title/**
