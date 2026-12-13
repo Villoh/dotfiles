@@ -14,6 +14,8 @@ name = "terminal"
 [terminal]
 # Matches -c "#{pane_current_path}" on every split, window, and session
 new_cwd = "follow"
+{{ if eq .chezmoi.os "windows" }}# Herdr skips the Store pwsh alias when auto-detecting, so name it
+default_shell = "pwsh"{{ end }}
 
 [keys]
 prefix = "ctrl+space"
