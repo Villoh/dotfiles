@@ -58,7 +58,7 @@ version = "8.11.1"
 backend = "npm:@kaitranntt/ccs"
 
 [[tools."npm:@playwright/cli"]]
-version = "0.1.25"
+version = "0.1.26"
 backend = "npm:@playwright/cli"
 
 [[tools."npm:agent-skill-manager"]]
@@ -131,7 +131,7 @@ backend = "pypi:trafilatura"
 uvx_args = "--python 3.14"
 
 [[tools.vercel]]
-version = "68.10.0"
+version = "69.0.0"
 backend = "npm:vercel"
 
 [tools.vercel.options]
