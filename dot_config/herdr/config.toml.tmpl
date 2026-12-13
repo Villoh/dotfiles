@@ -9,7 +9,10 @@ name = "terminal"
 [theme.custom]
 # The active tab uses panel_bg text on an accent background. Keep this override
 # disabled unless the terminal's default foreground lacks enough contrast.
-# panel_bg = "black"
+{{ if eq .chezmoi.os "windows" }}# The terminal background. Hex, because Windows Terminal draws bold ANSI black as gray
+panel_bg = "#0a0a0a"
+# The default row highlight is ANSI bright black, too light for its gray text
+active_row_bg = "#292929"{{ else }}# panel_bg = "black"{{ end }}
 
 [terminal]
 # Matches -c "#{pane_current_path}" on every split, window, and session
