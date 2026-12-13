@@ -31,6 +31,9 @@ if ($AlacrittyProcess.Name -eq "alacritty") {
     $none = -2   # DWMWA_BORDER_COLOR (34) = DWMWA_COLOR_NONE
     $null = [Win32.Dwm]::DwmSetWindowAttribute($hwnd, 33, [ref]$round, 4)
     $null = [Win32.Dwm]::DwmSetWindowAttribute($hwnd, 34, [ref]$none, 4)
+
+    # Alacritty inherits the launcher's directory, System32 for some of them.
+    if ($PWD.Path -eq [Environment]::SystemDirectory) { Set-Location $HOME }
 }
 
 # Mise: activate project-local tool versions
