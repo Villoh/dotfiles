@@ -23,6 +23,11 @@
   },
   "floating_applications": [
     {
+      "kind": "Exe",
+      "id": "pinentry.exe",
+      "matching_strategy": "Equals"
+    },
+    {
       "kind": "Class",
       "id": "#32770",
       "matching_strategy": "Equals"
