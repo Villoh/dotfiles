@@ -13,7 +13,7 @@
   },
   "border": true,
   "border_width": 2,
-  "border_offset": -1,
+  "border_offset": 0,
   "border_style": "System",
   "border_colours": {
     "single": "#52a8ff",

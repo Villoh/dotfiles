@@ -20,6 +20,19 @@ if ($HerdrPath) {
     $env:PATH = (($HerdrPath + ($env:PATH -split ";") | Select-Object -Unique) -join ";")
 }
 
+# Alacritty without decorations is a square window and hides komorebi's rounded
+# border in the corners. Round it and drop the grey DWM outline that comes with it.
+# shortcut: one window per Alacritty process, `alacritty msg create-window` would need EnumWindows.
+$AlacrittyProcess = (Get-Process -Id $PID).Parent
+if ($AlacrittyProcess.Name -eq "alacritty") {
+    Add-Type -Namespace Win32 -Name Dwm -MemberDefinition '[DllImport("dwmapi.dll")] public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);'
+    $hwnd = $AlacrittyProcess.MainWindowHandle
+    $round = 2   # DWMWA_WINDOW_CORNER_PREFERENCE (33) = DWMWCP_ROUND
+    $none = -2   # DWMWA_BORDER_COLOR (34) = DWMWA_COLOR_NONE
+    $null = [Win32.Dwm]::DwmSetWindowAttribute($hwnd, 33, [ref]$round, 4)
+    $null = [Win32.Dwm]::DwmSetWindowAttribute($hwnd, 34, [ref]$none, 4)
+}
+
 # Mise: activate project-local tool versions
 if (Get-Command mise -ErrorAction SilentlyContinue) {
     (& mise activate pwsh) | Out-String | Invoke-Expression
