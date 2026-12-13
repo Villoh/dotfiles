@@ -7,6 +7,8 @@ function Get-OvpnOptions([string[]]$Arguments) {
     $positional = @()
     $import = @{}
     $provider = $null
+    # Help wins over whatever else was typed.
+    if ($Arguments -match '^(-h|--help)$') { $Arguments = @('help') }
     for ($i = 0; $i -lt $Arguments.Count; $i++) {
         switch -Regex ($Arguments[$i]) {
             # "break": otherwise the option also matches '^-' below.
@@ -22,14 +24,24 @@ function Get-OvpnOptions([string[]]$Arguments) {
             '^--(countries|servers)$' { $import[$_.Substring(2)] = @($Arguments[++$i].ToLower() -split '[,\s]+' -ne ''); break }
             '^--(protocol|per-country)$' { $import[$_.Substring(2)] = $Arguments[++$i]; break }
             '^--yes$' { $import['yes'] = $true; break }
-            '^(-h|--help)$' { $positional += 'help'; break }
             '^-' { throw "Unknown option: $($Arguments[$i])" }
             default { $positional += $Arguments[$i] }
         }
     }
     $command, $server, $protocol, $extra = $positional
     if (-not $command) { $command = 'help' }
-    if ($command -notin 'help', 'start', 'stop', 'status', 'list', 'import', 'login', 'logout') { throw "Unknown command: $command" }
+    if ($command -notin 'help', 'start', 'stop', 'status', 'list', 'import', 'login', 'logout', 'delete') { throw "Unknown command: $command" }
+    $profileName = $null
+    if ($command -eq 'delete') {
+        # The name becomes a path: no separators, wildcards or "..".
+        if ("$server" -notmatch '^[a-z0-9]+-[a-z0-9._-]+-(udp|tcp)$' -or $server.Contains('..')) { throw 'Give a profile name, as ovpn list prints it.' }
+        $profileName, $server = $server.ToLower(), $null
+    }
+    # A full profile name, as list prints it.
+    if ($command -eq 'start' -and "$server" -match '^([a-z0-9]+)-(.+)-(udp|tcp)$') {
+        if ($protocol -or $provider) { throw "$server already has its protocol and provider." }
+        $provider, $server, $protocol = $Matches[1..3]
+    }
     # start <server> <protocol> <provider>; login and logout take the provider alone.
     $positionalProvider = $null
     if ($command -in 'login', 'logout') { $positionalProvider, $server = $server, $null }
@@ -66,6 +78,7 @@ function Get-OvpnOptions([string[]]$Arguments) {
         PerCountry = $perCountry
         Yes        = [bool]$import.yes
         Command  = $command.ToLower()
+        Profile  = $profileName
         Provider = $provider.ToLower()
         Server   = "$server".ToLower()
         Protocol = $protocol.ToLower()
@@ -171,7 +184,7 @@ function Select-OvpnServer([int]$Limit, [string]$Provider) {
     $name = Select-OvpnItem 'Country' ($countries.name | Sort-Object)
     $id = ($countries | Where-Object name -EQ $name).id
     $query = "filters%5Bcountry_id%5D=$id&filters%5Bservers_technologies%5D%5Bidentifier%5D=openvpn_$protocol&limit=$Limit"
-    $servers = @(Invoke-RestMethod "$api/servers/recommendations?$query" -TimeoutSec 10 |
+    $servers = @((Invoke-RestMethod "$api/servers/recommendations?$query" -TimeoutSec 10) |
         Sort-Object load |
         ForEach-Object {
             [pscustomobject]@{ Load = $_.load; City = $_.locations[0].country.city.name; Host = $_.hostname -replace '\.nordvpn\.com$' }
@@ -242,8 +255,18 @@ function Start-OvpnVpn($Options) {
     $name = [IO.Path]::GetFileNameWithoutExtension($config)
     $null = Stop-OvpnActive
     if ($Options.Backend -eq 'gui') {
-        & $paths.Gui --command rescan
-        & $paths.Gui --command connect $name
+        # With the GUI closed, "--command" calls race each other and the connect gets lost.
+        if (Get-Process openvpn-gui -ErrorAction SilentlyContinue) {
+            Start-Process $paths.Gui -ArgumentList '--command', 'rescan' -Wait
+            & $paths.Gui --command connect $name
+        } else {
+            & $paths.Gui --connect $name
+        }
+        foreach ($try in 1..20) {
+            if ((Get-OvpnActive).Name -contains $name) { break }
+            Start-Sleep -Milliseconds 500
+        }
+        if ((Get-OvpnActive).Name -notcontains $name) { throw "OpenVPN GUI did not start $name; check its tray icon." }
         Write-Host "Connecting $name in OpenVPN GUI; check it with: ovpn status"
         return
     }
@@ -275,7 +298,7 @@ function Import-OvpnProfiles($Options) {
         $names = @($Options.Servers)
         foreach ($country in $countries) {
             $query = "filters%5Bcountry_id%5D=$($country.id)&filters%5Bservers_technologies%5D%5Bidentifier%5D=openvpn_$protocol&limit=$($Options.PerCountry)"
-            $found = @(Invoke-RestMethod "$api/servers/recommendations?$query" -TimeoutSec 10 |
+            $found = @((Invoke-RestMethod "$api/servers/recommendations?$query" -TimeoutSec 10) |
                 ForEach-Object { $_.hostname -replace '\.nordvpn\.com$' } |
                 # The API response is not trusted: the name ends up in a URL and a file name.
                 Where-Object { $_ -match '^[a-z]{2}(-[a-z]+)?\d+$' })
@@ -290,13 +313,24 @@ function Import-OvpnProfiles($Options) {
     $config = (Get-OvpnPaths).Config
     $imported = 0; $existing = 0; $failed = 0
     foreach ($item in $plan) {
-        if (Test-Path (Join-Path $config "nordvpn-$($item.Server)-$($item.Protocol).ovpn")) { $existing++; continue }
-        try { $null = Get-OvpnConfig $item.Server $item.Protocol; $imported++ }
+        $name = "nordvpn-$($item.Server)-$($item.Protocol)"
+        if (Test-Path (Join-Path $config "$name.ovpn")) { "$name (already there)"; $existing++; continue }
+        try { $null = Get-OvpnConfig $item.Server $item.Protocol; "$name (new)"; $imported++ }
         catch { Write-Warning $_.Exception.Message; $failed++ }
     }
     $gui = (Get-OvpnPaths).Gui
     if ($imported -and (Test-Path $gui)) { & $gui --command rescan }
     "Imported: $imported, already existed: $existing, failed: $failed."
+}
+
+function Remove-OvpnProfile([string]$Name) {
+    $file = Join-Path (Get-OvpnPaths).Config "$Name.ovpn"
+    if (-not (Test-Path -LiteralPath $file)) { throw "Profile not found: $Name" }
+    if ((Get-OvpnActive).Name -contains $Name) { throw "$Name is connected; run ovpn stop first." }
+    Remove-Item -LiteralPath $file
+    $gui = (Get-OvpnPaths).Gui
+    if (Get-Process openvpn-gui -ErrorAction SilentlyContinue) { & $gui --command rescan }
+    "Deleted: $Name"
 }
 
 function ovpn {
@@ -305,6 +339,7 @@ function ovpn {
         switch ($options.Command) {
             'start' { Start-OvpnVpn $options }
             'import' { Import-OvpnProfiles $options }
+            'delete' { Remove-OvpnProfile $options.Profile }
             'login' { Save-OvpnLogin $options.Provider }
             'logout' { Remove-OvpnLogin $options.Provider }
             'stop' { if (-not (Stop-OvpnActive)) { Write-Host 'VPN disconnected.' } }
@@ -331,6 +366,7 @@ Usage: ovpn start [server [udp|tcp [provider]]] [--limit N] [--backend gui|direc
        ovpn list
        ovpn import [--countries es,de|all] [--servers es114,de920] [--protocol udp|tcp|both]
                    [--per-country N] [--yes]
+       ovpn delete <profile>              (a name from ovpn list)
        ovpn login | logout [provider]     (or --provider NAME; default nordvpn)
 
 Other providers: copy their profile to ~\OpenVPN\config as <provider>-<server>-<udp|tcp>.ovpn,

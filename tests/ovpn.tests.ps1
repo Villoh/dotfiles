@@ -56,5 +56,40 @@ $profileText = "client`nauth-user-pass`nverb 3`n"
 $withFile = Set-OvpnAuthLine $profileText 'C:\Users\a$1\OpenVPN\credentials'
 Assert-Equal $withFile "client`nauth-user-pass `"C:/Users/a`$1/OpenVPN/credentials`"`nverb 3`n"
 Assert-Equal (Set-OvpnAuthLine $withFile '') $profileText
+foreach ($form in @('import', '--help'), @('import', '--countries', 'es', '-h'), @('start', '--help')) {
+    Assert-Equal (Get-OvpnOptions $form).Command 'help'
+}
+
+Assert-Equal (Get-OvpnOptions @('delete', 'nordvpn-es260-udp')).Profile 'nordvpn-es260-udp'
+Assert-Rejected @('delete')
+Assert-Rejected @('delete', '..\credentials')
+Assert-Rejected @('delete', 'nordvpn-..\x-udp')
+Assert-Rejected @('delete', 'nordvpn-*-udp')
+
+# start takes the names that list prints.
+$o = Get-OvpnOptions @('start', 'nordvpn-es212-udp')
+Assert-Equal "$($o.Provider)|$($o.Server)|$($o.Protocol)" 'nordvpn|es212|udp'
+$o = Get-OvpnOptions @('start', 'vpnd-new-york-tcp')
+Assert-Equal "$($o.Provider)|$($o.Server)|$($o.Protocol)" 'vpnd|new-york|tcp'
+Assert-Rejected @('start', 'nordvpn-es212-udp', 'tcp')
+Assert-Rejected @('start', 'nordvpn-es212-udp', '--provider', 'vpnd')
+Assert-Rejected @('start', 'nordvpn-..\evil-udp')
+
+# Invoke-RestMethod hands a JSON array over as one object; the picker needs one row per server.
+function Invoke-RestMethod($Uri) {
+    if ($Uri -match '/countries$') { $data = @([pscustomobject]@{ id = 1; code = 'ES'; name = 'Spain' }) }
+    else {
+        $data = @(2, 1 | ForEach-Object {
+            [pscustomobject]@{ hostname = "es$_.nordvpn.com"; load = $_; locations = @(@{ country = @{ city = @{ name = 'Madrid' } } }) }
+        })
+    }
+    Write-Output -NoEnumerate $data
+}
+function Get-OvpnProfiles { }
+function Select-OvpnItem($Prompt, $Items) {
+    if ($Prompt -eq 'Server') { Assert-Equal @($Items).Count 2 }
+    @($Items)[0]
+}
+Assert-Equal (Select-OvpnServer 20 'nordvpn').Server 'es1'
 
 'ovpn: ok'
