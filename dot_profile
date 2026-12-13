@@ -12,6 +12,9 @@ export PATH="$HOME/.local/bin/git:$PATH"
 export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
 export GPG_TTY=$(tty)
 
+# bwp: minutes without using bw before the session is dropped (default 15).
+export BWP_AUTOLOCK_MIN=480
+
 # Keep pnpm for projects; global CLI tools are managed by mise.
 export PNPM_HOME="$HOME/.local/share/pnpm"
 
