@@ -61,6 +61,9 @@ if (Test-Path "$pkgDir\system\startup.json") {
         $expanded = if ($entry.tool) {
             $dir = if (Get-Command mise -ErrorAction SilentlyContinue) { @(& mise where $entry.tool 2>$null)[0] }
             if ($dir -and (Test-Path $dir)) {
+                # `latest` survives upgrades; mise has none for prereleases, and a pin to an older version must win.
+                $latest = Join-Path (Split-Path $dir) 'latest'
+                if ((Get-Item $latest -ErrorAction SilentlyContinue).Target -eq $dir) { $dir = $latest }
                 Get-ChildItem $dir -Recurse -Filter $entry.exe -File -ErrorAction SilentlyContinue |
                     Select-Object -First 1 -ExpandProperty FullName
             }

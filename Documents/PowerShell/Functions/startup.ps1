@@ -175,6 +175,11 @@ function _Set-StartupEntryState {
             if ($Enable) {
                 $expanded = if ($Entry.Raw.tool) {
                     $dir = (& mise where $Entry.Raw.tool 2>$null | Select-Object -First 1)
+                    # `latest` survives upgrades; mise has none for prereleases, and a pin to an older version must win.
+                    if ($dir) {
+                        $latest = Join-Path (Split-Path $dir) 'latest'
+                        if ((Get-Item $latest -ErrorAction SilentlyContinue).Target -eq $dir) { $dir = $latest }
+                    }
                     if ($dir) { Get-ChildItem $dir -Recurse -Filter $Entry.Raw.exe -File -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName }
                 } else { [System.Environment]::ExpandEnvironmentVariables($Entry.Raw.path) }
                 if (-not $expanded -or -not (Test-Path $expanded)) { Write-Warning "$($Entry.Name): exe not found at $expanded"; return }

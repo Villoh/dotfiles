@@ -86,6 +86,9 @@ if (Test-Path $file) {
                 LogSkip "$($entry.name) ($($entry.tool) not installed)"
                 continue
             }
+            # `latest` survives upgrades; mise has none for prereleases, and a pin to an older version must win.
+            $latest = Join-Path (Split-Path $dir) 'latest'
+            if ((Get-Item $latest -ErrorAction SilentlyContinue).Target -eq $dir) { $dir = $latest }
 
             $exe = Get-ChildItem $dir -Recurse -Filter $entry.exe -File -ErrorAction SilentlyContinue |
                 Select-Object -First 1 -ExpandProperty FullName
