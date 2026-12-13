@@ -27,7 +27,7 @@ function Get-OvpnOptions([string[]]$Arguments) {
     }
     $command, $server, $protocol, $extra = $positional
     if (-not $command) { $command = 'help' }
-    if ($command -notin 'help', 'start', 'stop', 'status', 'list', 'import') { throw "Unknown command: $command" }
+    if ($command -notin 'help', 'start', 'stop', 'status', 'list', 'import', 'login', 'logout') { throw "Unknown command: $command" }
     if ($extra -or ($server -and $command -ne 'start')) { throw "Too many arguments for $command." }
     if ($backend -notin 'gui', 'direct') { throw "Invalid backend: $backend (use gui or direct)." }
     if (-not $protocol) { $protocol = 'tcp' }
@@ -68,20 +68,62 @@ function Get-OvpnPaths {
         Config = Join-Path $HOME 'OpenVPN\config'
         Log    = Join-Path $HOME 'OpenVPN\log'
         State  = Join-Path $env:LOCALAPPDATA 'ovpn\direct.json'
+        # Plain text: OpenVPN has to read it. Outside the repository, readable by this user only.
+        Auth   = Join-Path $HOME 'OpenVPN\credentials'
     }
+}
+
+# Points the profile to the credentials file, or back to asking when there is none.
+function Set-OvpnAuthLine([string]$Content, [string]$File) {
+    $line = if ($File) { "auth-user-pass `"$($File -replace '\\', '/')`"" } else { 'auth-user-pass' }
+    [regex]::Replace($Content, '(?m)^auth-user-pass[^\r\n]*', { $line })
+}
+
+function Update-OvpnAuth([string]$Config) {
+    $auth = (Get-OvpnPaths).Auth
+    $content = Get-Content -LiteralPath $Config -Raw
+    $updated = Set-OvpnAuthLine $content $(if (Test-Path $auth) { $auth })
+    if ($updated -cne $content) { Set-Content -LiteralPath $Config -Value $updated -NoNewline }
+}
+
+function Get-OvpnProfiles {
+    Get-ChildItem (Join-Path (Get-OvpnPaths).Config 'nordvpn-*.ovpn') -ErrorAction SilentlyContinue
+}
+
+function Save-OvpnLogin {
+    $auth = (Get-OvpnPaths).Auth
+    $user = Read-Host 'NordVPN service username'
+    $password = Read-Host 'Service password' -AsSecureString | ConvertFrom-SecureString -AsPlainText
+    if ($user -notmatch '^[A-Za-z0-9._@+-]+$' -or -not $password) { throw 'Invalid username or password.' }
+    $null = New-Item -ItemType Directory -Force (Split-Path $auth)
+    # Restrict the file while it is still empty.
+    Set-Content -LiteralPath $auth -Value '' -NoNewline
+    $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    $null = icacls $auth /inheritance:r /grant:r "*${sid}:F"
+    if ($LASTEXITCODE) { Remove-Item -LiteralPath $auth; throw "Could not restrict $auth; nothing was saved." }
+    Set-Content -LiteralPath $auth -Value "$user`n$password`n" -NoNewline
+    Get-OvpnProfiles | ForEach-Object { Update-OvpnAuth $_.FullName }
+    "Credentials saved in plain text in $auth (only your user can read it)."
+}
+
+function Remove-OvpnLogin {
+    Remove-Item -LiteralPath (Get-OvpnPaths).Auth -ErrorAction SilentlyContinue
+    Get-OvpnProfiles | ForEach-Object { Update-OvpnAuth $_.FullName }
+    'Stored credentials removed.'
 }
 
 # Local .ovpn of a server; downloaded from NordVPN's CDN the first time.
 function Get-OvpnConfig([string]$Server, [string]$Protocol) {
     $paths = Get-OvpnPaths
     $file = Join-Path $paths.Config "nordvpn-$Server-$Protocol.ovpn"
-    if (Test-Path $file) { return $file }
+    if (Test-Path $file) { Update-OvpnAuth $file; return $file }
     $url = "https://downloads.nordcdn.com/configs/files/ovpn_$Protocol/servers/$Server.nordvpn.com.$Protocol.ovpn"
     try { $content = Invoke-RestMethod $url -TimeoutSec 20 }
     catch { throw "Could not download the profile of $Server/$Protocol : $($_.Exception.Message)" }
     if ($content -notmatch '(?m)^client\r?$') { throw "The download for $Server/$Protocol is not an OpenVPN profile." }
     $null = New-Item -ItemType Directory -Force $paths.Config
     Set-Content -LiteralPath $file -Value $content -NoNewline
+    Update-OvpnAuth $file
     $file
 }
 
@@ -181,7 +223,8 @@ function Start-OvpnVpn($Options) {
     $window = Start-Process cmd.exe -ArgumentList $command -Verb RunAs -PassThru
     $null = New-Item -ItemType Directory -Force (Split-Path $paths.State)
     @{ Pid = $window.Id; Name = $name; Event = $exitEvent } | ConvertTo-Json | Set-Content $paths.State
-    Write-Host "Enter the NordVPN service credentials in the OpenVPN window ($name)."
+    if (Test-Path $paths.Auth) { Write-Host "Connecting $name in its OpenVPN window." }
+    else { Write-Host "Enter the NordVPN service credentials in the OpenVPN window ($name)." }
 }
 
 # Downloads profiles without connecting, so the GUI tray menu lists them.
@@ -232,6 +275,8 @@ function ovpn {
         switch ($options.Command) {
             'start' { Start-OvpnVpn $options }
             'import' { Import-OvpnProfiles $options }
+            'login' { Save-OvpnLogin }
+            'logout' { Remove-OvpnLogin }
             'stop' { if (-not (Stop-OvpnActive)) { Write-Host 'VPN disconnected.' } }
             'status' {
                 $active = @(Get-OvpnActive)
@@ -245,7 +290,7 @@ function ovpn {
             }
             'list' {
                 $active = @(Get-OvpnActive).Name
-                Get-ChildItem (Join-Path (Get-OvpnPaths).Config 'nordvpn-*.ovpn') -ErrorAction SilentlyContinue |
+                Get-OvpnProfiles |
                     ForEach-Object { "$($_.BaseName)`t$(if ($_.BaseName -in $active) { 'active' } else { 'imported' })" }
             }
             default {
@@ -256,11 +301,13 @@ Usage: ovpn start [server [udp|tcp]] [--limit N] [--backend gui|direct]
        ovpn list
        ovpn import [--countries es,de|all] [--servers es114,de920] [--protocol udp|tcp|both]
                    [--per-country N] [--yes]
+       ovpn login | logout
 
 import only downloads profiles (the least loaded server per country; default protocol udp).
 Without a server, start opens the protocol, country, city and server picker.
---backend (or OVPN_BACKEND): gui (default) connects through OpenVPN GUI, which stores the
-credentials; direct runs openvpn.exe in an elevated window that asks for them every time.
+--backend (or OVPN_BACKEND): gui (default) connects through OpenVPN GUI; direct runs
+openvpn.exe in an elevated window. Both ask for the service credentials unless login stored
+them (plain text, both backends, every profile); logout removes them.
 No kill switch.
 '@
             }

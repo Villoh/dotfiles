@@ -39,5 +39,11 @@ Assert-Rejected @('import', '--countries', 'esp')
 Assert-Rejected @('import', '--servers', '..\evil')
 Assert-Rejected @('import', '--countries', 'es', '--protocol', 'sctp')
 Assert-Rejected @('start', '--countries', 'es')
+Assert-Equal (Get-OvpnOptions @('login')).Command 'login'
+Assert-Equal (Get-OvpnOptions @('logout')).Command 'logout'
+$profileText = "client`nauth-user-pass`nverb 3`n"
+$withFile = Set-OvpnAuthLine $profileText 'C:\Users\a$1\OpenVPN\credentials'
+Assert-Equal $withFile "client`nauth-user-pass `"C:/Users/a`$1/OpenVPN/credentials`"`nverb 3`n"
+Assert-Equal (Set-OvpnAuthLine $withFile '') $profileText
 
 'ovpn: ok'

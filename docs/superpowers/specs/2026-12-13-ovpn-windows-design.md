@@ -47,9 +47,12 @@ Picked: both, selected with `--backend gui|direct` (or `$env:OVPN_BACKEND`). Def
 `ovpn import` (added after the first version) downloads profiles without connecting, with the
 options of the Linux command.
 
+`ovpn login` / `logout` (added later) keep the service credentials in plain text in
+`~\OpenVPN\credentials`, restricted to the user, for both backends.
+
 ## Out of scope
 
-`vpnd`, `login`, `creds`, `servers`, `--auth`, kill switch.
+`vpnd`, `creds`, `servers`, `--auth`, kill switch.
 
 ## Check
 
