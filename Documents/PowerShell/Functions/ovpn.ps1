@@ -251,6 +251,7 @@ function Start-OvpnVpn($Options) {
         $picked = Select-OvpnServer $Options.Limit $Options.Provider
         $Options.Server, $Options.Protocol, $Options.Provider = $picked.Server, $picked.Protocol, $picked.Provider
     }
+    if ((Get-Service -Name 'WireGuardTunnel$nordwg' -ErrorAction SilentlyContinue).Status -eq 'Running') { throw 'nordwg is connected; run: nordwg stop' }
     $config = Get-OvpnConfig $Options.Server $Options.Protocol $Options.Provider
     $name = [IO.Path]::GetFileNameWithoutExtension($config)
     $null = Stop-OvpnActive
