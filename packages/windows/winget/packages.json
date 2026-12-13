@@ -191,6 +191,15 @@
           "PackageIdentifier": "Microsoft.WindowsTerminal"
         },
         {
+          "PackageIdentifier": "Alacritty.Alacritty"
+        },
+        {
+          "PackageIdentifier": "Warp.Warp"
+        },
+        {
+          "PackageIdentifier": "Rufus.Rufus"
+        },
+        {
           "PackageIdentifier": "Microsoft.WSL"
         },
         {

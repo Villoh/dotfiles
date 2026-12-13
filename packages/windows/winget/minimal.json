@@ -5,6 +5,7 @@
       "Packages": [
         { "PackageIdentifier": "Microsoft.PowerShell" },
         { "PackageIdentifier": "Microsoft.WindowsTerminal" },
+        { "PackageIdentifier": "Alacritty.Alacritty" },
         { "PackageIdentifier": "AltSnap.AltSnap" },
         { "PackageIdentifier": "LGUG2Z.komorebi" },
         { "PackageIdentifier": "LGUG2Z.whkd" },
