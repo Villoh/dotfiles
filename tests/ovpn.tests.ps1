@@ -26,7 +26,18 @@ Assert-Rejected @('start', 'es1&calc')
 Assert-Rejected @('start', 'es1', 'sctp')
 Assert-Rejected @('start', '--limit', '0')
 Assert-Rejected @('start', '--backend', 'nm')
-Assert-Rejected @('start', 'es1', 'udp', 'vpnd')
+$o = Get-OvpnOptions @('start', 'Madrid', 'udp', 'vpnd')
+Assert-Equal "$($o.Server)|$($o.Protocol)|$($o.Provider)" 'madrid|udp|vpnd'
+foreach ($form in @('login', 'vpnd'), @('login', '--provider', 'vpnd'), @('logout', 'vpnd')) {
+    Assert-Equal (Get-OvpnOptions $form).Provider 'vpnd'
+}
+Assert-Equal (Get-OvpnOptions @('login')).Provider 'nordvpn'
+Assert-Rejected @('start', 'es1', 'udp', 'my-vpn')
+Assert-Rejected @('start', '..\evil', 'udp', 'vpnd')
+Assert-Rejected @('start', 'a&calc', 'udp', 'vpnd')
+Assert-Rejected @('login', '..\evil')
+Assert-Rejected @('login', 'vpnd', '--provider', 'other')
+Assert-Rejected @('stop', '--provider', 'vpnd')
 Assert-Rejected @('stop', 'es1')
 Assert-Rejected @('bogus')
 # PowerShell turns an unquoted es,de into an array argument.

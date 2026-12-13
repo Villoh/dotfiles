@@ -50,9 +50,13 @@ options of the Linux command.
 `ovpn login` / `logout` (added later) keep the service credentials in plain text in
 `~\OpenVPN\credentials`, restricted to the user, for both backends.
 
+Other providers (added later): the user copies `<provider>-<server>-<udp|tcp>.ovpn` into
+`~\OpenVPN\config`; `start`, `login` and `logout` take the provider (default `nordvpn`), with one
+credentials file each.
+
 ## Out of scope
 
-`vpnd`, `creds`, `servers`, `--auth`, kill switch.
+`creds`, `servers`, `--auth`, kill switch.
 
 ## Check
 

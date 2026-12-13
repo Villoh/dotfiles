@@ -62,7 +62,7 @@ $source = ("{{ .chezmoi.sourceDir }}").Replace('/', '\')
 | `Documents/PowerShell/PrettyPowerShell/PrettyPowerShell.ps1` | `Profile.ps1` of [Villoh/powershell-profile](https://github.com/Villoh/powershell-profile) v1.1.5, copied into the repo. It starts Starship, zoxide, Terminal-Icons and fastfetch with the configs in `~/.config`. Do not run its `Setup.ps1` (installs with winget, duplicates scoop). To update, copy the new `Profile.ps1` over it |
 | `Documents/PowerShell/Modules/` | Terminal-Icons, PowerToys Configure modules |
 | `Documents/PowerShell/Functions/bitwarden.ps1` | Bitwarden CLI helpers (sensitive) |
-| `Documents/PowerShell/Functions/ovpn.ps1` | `ovpn start\|stop\|status\|list\|import\|login\|logout` for NordVPN; `--backend gui` (OpenVPN GUI, default) or `direct` (elevated `openvpn.exe`). Check: `pwsh -NoProfile -File tests/ovpn.tests.ps1` |
+| `Documents/PowerShell/Functions/ovpn.ps1` | `ovpn start\|stop\|status\|list\|import\|login\|logout` for NordVPN and other providers (`~\OpenVPN\config\<provider>-<server>-<udp\|tcp>.ovpn`); `--backend gui` (OpenVPN GUI, default) or `direct` (elevated `openvpn.exe`). Check: `pwsh -NoProfile -File tests/ovpn.tests.ps1` |
 | `Documents/PowerShell/Functions/secrets.ps1` | Manual secret refresh with `fzf`, backed by `packages/windows/system/secrets.json` |
 | `Documents/PowerShell/Functions/backup.ps1` | `backup-herdr` saves Windows inventory to `packages/windows/herdr-plugins.json` without commit refs; `backup` includes it |
 | `Documents/PowerShell/Functions/restore.ps1` | Reads Windows inventory from `packages/windows/herdr-plugins.json`; `restore -Manager herdr -All -Yes` restores all; use `-Plugin id1,id2` to select. `-Yes` accepts plugin trust prompts |
