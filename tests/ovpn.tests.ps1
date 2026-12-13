@@ -1,0 +1,43 @@
+# Self-check for the argument parsing of ovpn: pwsh -NoProfile -File tests/ovpn.tests.ps1
+$ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot '..\Documents\PowerShell\Functions\ovpn.ps1')
+
+function Assert-Equal($actual, $expected) {
+    if ("$actual" -cne "$expected") { throw "Expected '$expected', got '$actual'" }
+}
+function Assert-Rejected([string[]]$arguments) {
+    try { $null = Get-OvpnOptions $arguments } catch { return }
+    throw "Accepted: $arguments"
+}
+
+$env:OVPN_BACKEND = $null
+$o = Get-OvpnOptions @('start')
+Assert-Equal "$($o.Command)|$($o.Server)|$($o.Protocol)|$($o.Limit)|$($o.Backend)" 'start||tcp|20|gui'
+$o = Get-OvpnOptions @('start', 'ES169', 'UDP', '--backend', 'direct', '--limit', '5')
+Assert-Equal "$($o.Server)|$($o.Protocol)|$($o.Limit)|$($o.Backend)" 'es169|udp|5|direct'
+Assert-Equal (Get-OvpnOptions @('start', 'ch-fr12')).Server 'ch-fr12'
+$env:OVPN_BACKEND = 'direct'
+Assert-Equal (Get-OvpnOptions @('stop')).Backend 'direct'
+$env:OVPN_BACKEND = $null
+Assert-Equal (Get-OvpnOptions @()).Command 'help'
+
+Assert-Rejected @('start', '..\evil')
+Assert-Rejected @('start', 'es1&calc')
+Assert-Rejected @('start', 'es1', 'sctp')
+Assert-Rejected @('start', '--limit', '0')
+Assert-Rejected @('start', '--backend', 'nm')
+Assert-Rejected @('start', 'es1', 'udp', 'vpnd')
+Assert-Rejected @('stop', 'es1')
+Assert-Rejected @('bogus')
+# PowerShell turns an unquoted es,de into an array argument.
+$o = Get-OvpnOptions @('import', '--countries', @('ES', 'de'), '--per-country', '2', '--yes')
+Assert-Equal "$($o.Countries)|$($o.Protocols)|$($o.PerCountry)|$($o.Yes)" 'es de|udp|2|True'
+$o = Get-OvpnOptions @('import', '--servers', 'es114,de920', '--protocol', 'both')
+Assert-Equal "$($o.Servers)|$($o.Protocols)" 'es114 de920|udp tcp'
+Assert-Rejected @('import')
+Assert-Rejected @('import', '--countries', 'esp')
+Assert-Rejected @('import', '--servers', '..\evil')
+Assert-Rejected @('import', '--countries', 'es', '--protocol', 'sctp')
+Assert-Rejected @('start', '--countries', 'es')
+
+'ovpn: ok'
