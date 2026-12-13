@@ -64,13 +64,15 @@ All scripts use `$(chezmoi source-path)` instead of hardcoded paths.
 
 ```bash
 ovpn start                          # Interactive provider/country/city selection
-ovpn start es123 udp nordvpn        # Explicit NordVPN profile
+ovpn start es123 udp                # NordVPN is the default provider
+ovpn start madrid udp acme          # ~/.config/openvpn/acme/udp/madrid.ovpn (or --provider acme)
 ovpn stop                           # Select an active VPN
 ovpn status
 ovpn list --all                     # Active/imported profiles + every online NordVPN server (API, cached a day)
 ovpn servers --refresh              # Refresh that cached server list
 ovpn creds delete <profile> --yes   # Non-interactive delete (the DMS plugin uses it)
-ovpn login                          # Store service credentials for --auth file
+ovpn login [provider]               # Store service credentials (also --provider)
+ovpn logout [provider]              # Remove them
 ovpn creds list                     # Profiles and their usernames (never passwords)
 ovpn creds set --provider nordvpn   # Set username/password on a profile, a provider, or --all
 ovpn creds delete <profile>         # Delete profiles (and the credentials stored in them)
@@ -87,8 +89,9 @@ ikev2 status
 
 These replace `openvpn-{start,stop,status}` and `ikev2-{start,stop,status}`.
 `ovpn` keeps NordVPN profiles in `~/.config/openvpn/nordvpn/ovpn_{udp,tcp}/` and downloads
-the missing ones from NordVPN on demand (no ZIP needed). vpnd profiles are read from
-`~/.config/openvpn/vpnd/{udp,tcp}/`. The DMS plugin (`Super + Alt + V`) searches the NordVPN
+the missing ones from NordVPN on demand (no ZIP needed). Any other provider is a folder
+`~/.config/openvpn/<provider>/{udp,tcp}/` with `<server>.ovpn` files (name of letters and
+digits only; inline certificates or absolute paths). The DMS plugin (`Super + Alt + V`) searches the NordVPN
 server list and imports, connects, disconnects and deletes profiles through this script.
 
 `--backend nm|systemd` (or `OVPN_BACKEND`) selects how it connects:
@@ -107,11 +110,12 @@ server list and imports, connects, disconnects and deletes profiles through this
 
 `--auth dms|file` (or `OVPN_AUTH`) applies to the `nm` backend:
 
-- `dms` (default): `nmcli --ask connection up`. Secrets NetworkManager already
+- `dms` (default without stored credentials): `nmcli --ask connection up`. Secrets NetworkManager already
   has (for example saved from the DMS dialog) are used silently; missing ones
   are asked in the terminal. Where DMS keeps a saved password is not verified.
-- `file`: reads `~/.config/ovpn/credentials` (mode `600`, outside Git, created by
-  `ovpn login`, which hides the password). `ovpn` refuses any other mode, passes
+- `file` (default once `ovpn login` stored them): reads `~/.config/ovpn/credentials`, or
+  `credentials-<provider>` (mode `600`, outside Git, created by `ovpn login`, which hides the
+  password). `ovpn` refuses any other mode, passes
   the password to `nmcli` through a temporary `passwd-file` (never argv) and
   stores only the username in the profile. DMS does not use this file and may
   still prompt. Not yet verified against a real connection.
@@ -146,7 +150,8 @@ Stop terminates only `nordvpn`, leaving other tunnels and NetworkManager alone.
 Both scripts use Bash from `PATH`; neither installs dependencies. These are
 standalone clients, not NetworkManager/DMS profile managers or kill switches.
 Do not run them alongside DMS-managed VPNs; verify DNS and IPv6 when connecting.
-They have no automated tests; check them against a real connection.
+`bash tests/ovpn.tests.sh` checks `ovpn` with a fake `nmcli`; also check both against a real
+connection.
 
 ## mise tools
 

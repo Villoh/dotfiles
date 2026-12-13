@@ -3,23 +3,24 @@
 set -euo pipefail
 shopt -s nullglob
 
-readonly NORDVPN_DIR="${HOME}/.config/openvpn/nordvpn"
-readonly VPND_DIR="${HOME}/.config/openvpn/vpnd"
+readonly OPENVPN_DIR="${HOME}/.config/openvpn"
+readonly NORDVPN_DIR="$OPENVPN_DIR/nordvpn"
 readonly API="https://api.nordvpn.com/v1"
 readonly CDN="https://downloads.nordcdn.com/configs/files"
 readonly CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/ovpn"
 
 usage() {
   cat <<'HELP'
-Usage: ovpn start [server [udp|tcp [nordvpn|vpnd]]] [--limit N]
-       ovpn stop [nordvpn|vpnd|all]
-       ovpn status [nordvpn|vpnd]
+Usage: ovpn start [server [udp|tcp [provider]]] [--limit N] [--provider P]
+       ovpn stop [provider|all]
+       ovpn status [provider]
        ovpn list [--all] [--refresh]
-       ovpn login [--stdin|--check]
+       ovpn login [provider] [--stdin|--check]
+       ovpn logout [provider]
        ovpn servers [--refresh]
        ovpn creds list
-       ovpn creds set    <profile> | --provider nordvpn|vpnd | --all
-       ovpn creds delete <profile> | --provider nordvpn|vpnd | --all [--yes]
+       ovpn creds set    <profile> | --provider P | --all
+       ovpn creds delete <profile> | --provider P | --all [--yes]
        ovpn import [--countries es,de|all] [--servers es114,de920] [--protocol udp|tcp|both]
                    [--per-country N] [--yes]
 
@@ -41,19 +42,24 @@ cannot be removed with nmcli alone); ovpn start imports it again and asks for cr
 when needed.
 
 servers refreshes the cached NordVPN server list (it also happens by itself once a day).
-login --stdin reads the username and the password from two lines of stdin; --check exits 0 when
-valid credentials are stored.
+A provider is nordvpn (the default) or any folder ~/.config/openvpn/<provider>/{udp,tcp}/ with
+<server>.ovpn files (letters and digits only; inline certificates or absolute paths).
+
+login stores the service credentials of a provider (--provider P works too), logout removes
+them. login --stdin reads the username and the password from two lines of stdin; --check exits
+0 when valid credentials are stored.
 
 Options (also OVPN_BACKEND / OVPN_AUTH):
   --backend nm|systemd   nm (default): NetworkManager profiles, the same ones DMS uses.
                          systemd: runs openvpn with systemd-run (sudo, no DMS).
-  --auth dms|file        dms (default): use what NetworkManager has stored and ask in the
-                         terminal for whatever is missing. file: read
-                         ~/.config/ovpn/credentials (mode 600, created by ovpn login).
+  --auth dms|file        file (default once ovpn login stored the provider's credentials):
+                         read ~/.config/ovpn/credentials[-provider] (mode 600).
+                         dms (default otherwise): use what NetworkManager has stored and ask in
+                         the terminal for whatever is missing.
 
 Without a server, start opens the provider, protocol, country and city picker.
-Direct mode keeps the defaults: tcp and vpnd.
-Profiles are kept in ~/.config/openvpn/{nordvpn,vpnd}/ and imported into
+With a server, the defaults are tcp and nordvpn.
+Profiles are kept in ~/.config/openvpn/<provider>/ and imported into
 NetworkManager as <provider>-<server>-<protocol> the first time.
 systemd backend: credentials in /etc/openvpn/<provider>/auth (root-only, mode 600);
 logs with journalctl -u openvpn-vpn-<provider>.service
@@ -66,7 +72,22 @@ die() {
   exit 1
 }
 need() { command -v "$1" >/dev/null || die "Missing command $1; install it through NixOS."; }
-provider_ok() { [[ $1 == nordvpn || $1 == vpnd ]]; }
+# No hyphen: NetworkManager profiles are <provider>-<server>-<protocol>.
+provider_ok() { [[ $1 =~ ^[a-z0-9]+$ ]]; }
+# Providers that brought their own profiles.
+provider_dirs() {
+  local dir name
+  for dir in "$OPENVPN_DIR"/*/; do
+    name=${dir%/}
+    name=${name##*/}
+    if [[ $name != nordvpn ]] && provider_ok "$name" && [[ -d ${dir}udp || -d ${dir}tcp ]]; then
+      printf '%s\n' "$name"
+    fi
+  done
+}
+providers() { { printf 'nordvpn\nvpnd\n'; provider_dirs; } | sort -u; }
+# NetworkManager profile names of ours, as an extended regex.
+ours_re() { printf '^(%s)-.+-(udp|tcp)$' "${1:-$(providers | paste -sd '|')}"; }
 unit() { printf 'openvpn-vpn-%s.service' "$1"; }
 running() {
   local state
@@ -78,7 +99,11 @@ running() {
   esac
 }
 
-CRED_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/ovpn/credentials"
+cred_file() {
+  local suffix=''
+  [[ $1 == nordvpn ]] || suffix="-$1"
+  printf '%s/ovpn/credentials%s\n' "${XDG_CONFIG_HOME:-$HOME/.config}" "$suffix"
+}
 PASSFILE=''
 trap '[[ -z $PASSFILE ]] || rm -f -- "$PASSFILE"' EXIT
 
@@ -131,7 +156,7 @@ nordvpn_servers() {
 # Active NetworkManager VPN profiles created by this script (prefix = provider).
 nm_ours() {
   nmcli -t -f NAME,TYPE connection show --active |
-    awk -F: -v re="^${1:-(nordvpn|vpnd)}-" '$2 == "vpn" && $1 ~ re {print $1}'
+    awk -F: -v re="$(ours_re "${1:-}")" '$2 == "vpn" && $1 ~ re {print $1}'
 }
 
 nm_user_of() {
@@ -182,23 +207,28 @@ nm_fail() {
 }
 
 nm_start() {
-  local provider=$1 server=$2 protocol=$3 config=$4 name user='' pass='' item
+  local provider=$1 server=$2 protocol=$3 config=$4 name user='' pass='' item file mode=$auth_mode
   name="$provider-$server-$protocol"
-  if [[ $auth_mode == file ]]; then
-    [[ -f $CRED_FILE && $(stat -c %a "$CRED_FILE") == 600 ]] ||
-      die "Missing $CRED_FILE with mode 600; create it with: ovpn login"
-    user=$(sed -n 's/^username=//p' "$CRED_FILE" | head -n 1)
-    pass=$(sed -n 's/^password=//p' "$CRED_FILE" | head -n 1)
+  file=$(cred_file "$provider")
+  # Stored credentials are used unless --auth says otherwise.
+  if [[ -z $mode ]]; then
+    if [[ -f $file ]]; then mode=file; else mode=dms; fi
+  fi
+  if [[ $mode == file ]]; then
+    [[ -f $file && $(stat -c %a "$file") == 600 ]] ||
+      die "Missing $file with mode 600; create it with: ovpn login $provider"
+    user=$(sed -n 's/^username=//p' "$file" | head -n 1)
+    pass=$(sed -n 's/^password=//p' "$file" | head -n 1)
     [[ $user =~ ^[A-Za-z0-9._@+-]+$ && -n $pass ]] ||
-      die "Incomplete credentials in $CRED_FILE; run ovpn login again"
+      die "Incomplete credentials in $file; run ovpn login $provider again"
   fi
   nm_import "$name" "$config" || die "Could not import profile $name into NetworkManager."
-  [[ $auth_mode == file ]] || nm_ensure_user "$provider" "$name"
+  [[ $mode == file ]] || nm_ensure_user "$provider" "$name"
   # Only one of our VPNs at a time.
   while IFS= read -r item; do
     [[ $item == "$name" ]] || nmcli connection down id "$item" >/dev/null
   done < <(nm_ours)
-  if [[ $auth_mode == file ]]; then
+  if [[ $mode == file ]]; then
     nmcli connection modify id "$name" +vpn.data "username=$user"
     PASSFILE=$(mktemp)
     printf 'vpn.secrets.password:%s\n' "$pass" >"$PASSFILE"
@@ -214,7 +244,7 @@ nm_start() {
 }
 
 nm_stop() {
-  local provider=${1:-} re='(nordvpn|vpnd)' item
+  local provider=${1:-} re='' item
   local -a active
   [[ -z $provider || $provider == all ]] || re=$provider
   mapfile -t active < <(nm_ours "$re")
@@ -237,9 +267,8 @@ nm_stop() {
 }
 
 nm_status() {
-  local re='(nordvpn|vpnd)'
+  local re=${1:-}
   local -a active
-  if (($# == 1)); then re=$1; fi
   mapfile -t active < <(nm_ours "$re")
   ((${#active[@]})) || {
     printf 'VPN disconnected (NetworkManager).\n'
@@ -248,32 +277,65 @@ nm_status() {
   printf '%s: active\n' "${active[@]}"
 }
 
+# Provider of login and logout: a positional name or --provider; sets $provider and $mode_flag.
+provider_args() {
+  provider='' mode_flag=''
+  while (($#)); do
+    case $1 in
+    --stdin | --check) mode_flag=$1 ;;
+    --provider)
+      (($# >= 2)) && [[ -z $provider ]] || die '--provider needs one name.'
+      provider=$2
+      shift
+      ;;
+    -*) die "Unknown option: $1" ;;
+    *)
+      [[ -z $provider ]] || die 'Give the provider only once.'
+      provider=$1
+      ;;
+    esac
+    shift
+  done
+  provider=${provider:-nordvpn}
+  provider_ok "$provider" || die "Invalid provider: $provider"
+}
+
+logout() {
+  local provider mode_flag
+  provider_args "$@"
+  [[ -z $mode_flag ]] || die "Unknown option: $mode_flag"
+  rm -f -- "$(cred_file "$provider")"
+  printf 'Stored %s credentials removed.\n' "$provider"
+}
+
 # login: ask in the terminal; --stdin reads username and password (two lines) for the DMS plugin;
 # --check only tells whether valid credentials are stored.
 login() {
-  local user pass
-  if [[ ${1:-} == --check ]]; then
-    [[ -f $CRED_FILE && $(stat -c %a "$CRED_FILE") == 600 ]] &&
-      grep -q '^username=.' "$CRED_FILE" && grep -q '^password=.' "$CRED_FILE"
+  local user pass file provider mode_flag
+  provider_args "$@"
+  file=$(cred_file "$provider")
+  if [[ $mode_flag == --check ]]; then
+    [[ -f $file && $(stat -c %a "$file") == 600 ]] &&
+      grep -q '^username=.' "$file" && grep -q '^password=.' "$file"
     return
   fi
-  if [[ ${1:-} == --stdin ]]; then
+  if [[ $mode_flag == --stdin ]]; then
     IFS= read -r user || :
     IFS= read -r pass || :
   else
     [[ -t 0 ]] || die 'ovpn login needs a terminal.'
-    read -r -p 'NordVPN service username: ' user
+    read -r -p "$provider service username: " user
     read -r -s -p 'Service password: ' pass
     printf '\n'
   fi
   [[ $user =~ ^[A-Za-z0-9._@+-]+$ && -n $pass && $pass != *$'\n'* ]] || die 'Invalid username or password.'
   (
     umask 077
-    mkdir -p -- "${CRED_FILE%/*}"
-    printf 'username=%s\npassword=%s\n' "$user" "$pass" >"$CRED_FILE"
+    mkdir -p -- "${file%/*}"
+    printf 'username=%s\npassword=%s\n' "$user" "$pass" >"$file"
   )
-  chmod 600 -- "$CRED_FILE"
-  printf 'Credentials saved in %s (mode 600, outside Git).\n' "$CRED_FILE"
+  chmod 600 -- "$file"
+  printf 'Credentials saved in %s (mode 600, outside Git).\n' "$file"
 }
 
 # Preload NordVPN profiles into NetworkManager so DMS lists them.
@@ -381,7 +443,7 @@ import_profiles() {
 # Our VPN profiles in NetworkManager, one per line.
 nm_profiles() {
   nmcli -t -f NAME,TYPE connection show |
-    awk -F: '$2 == "vpn" && $1 ~ /^(nordvpn|vpnd)-/ {print $1}'
+    awk -F: -v re="$(ours_re)" '$2 == "vpn" && $1 ~ re {print $1}'
 }
 
 # One line per profile: name, state (active|imported|available), country, city, load. With --all it
@@ -410,11 +472,14 @@ list_profiles() {
         [[ -n ${state[$item]:-} ]] || state[$item]=available
       done
     done < <(nordvpn_servers $refresh)
-    for proto in udp tcp; do
-      for file in "$VPND_DIR/$proto/"*.ovpn; do
-        server=${file##*/}
-        item="vpnd-${server%.ovpn}-$proto"
-        [[ -n ${state[$item]:-} ]] || state[$item]=available
+    local other
+    for other in $(provider_dirs); do
+      for proto in udp tcp; do
+        for file in "$OPENVPN_DIR/$other/$proto/"*.ovpn; do
+          server=${file##*/}
+          item="$other-${server%.ovpn}-$proto"
+          [[ -n ${state[$item]:-} ]] || state[$item]=available
+        done
       done
     done
   fi
@@ -428,12 +493,12 @@ creds_targets() {
   case ${1:-} in
   --all) nm_profiles ;;
   --provider)
-    provider_ok "${2:-}" || die 'Usage: --provider nordvpn|vpnd'
+    provider_ok "${2:-}" || die 'Usage: --provider NAME'
     nm_profiles | grep -E "^$2-" || true
     ;;
-  '') die 'Give a profile, --provider nordvpn|vpnd or --all.' ;;
+  '') die 'Give a profile, --provider NAME or --all.' ;;
   -*) die "Unknown option: $1" ;;
-  *) nm_profiles | grep -Fx -- "$1" || die "Profile not found (only nordvpn-* / vpnd-*): $1" ;;
+  *) nm_profiles | grep -Fx -- "$1" || die "Profile not found (only those of a known provider): $1" ;;
   esac
 }
 
@@ -563,18 +628,23 @@ select_nordvpn() {
 select_server() {
   local -a providers=() files=()
   local file
-  [[ ! -d $NORDVPN_DIR ]] || providers+=(nordvpn)
-  [[ ! -d $VPND_DIR ]] || providers+=(vpnd)
-  ((${#providers[@]})) || die 'No OpenVPN provider directories.'
-  provider=$(printf '%s\n' "${providers[@]}" | pick 'Provider') || die 'Selection cancelled.'
+  # A provider given with --provider skips the question.
+  if [[ -z $provider ]]; then
+    mapfile -t providers < <({ echo nordvpn; provider_dirs; } | sort -u)
+    if ((${#providers[@]} == 1)); then
+      provider=${providers[0]}
+    else
+      provider=$(printf '%s\n' "${providers[@]}" | pick 'Provider') || die 'Selection cancelled.'
+    fi
+  fi
   provider_ok "$provider" || die 'Invalid provider.'
   protocol=$(printf 'udp\ntcp\n' | pick 'Protocol') || die 'Selection cancelled.'
   [[ $protocol == udp || $protocol == tcp ]] || die 'Invalid protocol.'
   if [[ $provider == nordvpn ]]; then
     select_nordvpn
   else
-    files=("$VPND_DIR/$protocol/"*.ovpn)
-    ((${#files[@]})) || die "No vpnd/$protocol profiles."
+    files=("$OPENVPN_DIR/$provider/$protocol/"*.ovpn)
+    ((${#files[@]})) || die "No $provider/$protocol profiles."
     server=$(for file in "${files[@]}"; do
       file=${file##*/}
       printf '%s\n' "${file%.ovpn}"
@@ -583,13 +653,18 @@ select_server() {
 }
 
 start() {
-  local limit=20 server='' protocol=tcp provider=vpnd config auth service binary
+  local limit=20 server='' protocol=tcp provider='' config auth service binary
   local -a positional=()
   while (($#)); do
     case $1 in
     --limit)
       (($# >= 2)) && [[ $2 =~ ^[1-9][0-9]*$ ]] || die '--limit needs a positive integer.'
       limit=$2
+      shift 2
+      ;;
+    --provider)
+      (($# >= 2)) || die '--provider needs a name.'
+      provider=$2
       shift 2
       ;;
     -*) die "Unknown option: $1" ;;
@@ -610,7 +685,13 @@ start() {
   if ((${#positional[@]})); then
     server=${positional[0]}
     protocol=${positional[1]:-tcp}
-    provider=${positional[2]:-vpnd}
+    [[ -z $provider || -z ${positional[2]:-} ]] || die 'Give the provider only once.'
+    provider=${positional[2]:-${provider:-nordvpn}}
+    # A full profile name, as list prints it.
+    if [[ $server =~ ^([a-z0-9]+)-(.+)-(udp|tcp)$ ]]; then
+      ((${#positional[@]} == 1)) || die "$server already has its protocol and provider."
+      provider=${BASH_REMATCH[1]} server=${BASH_REMATCH[2]} protocol=${BASH_REMATCH[3]}
+    fi
   else
     select_server
   fi
@@ -619,8 +700,8 @@ start() {
   [[ $server =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ && $server != *..* ]] || die 'Invalid server.'
   case $provider in
   nordvpn) config=$(nordvpn_config "$server" "$protocol") || die "Could not get the NordVPN profile for $server/$protocol." ;;
-  vpnd)
-    config="$VPND_DIR/$protocol/$server.ovpn"
+  *)
+    config="$OPENVPN_DIR/$provider/$protocol/$server.ovpn"
     [[ -f $config ]] || die "Profile not found: $config"
     ;;
   esac
@@ -648,7 +729,7 @@ start() {
 stop() {
   local provider=${1:-} item
   local -a active=()
-  (($# <= 1)) || die 'Usage: ovpn stop [nordvpn|vpnd|all]'
+  (($# <= 1)) || die 'Usage: ovpn stop [provider|all]'
   [[ -z $provider || $provider == all ]] || provider_ok "$provider" || die 'Invalid provider.'
   if [[ $backend == nm ]]; then
     need nmcli
@@ -657,7 +738,7 @@ stop() {
   fi
   need systemctl
   if [[ -z $provider ]]; then
-    for item in nordvpn vpnd; do
+    for item in $(providers); do
       if running "$item"; then active+=("$item"); fi
     done
     ((${#active[@]})) || {
@@ -673,40 +754,41 @@ stop() {
   need sudo
   case $provider in
   all)
-    for item in nordvpn vpnd; do
+    for item in $(providers); do
       if running "$item"; then sudo systemctl stop "$(unit "$item")"; fi
     done
     ;;
-  nordvpn | vpnd) sudo systemctl stop "$(unit "$provider")" ;;
-  *) die 'Invalid provider.' ;;
+  *) sudo systemctl stop "$(unit "$provider")" ;;
   esac
 }
 
 status() {
   local provider
-  local -a providers=(nordvpn vpnd)
-  (($# <= 1)) || die 'Usage: ovpn status [nordvpn|vpnd]'
-  if (($#)); then
-    provider_ok "$1" || die 'Invalid provider.'
-    providers=("$1")
-  fi
+  local -a list
+  (($# <= 1)) || die 'Usage: ovpn status [provider]'
+  (($# == 0)) || provider_ok "$1" || die 'Invalid provider.'
   if [[ $backend == nm ]]; then
     need nmcli
-    nm_status "${providers[@]}"
+    nm_status "$@"
     return
   fi
   need systemctl
-  for provider in "${providers[@]}"; do
+  if (($#)); then list=("$1"); else mapfile -t list < <(providers); fi
+  for provider in "${list[@]}"; do
     printf '%s (process state, not tunnel state):\n' "$provider"
     systemctl show "$(unit "$provider")" --property=ActiveState,SubState,Result
   done
 }
 
 backend=${OVPN_BACKEND:-nm}
-auth_mode=${OVPN_AUTH:-dms}
+auth_mode=${OVPN_AUTH:-}
 args=()
 while (($#)); do
   case $1 in
+  -h | --help)
+    usage
+    exit
+    ;;
   --backend | --auth)
     (($# >= 2)) || die "$1 needs a value."
     if [[ $1 == --backend ]]; then backend=$2; else auth_mode=$2; fi
@@ -720,7 +802,7 @@ while (($#)); do
 done
 set -- "${args[@]+"${args[@]}"}"
 [[ $backend == nm || $backend == systemd ]] || die "Invalid backend: $backend (use nm or systemd)."
-[[ $auth_mode == dms || $auth_mode == file ]] || die "Invalid auth: $auth_mode (use dms or file)."
+[[ -z $auth_mode || $auth_mode == dms || $auth_mode == file ]] || die "Invalid auth: $auth_mode (use dms or file)."
 
 case ${1:-help} in
 help | -h | --help) usage ;;
@@ -736,7 +818,7 @@ servers)
   shift
   nordvpn_servers "$@" >/dev/null
   ;;
-start | stop | status | login | creds)
+start | stop | status | login | logout | creds)
   action=$1
   shift
   "$action" "$@"
