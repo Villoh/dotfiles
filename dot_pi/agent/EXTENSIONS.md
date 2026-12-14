@@ -11,7 +11,6 @@ This is an inventory of the packages declared in `settings.json`. Local paths re
 | `@upstash/context7-pi` | Current library documentation lookup. |
 | `ponytail` | Minimal-code workflow and reviews. |
 | `pi-fff` | Fast file and symbol discovery. |
-| `pi-lens` | Code intelligence and diagnostics. |
 | `pi-cliproxyapi-provider` | CliproxyAPI model provider. |
 | `pi-web-access` | Web search and content extraction. |
 | `pi-computer-use` | Desktop and browser UI automation. |
