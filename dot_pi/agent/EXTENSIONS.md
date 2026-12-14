@@ -13,7 +13,8 @@ This is an inventory of the packages declared in `settings.json`. Local paths re
 | `pi-fff` | Fast file and symbol discovery. |
 | `pi-cliproxyapi-provider` | CliproxyAPI model provider. |
 | `pi-web-access` | Web search and content extraction. |
-| `pi-computer-use` | Desktop and browser UI automation. |
+| `@injaneity/pi-computer-use` | Desktop and browser UI automation (Windows and macOS; Linux uses `@avifen/computer-use-linux`). |
+| `@avifen/computer-use-linux` | Desktop UI automation on Linux (Linux only). |
 | `pi-mermaid` | Mermaid diagrams. |
 | `pi-slate` | TUI: composer, sidebar and tool cards. Replaces `read`, `edit` and `write`. |
 | `@quintinshaw/pi-dynamic-workflows` | Scripted multi-agent workflows. |
