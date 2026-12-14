@@ -1,6 +1,6 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /* The repo holds only what we set. Codex Desktop owns the rest of config.toml and rewrites it: node_repl (nix store paths of
-       the installed app), [tui] (screen reader detection flag), the local openai-* marketplaces (paths of this machine), per-machine trusted [projects.*], [hooks.*], [shell_environment_policy.*]. Those tables are kept
+       the installed app), [tui] (screen reader detection flag), the local openai-* marketplaces (paths of this machine), the enabled flags of the @openai-* plugins (unified-computer-use among them), per-machine trusted [projects.*], [hooks.*], [shell_environment_policy.*]. Those tables are kept
        from the file already on disk and appended, so apply never wipes them. */ -}}
 {{- /* [desktop] is merged key by key: the keys set below win, any other key or [desktop.*] table the app wrote is kept from disk. */ -}}
 {{- /* notify is a top-level key (Codex Desktop writes the path of its computer-use runtime): kept from disk, before any table. */ -}}
@@ -93,6 +93,14 @@ source = "https://github.com/DietrichGebert/ponytail.git"
 [plugins."ponytail@ponytail"]
 enabled = true
 
+# Caveman as a Codex plugin: its skills live in the plugin cache, not in ~/.agents/skills, and caveman stays off until $caveman.
+[marketplaces.caveman]
+source_type = "git"
+source = "https://github.com/JuliusBrussee/caveman.git"
+
+[plugins."caveman@caveman"]
+enabled = true
+
 [features]
 hooks = true
 js_repl = false
@@ -103,6 +111,14 @@ default_mode_request_user_input = true
 command = "fff-mcp"
 args = []
 
+{{ if eq .chezmoi.os "linux" -}}
+# Codex Computer Use is official only on macOS and Windows; on Linux the Nix-packaged computer-use-linux MCP drives the desktop.
+# Do not also enable codex-desktop-linux's computerUseUi feature: it bundles the same backend.
+[mcp_servers.computer-use-linux]
+command = "computer-use-linux"
+args = ["mcp"]
+
+{{ end -}}
 [windows]
 sandbox = "elevated"
 
@@ -110,7 +126,7 @@ sandbox = "elevated"
 generate_memories = true
 use_memories = true
 
-{{ range regexFindAll `(?m)^\[(?:mcp_servers\.node_repl|tui|marketplaces\.openai-|projects\.|hooks\.|shell_environment_policy\.)[^\n]*\n(?:[^\[\n][^\n]*(?:\n|\z))*` .chezmoi.stdin -1 -}}
+{{ range regexFindAll `(?m)^\[(?:mcp_servers\.node_repl|tui|marketplaces\.openai-|plugins\."[^"\n]*@openai-|projects\.|hooks\.|shell_environment_policy\.)[^\n]*\n(?:[^\[\n][^\n]*(?:\n|\z))*` .chezmoi.stdin -1 -}}
 {{ . | trim }}
 
 {{ end -}}
