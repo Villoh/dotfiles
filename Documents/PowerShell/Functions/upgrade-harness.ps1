@@ -32,10 +32,16 @@ function Invoke-CavemanUpgrade {
     if (-not (Get-Command npx -ErrorAction SilentlyContinue)) { Write-Warning "npx not found; skipping caveman."; return }
     Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Updating Caveman for OpenCode, Codex and Claude..." -ForegroundColor Cyan
     $failed = $false
-    # OpenCode and Codex go through the installer; --hook-node node makes the Codex hook follow the node on PATH.
-    npx -y github:JuliusBrussee/caveman -- --only opencode --only codex --hook-node node --force --non-interactive
+    # Only OpenCode goes through the installer. For Codex it would run `skills add --skill '*'`, which puts all 22 skills in ~/.agents/skills,
+    # and the SessionStart hook it adds does nothing while defaultMode is off.
+    npx -y github:JuliusBrussee/caveman -- --only opencode --force --non-interactive
     if ($LASTEXITCODE -ne 0) { $failed = $true }
-    # Claude Code takes caveman as a plugin.
+    # Codex and Claude Code take caveman as a plugin.
+    if (Get-Command codex -ErrorAction SilentlyContinue) {
+        codex plugin marketplace upgrade caveman
+        if ($LASTEXITCODE -eq 0) { codex plugin add caveman@caveman }
+        if ($LASTEXITCODE -ne 0) { $failed = $true }
+    }
     if (Get-Command claude -ErrorAction SilentlyContinue) {
         claude plugin marketplace update caveman
         if ($LASTEXITCODE -eq 0) { claude plugin update caveman@caveman }
