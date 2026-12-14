@@ -129,7 +129,8 @@ AppData/Local/pnpm/**{{ end }}
 .omp/**
 .pi/**
 .pi-lens/**
-.config/caveman/**{{ end }}
+.config/caveman/**
+.claude.json{{ end }}
 
 # ── Claude Code — local session state, never deployed ─────────────────────────
 # The re-includes would override the ai_agents module when it is off.
