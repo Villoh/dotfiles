@@ -52,8 +52,33 @@ update_rtk() {
     return "$rc"
 }
 
+# Every plugin enabled in Claude Code's settings (restart Claude Code to apply).
+update_claude() {
+    local rc=0 p
+    claude plugin marketplace update || rc=1
+    for p in $(jq -r '.enabledPlugins | keys[]' "$HOME/.claude/settings.json"); do
+        claude plugin update "$p" || rc=1
+    done
+    return "$rc"
+}
+
+# Extensions and model catalogs only: pi itself comes from Nix and cannot self-update.
+update_pi() { pi update --extensions && pi update --models; }
+
 run_harness() {
     local harness_failed=0
+
+    if command_exists claude && command_exists jq; then
+        run_harness_step 'Claude Code plugins' update_claude
+    else
+        printf '→ Skipping Claude Code plugins: claude or jq not found\n' >&2
+    fi
+
+    if command_exists pi; then
+        run_harness_step 'Pi' update_pi
+    else
+        printf '→ Skipping Pi: pi not found\n' >&2
+    fi
 
     if command_exists npx; then
         run_harness_step 'skills.sh skills' npx --yes skills update -g -y
@@ -102,7 +127,7 @@ case "${1:-}" in
 Usage: update-packages [--all | manager...]
        update-packages --harness
 
-Managers: system flatpak brew mise skills caveman ponytail rtk
+Managers: system flatpak brew mise skills caveman ponytail claude pi rtk
           impeccable context7 (alias ctx7) headroom serena
 Use --manager or manager; no arguments opens interactive menu.
 EOF
@@ -124,6 +149,8 @@ command_exists mise && choices+=("🧰 mise")
 command_exists npx && choices+=("🎯 skills.sh")
 command_exists npx && choices+=("🦴 caveman (opencode, codex, claude)")
 { command_exists codex || command_exists claude; } && choices+=("🐴 ponytail (codex, claude)")
+{ command_exists claude && command_exists jq; } && choices+=("🤖 claude (all plugins)")
+command_exists pi && choices+=("🥧 pi")
 command_exists rtk && { command_exists codex || command_exists claude || command_exists opencode; } && choices+=("✂️  rtk (codex, claude, opencode)")
 command_exists npx && choices+=("🧩 Impeccable")
 command_exists ctx7 && choices+=("📚 Context7 (CLI skills)")
@@ -144,6 +171,8 @@ choice_for() {
         skills) echo "🎯 skills.sh" ;;
         caveman) echo "🦴 caveman (opencode, codex, claude)" ;;
         ponytail) echo "🐴 ponytail (codex, claude)" ;;
+        claude) echo "🤖 claude (all plugins)" ;;
+        pi) echo "🥧 pi" ;;
         rtk) echo "✂️  rtk (codex, claude, opencode)" ;;
         impeccable) echo "🧩 Impeccable" ;;
         context7|ctx7) echo "📚 Context7 (CLI skills)" ;;
@@ -224,6 +253,8 @@ while IFS= read -r choice <&3; do
         "🎯 skills.sh") run "skills.sh skills" npx --yes skills update -g -y ;;
         "🦴 caveman (opencode, codex, claude)") run "Caveman for OpenCode, Codex and Claude" update_caveman ;;
         "🐴 ponytail (codex, claude)") run "Ponytail for Codex and Claude" update_ponytail ;;
+        "🤖 claude (all plugins)") run "Claude Code plugins" update_claude ;;
+        "🥧 pi") run "Pi" update_pi ;;
         "✂️  rtk (codex, claude, opencode)") run "RTK for Codex, Claude and OpenCode" update_rtk ;;
         "🧩 Impeccable") run "Impeccable" npx impeccable update -y --providers=codex,cursor,opencode,pi --scope=global ;;
         "📚 Context7 (CLI skills)") run "Context7 CLI skills" ctx7 setup --cli --opencode --claude --codex --yes ;;
