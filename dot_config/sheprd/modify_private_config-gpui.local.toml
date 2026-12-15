@@ -1,0 +1,2 @@
+{{- /* chezmoi:modify-template */ -}}
+{{ includeTemplate "sheprd-gpui-local.toml" . -}}

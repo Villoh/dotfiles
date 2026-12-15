@@ -4,6 +4,7 @@
        shortcut: the font tables are matched by their `[name]` header only, when the file nests them (`[a.b]`), parse the TOML. */ -}}
 {{- $theme := "shell" -}}
 {{- $fonts := dict "ui" "Inter" "sidebar" "JetBrainsMono Nerd Font" "tabs" "JetBrainsMono Nerd Font" -}}
+{{- $fallbacks := dict "sidebar" `["Herdr Agent Icons Max", "Symbols Nerd Font Mono"]` -}}
 {{- $lines := splitList "\n" (.chezmoi.stdin | replace "\r\n" "\n" | trim) -}}
 {{- $out := list -}}
 {{- $cur := "" -}}
@@ -22,9 +23,10 @@
 {{-     if hasKey $fonts $cur -}}
 {{-       $out = append $out (printf "family = %q" (get $fonts $cur)) -}}
 {{-       if eq $cur "ui" }}{{ $out = append $out "size = 13" }}{{ end -}}
+{{-       if hasKey $fallbacks $cur }}{{ $out = append $out (printf "fallback = %s" (get $fallbacks $cur)) }}{{ end -}}
 {{-       $_ := set $seen $cur true -}}
 {{-     end -}}
-{{-   else if and $inTable (hasKey $fonts $cur) (or (regexMatch `^\s*family\s*=` $line) (and (eq $cur "ui") (regexMatch `^\s*size\s*=` $line))) -}}
+{{-   else if and $inTable (hasKey $fonts $cur) (or (regexMatch `^\s*family\s*=` $line) (and (eq $cur "ui") (regexMatch `^\s*size\s*=` $line)) (and (hasKey $fallbacks $cur) (regexMatch `^\s*fallback\s*=` $line))) -}}
 {{-   else if and (not $inTable) (regexMatch `^\s*theme\s*=` $line) -}}
 {{-     $out = append $out (printf "theme = %q" $theme) -}}
 {{-     $themeDone = true -}}
@@ -39,6 +41,7 @@
 {{-   if not (hasKey $seen $name) -}}
 {{-     $out = concat $out (list "" (printf "[%s]" $name) (printf "family = %q" $family)) -}}
 {{-     if eq $name "ui" }}{{ $out = append $out "size = 13" }}{{ end -}}
+{{-     if hasKey $fallbacks $name }}{{ $out = append $out (printf "fallback = %s" (get $fallbacks $name)) }}{{ end -}}
 {{-   end -}}
 {{- end -}}
 {{ join "\n" $out | trim }}
