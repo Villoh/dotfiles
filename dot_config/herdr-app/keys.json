@@ -88,7 +88,8 @@
       "args": {
         "confirmed": true
       }
-    }
+    },
+    "ctrl-alt-shift-p": "mod.open:new-chat"
   },
   "terminal": {
     "ctrl-backspace": "send:\u0017",
