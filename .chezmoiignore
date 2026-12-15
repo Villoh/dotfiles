@@ -143,7 +143,8 @@ AppData/Local/pnpm/**{{ end }}
 !.claude/skills/**
 !.claude/themes/
 !.claude/themes/**
-{{ end }}.pi/agent/auth.json
+{{ if eq .chezmoi.os "windows" }}!.claude/cli.mcp.json
+{{ end }}{{ end }}.pi/agent/auth.json
 .pi/agent/EXTENSIONS.md
 .pi/workflows/runs/**
 .omp/agent/agent.db

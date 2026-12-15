@@ -20,6 +20,13 @@ function Install-ClaudePlugins {
 
 Set-Alias install-claude-plugins Install-ClaudePlugins
 
+# The Desktop app reads ~/.claude.json too and has its own computer use on Windows, so cua-driver lives in cli.mcp.json
+# and only this function passes it to the CLI.
+function claude {
+    $exe = Get-Command claude -CommandType Application -ErrorAction Stop | Select-Object -First 1
+    & $exe.Source --mcp-config "$env:USERPROFILE\.claude\cli.mcp.json" @args
+}
+
 function Invoke-ClaudeX {
     $env:CLAUDE_CODE_SUBAGENT_MODEL = 'gpt-6.2-sol'
     $env:CLAUDE_CODE_ALWAYS_ENABLE_EFFORT = '1'

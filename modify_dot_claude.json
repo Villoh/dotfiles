@@ -1,13 +1,11 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /* ~/.claude.json mixes Claude Code's own state with the user-scope MCP servers, and Claude rewrites it all the time, so only
        the servers below are merged in (existing servers and every other key stay). A running Claude re-reads the file before it
-       writes, so applying while it is open does not lose them. Claude Code has built-in computer use only on macOS: Linux and
-       Windows get an MCP server instead, macOS none. */ -}}
+       writes, so applying while it is open does not lose them. Claude Code has built-in computer use only on macOS: Linux gets
+       an MCP server instead, macOS none; on Windows cua-driver is only for the CLI (cli.mcp.json, passed by the claude function). */ -}}
 {{- $servers := dict -}}
 {{- if eq .chezmoi.os "linux" -}}
 {{-   $_ := set $servers "computer-use-linux" (dict "type" "stdio" "command" "computer-use-linux" "args" (list "mcp")) -}}
-{{- else if eq .chezmoi.os "windows" -}}
-{{-   $_ := set $servers "cua-driver" (dict "type" "stdio" "command" "cua-driver" "args" (list "mcp")) -}}
 {{- end -}}
 {{- if not $servers -}}
 {{ .chezmoi.stdin }}
