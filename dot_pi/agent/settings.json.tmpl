@@ -37,7 +37,7 @@
     "npm"
   ],
   "hideThinkingBlock": false,
-  "theme": "system",
+  "theme": {{ if eq .chezmoi.os "windows" }}"system"{{ else }}"shell"{{ end }},
   "modelRoles": {
     "steward": "cliproxyapi/gpt-6-luna",
     "expert": "cliproxyapi/claude-opus-5-5",
