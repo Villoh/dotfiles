@@ -1,6 +1,6 @@
 {{- /* Pins the Sheprd theme and fonts in config-gpui.local.toml; the app owns every other key (layout, ...).
        One Go template for Linux and Windows (a sh/awk script cannot run on Windows). Called from the
-       modify_ files in dot_config/herdr and AppData/Roaming/herdr, with the file's current content as stdin.
+       modify_ files in dot_config/sheprd and AppData/Roaming/herdr, with the file's current content as stdin.
        shortcut: the font tables are matched by their `[name]` header only, when the file nests them (`[a.b]`), parse the TOML. */ -}}
 {{- $theme := "shell" -}}
 {{- $fonts := dict "ui" "Inter" "sidebar" "JetBrainsMono Nerd Font" "tabs" "JetBrainsMono Nerd Font" -}}
