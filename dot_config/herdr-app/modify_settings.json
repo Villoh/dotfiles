@@ -1,0 +1,8 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Pin only the preferences chosen here: the app owns the rest of settings.json (zoom, sounds, layout choices from Settings). */ -}}
+{{- $settings := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $settings = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- /* tmux drew no scrollbar column beside its panes */ -}}
+{{- $settings | setValueAtPath "pane_scrollbars" false | toPrettyJson -}}
