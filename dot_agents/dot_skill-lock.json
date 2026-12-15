@@ -78,6 +78,16 @@
       "sourceUrl": "https://github.com/herdrdev/herdr.git",
       "updatedAt": "2026-12-14T12:31:42.330Z"
     },
+    "herdr-core": {
+      "commit": "74d904e41df36f1470cdd4cbf9c8442e0b76064d",
+      "installedAt": "2026-12-15T12:29:00.197Z",
+      "skillFolderHash": "9691960a86a372aaa06eae674f93192b8e54cfad",
+      "skillPath": "skills/herdr-core/SKILL.md",
+      "source": "herdrdev/herdr-core",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/herdrdev/herdr-core.git",
+      "updatedAt": "2026-12-15T12:29:18.329Z"
+    },
     "playwright-cli": {
       "commit": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
       "installedAt": "2026-12-12T16:42:28.699Z",
