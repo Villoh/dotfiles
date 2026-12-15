@@ -4,7 +4,7 @@
        shortcut: the font tables are matched by their `[name]` header only, when the file nests them (`[a.b]`), parse the TOML. */ -}}
 {{- $theme := "shell" -}}
 {{- $fonts := dict "ui" "Inter" "sidebar" "JetBrainsMono Nerd Font" "tabs" "JetBrainsMono Nerd Font" -}}
-{{- $fallbacks := dict "sidebar" `["Herdr Agent Icons Max", "Symbols Nerd Font Mono"]` -}}
+{{- $fallbacks := dict "sidebar" `["Herdr Agent Icons Max"]` -}}
 {{- $lines := splitList "\n" (.chezmoi.stdin | replace "\r\n" "\n" | trim) -}}
 {{- $out := list -}}
 {{- $cur := "" -}}
