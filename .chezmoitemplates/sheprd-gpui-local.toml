@@ -1,30 +1,21 @@
-{{- /* Pins the Sheprd theme, fonts and (Linux) keybindings in config-gpui.local.toml; the app owns every other key (layout, ...).
+{{- /* Pins the Sheprd theme and fonts in config-gpui.local.toml; the app owns every other key (layout, ...).
        One Go template for Linux and Windows (a sh/awk script cannot run on Windows). Called from the
        modify_ files in dot_config/sheprd and AppData/Roaming/herdr, with the file's current content as stdin.
-       shortcut: keybindings is pinned as one top-level inline-table line (what `sheprd config set keybindings` writes); a `[keybindings]` table would duplicate the key, so edit shortcuts here, not in the app. Pinned: the shortcuts-menu key only.
        shortcut: the font tables are matched by their `[name]` header only, when the file nests them (`[a.b]`), parse the TOML. */ -}}
 {{- $theme := "shell" -}}
 {{- $fonts := dict "ui" "Inter" "sidebar" "JetBrainsMono Nerd Font" "tabs" "JetBrainsMono Nerd Font" -}}
 {{- $fallbacks := dict -}}
-{{- /* Spanish keyboard: the default ctrl-shift-/ needs Shift+7 and never fires. Herdr's own [keys] come from config.toml. */ -}}
-{{- $kb := "" -}}
-{{- if eq .chezmoi.os "linux" }}{{ $kb = `keybindings = { keybindings = "ctrl-alt-k" }` }}{{ end -}}
 {{- $lines := splitList "\n" (.chezmoi.stdin | replace "\r\n" "\n" | trim) -}}
 {{- $out := list -}}
 {{- $cur := "" -}}
 {{- $inTable := false -}}
 {{- $themeDone := false -}}
-{{- $kbDone := false -}}
 {{- $seen := dict -}}
 {{- range $line := $lines -}}
 {{-   if regexMatch `^\s*\[` $line -}}
 {{-     if and (not $inTable) (not $themeDone) -}}
 {{-       $out = concat $out (list (printf "theme = %q" $theme) "") -}}
 {{-       $themeDone = true -}}
-{{-     end -}}
-{{-     if and $kb (not $inTable) (not $kbDone) -}}
-{{-       $out = concat $out (list $kb "") -}}
-{{-       $kbDone = true -}}
 {{-     end -}}
 {{-     $inTable = true -}}
 {{-     $cur = regexReplaceAll `[\[\]\s]` $line "" -}}
@@ -39,18 +30,12 @@
 {{-   else if and (not $inTable) (regexMatch `^\s*theme\s*=` $line) -}}
 {{-     $out = append $out (printf "theme = %q" $theme) -}}
 {{-     $themeDone = true -}}
-{{-   else if and $kb (not $inTable) (regexMatch `^\s*keybindings\s*=` $line) -}}
-{{-     $out = append $out $kb -}}
-{{-     $kbDone = true -}}
 {{-   else -}}
 {{-     $out = append $out $line -}}
 {{-   end -}}
 {{- end -}}
 {{- if not $themeDone -}}
 {{-   $out = concat $out (list "" (printf "theme = %q" $theme)) -}}
-{{- end -}}
-{{- if and $kb (not $kbDone) -}}
-{{-   $out = concat $out (list "" $kb) -}}
 {{- end -}}
 {{- range $name, $family := $fonts -}}
 {{-   if not (hasKey $seen $name) -}}
