@@ -199,7 +199,7 @@ Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write 
 | `alacritty.toml.in` | `%LOCALAPPDATA%\aether-theme\alacritty.toml` | Alacritty `general.import`, after the static Vercel Geist file |
 | `wezterm.toml.in` | `%LOCALAPPDATA%\aether-theme\wezterm.toml` | `wezterm.lua` loads it over its own theme and reloads when it changes |
 | `btop.theme.in` | `%LOCALAPPDATA%\aether-theme\btop.theme` | btop `color_theme` |
-| `windows-terminal.json.in` | `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Aether\aether.json` | Windows Terminal: a fragment with the scheme `Aether`, the default `colorScheme`. The terminal does not watch fragments: the mod `mods/WindowsTerminal.qml` runs `aether-theme/Reload-Terminal.ps1` to make it reload |
+| `windows-terminal.json.in` | `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Aether\aether.json` | Windows Terminal: a fragment with the scheme `Aether`, the default `colorScheme`. The terminal does not watch fragments and nothing reloads it: restart it (or touch its `settings.json`) to load new colours |
 | `yazi-flavor.toml.in`, `yazi-tmtheme.xml.in` | `%APPDATA%\yazi\config\flavors\shell.yazi\` | Yazi flavor `shell` (`theme.toml`, shared with Linux). The folder is the yazi junction, so it is in `.gitignore` and `.chezmoiignore` |
 | `pi.json.in` | `~\.pi\agent\themes\shell.json` | pi theme `shell` (`settings.json`, shared with Linux) |
 | `zellij.kdl.in` | `%APPDATA%\Zellij\config\themes\shell.kdl` | Zellij theme `shell` (`config.kdl`, shared with Linux). `themes\` is not a junction, so the file stays out of the repo |
