@@ -1,30 +1,21 @@
-{{- /* Pins the Sheprd theme, fonts and (Linux) keybindings in config-gpui.local.toml; the app owns every other key (layout, ...).
+{{- /* Pins the Sheprd theme and fonts in config-gpui.local.toml; the app owns every other key (layout, ...).
        One Go template for Linux and Windows (a sh/awk script cannot run on Windows). Called from the
        modify_ files in dot_config/sheprd and AppData/Roaming/herdr, with the file's current content as stdin.
-       shortcut: keybindings is pinned as one top-level inline-table line (what `sheprd config set keybindings` writes); a `[keybindings]` table would duplicate the key, so edit shortcuts here, not in the app.
        shortcut: the font tables are matched by their `[name]` header only, when the file nests them (`[a.b]`), parse the TOML. */ -}}
 {{- $theme := "shell" -}}
 {{- $fonts := dict "ui" "Inter" "sidebar" "JetBrainsMono Nerd Font" "tabs" "JetBrainsMono Nerd Font" -}}
 {{- $fallbacks := dict -}}
-{{- /* The keys of herdr-tui's config.toml [keys]; the alt ones work without Sheprd knowing the prefix. */ -}}
-{{- $kb := "" -}}
-{{- if eq .chezmoi.os "linux" }}{{ $kb = printf "keybindings = %s" `{ split_down = ["prefix-h", "alt-enter"], split_right = ["prefix-v", "alt-shift-enter"], close_pane = ["prefix-x", "alt-escape"], toggle_zoom = "prefix-z", last_pane = "prefix-;", copy_mode = "prefix-[", detach = "prefix-d", reload_config = "prefix-q", focus_left = "ctrl-alt-left", focus_down = "ctrl-alt-down", focus_up = "ctrl-alt-up", focus_right = "ctrl-alt-right", resize_pane_left = "ctrl-alt-shift-left", resize_pane_down = "ctrl-alt-shift-down", resize_pane_up = "ctrl-alt-shift-up", resize_pane_right = "ctrl-alt-shift-right", rename_pane = "prefix-shift-o", new_tab = "prefix-c", rename_tab = "prefix-r", close_tab = "prefix-k", previous_tab = ["prefix-p", "alt-left"], next_tab = ["prefix-n", "alt-right"], move_tab_previous = "alt-shift-left", move_tab_next = "alt-shift-right", new_workspace = "prefix-shift-c", rename_workspace = "prefix-shift-r", close_workspace = "prefix-shift-k", previous_workspace = ["prefix-shift-p", "alt-up"], next_workspace = ["prefix-shift-n", "alt-down"], focus_tab_1 = ["prefix-1", "alt-1"], focus_tab_2 = ["prefix-2", "alt-2"], focus_tab_3 = ["prefix-3", "alt-3"], focus_tab_4 = ["prefix-4", "alt-4"], focus_tab_5 = ["prefix-5", "alt-5"], focus_tab_6 = ["prefix-6", "alt-6"], focus_tab_7 = ["prefix-7", "alt-7"], focus_tab_8 = ["prefix-8", "alt-8"], focus_tab_9 = ["prefix-9", "alt-9"] }` }}{{ end -}}
 {{- $lines := splitList "\n" (.chezmoi.stdin | replace "\r\n" "\n" | trim) -}}
 {{- $out := list -}}
 {{- $cur := "" -}}
 {{- $inTable := false -}}
 {{- $themeDone := false -}}
-{{- $kbDone := false -}}
 {{- $seen := dict -}}
 {{- range $line := $lines -}}
 {{-   if regexMatch `^\s*\[` $line -}}
 {{-     if and (not $inTable) (not $themeDone) -}}
 {{-       $out = concat $out (list (printf "theme = %q" $theme) "") -}}
 {{-       $themeDone = true -}}
-{{-     end -}}
-{{-     if and $kb (not $inTable) (not $kbDone) -}}
-{{-       $out = concat $out (list $kb "") -}}
-{{-       $kbDone = true -}}
 {{-     end -}}
 {{-     $inTable = true -}}
 {{-     $cur = regexReplaceAll `[\[\]\s]` $line "" -}}
@@ -39,18 +30,12 @@
 {{-   else if and (not $inTable) (regexMatch `^\s*theme\s*=` $line) -}}
 {{-     $out = append $out (printf "theme = %q" $theme) -}}
 {{-     $themeDone = true -}}
-{{-   else if and $kb (not $inTable) (regexMatch `^\s*keybindings\s*=` $line) -}}
-{{-     $out = append $out $kb -}}
-{{-     $kbDone = true -}}
 {{-   else -}}
 {{-     $out = append $out $line -}}
 {{-   end -}}
 {{- end -}}
 {{- if not $themeDone -}}
 {{-   $out = concat $out (list "" (printf "theme = %q" $theme)) -}}
-{{- end -}}
-{{- if and $kb (not $kbDone) -}}
-{{-   $out = concat $out (list "" $kb) -}}
 {{- end -}}
 {{- range $name, $family := $fonts -}}
 {{-   if not (hasKey $seen $name) -}}
