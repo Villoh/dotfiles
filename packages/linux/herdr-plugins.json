@@ -7,13 +7,6 @@
     "ref": null
   },
   {
-    "id": "herdr-agent-usage",
-    "enabled": true,
-    "kind": "github",
-    "source": "levi-qiao/herdr-agent-quota",
-    "ref": null
-  },
-  {
     "id": "herdr-navigator",
     "enabled": true,
     "kind": "github",

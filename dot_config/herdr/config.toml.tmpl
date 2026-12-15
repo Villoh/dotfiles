@@ -99,18 +99,6 @@ command = "zenbu-labs.terminal-browser.open-split"
 description = "open terminal-browser in a right split"
 
 [[keys.command]]
-key = "prefix+alt+q"
-type = "plugin_action"
-command = "herdr-agent-usage.refresh"
-description = "refresh all agent quotas"
-
-[[keys.command]]
-key = "prefix+shift+q"
-type = "plugin_action"
-command = "herdr-agent-usage.open-settings"
-description = "open agent quota settings"
-
-[[keys.command]]
 key = "prefix+shift+d"
 type = "plugin_action"
 command = "persiyanov.reviewr.toggle"
@@ -166,10 +154,6 @@ window_title = "{hostname}: {workspace}"
 delivery = "system"
 
 [ui.sidebar]
-
-{{ if ne .chezmoi.os "windows" }}
-[ui.sidebar.agents]
-{{ end }}
 
 # Lets terminal-browser and tode draw pixels in a pane (kitty graphics protocol)
 [experimental]
