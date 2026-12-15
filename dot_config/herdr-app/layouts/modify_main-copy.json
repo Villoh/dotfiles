@@ -1,0 +1,5 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Pin only "toast": the layout is a copy made by herdr-chat's installer; the rest of it belongs to the app. Absent layout stays absent. */ -}}
+{{- if .chezmoi.stdin -}}
+{{-   fromJson .chezmoi.stdin | setValueAtPath "toast" "toast-system" | toPrettyJson -}}
+{{- end -}}
