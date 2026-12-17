@@ -62,6 +62,24 @@
     "alt-enter": "pane.split:down",
     "alt-shift-enter": "pane.split:right",
     "alt-escape": "pane.close",
+    "alt-x": "pane.close",
+    "alt-z": "pane.zoom",
+    "alt-shift-o": "pane.rename",
+    "alt-t": "tab.new",
+    "alt-w": "tab.close",
+    "alt-r": "tab.rename",
+    "alt-n": "space.new",
+    "alt-shift-r": "space.rename",
+    "alt-shift-w": {
+      "command": "space.close",
+      "args": {
+        "confirmed": true
+      }
+    },
+    "alt-shift-p": "app.palette",
+    "alt-shift-b": "layout.toggle:sidebar",
+    "alt-?": "app.help",
+    "alt-,": "app.settings",
     "alt-shift-left": {
       "command": "tab.move",
       "args": {
