@@ -36,11 +36,11 @@ AppData/Roaming/FlowLauncher/Settings/MultipleTopMostRecord.json.bak
 {{ if or (ne .chezmoi.os "windows") $terminalsOff }}AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/caelestia/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") (not .enable_aether) }}.config/hypr/**{{ end }}
-# desktop_apps on Windows: RustyFiles, the ZapFast, Yapfast and Serein themes, Meiro (Linux ones below)
+# desktop_apps on Windows: RustyFiles, the ZapFast, Yapfast and Sunbird themes, Meiro (Linux ones below)
 {{ if or (ne .chezmoi.os "windows") $desktopAppsOff }}.config/rustyfiles/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") $desktopAppsOff }}AppData/Roaming/paolino/**
-AppData/Local/serein/**
-AppData/Local/yapfast-theme/**{{ end }}
+AppData/Local/yapfast-theme/**
+AppData/Local/DiscordPhoenix/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") $desktopAppsOff }}AppData/Roaming/Meiro/**{{ end }}
 {{ if or (ne .chezmoi.os "windows") $terminalsOff }}AppData/Roaming/Tern/**{{ end }}
 .config/yasb/yasb.log

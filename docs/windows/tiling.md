@@ -56,7 +56,7 @@ ignored but can stop every key from loading; keep the file plain ASCII and check
 | Keys | Action |
 |------|--------|
 | `Win+Return` / `Win+Alt+Return` | Windows Terminal / with tmux |
-| `Win+Shift+<letter>` | Apps by Start menu name (Brave, Mail, Claude, Telegram, ZapFast, Meiro, Bitwarden, Serein, Zed...) |
+| `Win+Shift+<letter>` | Apps by Start menu name (Brave, Mail, Claude, Telegram, ZapFast, Meiro, Bitwarden, Sunbird, Zed...) |
 | `Win+E` / `Win+Shift+F` | File Explorer / rustyfiles on the home folder |
 | `Win+Q`, `Win+T`, `Win+F`, `Win+Alt+F` | Close, float, monocle, maximize |
 | `Win+R`, `Win+Alt+L`, `Win+Alt+Shift+L` | Flip layout, columns layout, BSP layout |
@@ -94,13 +94,21 @@ Flow Launcher is no longer installed or started. Its `Settings.json` and `Vercel
 ## Themes (Vercel Dark)
 
 Everything is on the palette of the `Vercel Dark` theme of `dot_config/zed/themes/vercel-theme.json`. Apps that
-select a theme by name in a config shared with Linux (yazi, pi, Zellij, Tern, herdr, warp, Meiro, Serein,
-Yapfast, ZapFast) get a static `shell` theme on Windows (rendered once from the old `aether-theme` templates);
+select a theme by name in a config shared with Linux (yazi, pi, Zellij, Tern, herdr, warp, Meiro,
+Yapfast, ZapFast, Sunbird) get a static `shell` theme on Windows (rendered once from the old `aether-theme` templates);
 matugen/DMS generates `shell` on Linux, so those files are ignored there in `.chezmoiignore`. The ones with
 their own per-OS theme use `vercel-geist` directly (Alacritty, btop, Nilesoft, WezTerm, Windows Terminal, Zed).
 Yapfast stores an imported copy of its theme: delete the old `shell` in Appearance and import
 `AppData/Local/yapfast-theme/shell.yapfast-theme.json` again after changing it. ZapFast has `Vercel Geist`
 (all black) and `Vercel Geist Soft` (lighter panel).
+Sunbird (the Discord Phoenix mod) has `AppData/Local/DiscordPhoenix/sunbird/themes/shell.theme.css.tmpl`; pick it in
+Settings > Sunbird > Themes. It is a template only so chezmoi writes a real file, since Sunbird ignores a theme that
+is a symlink out of its themes folder. Folder not verified on Windows (taken from Sunbird's loader).
+
+Sunbird itself: `mise install` only downloads its launcher (`github:sunbird-tools/sunbird` in `config.windows.toml`).
+Install Discord Phoenix by hand (no winget package), run the launcher once (it installs itself to
+`%LOCALAPPDATA%\Sunbird` and updates itself), then `startup.json` starts `%LOCALAPPDATA%\Sunbird\sunbird.exe` at login
+(skipped until that file exists). Turn off "Start Sunbird on login" in Sunbird, or Windows starts it twice.
 
 ## Troubleshooting
 

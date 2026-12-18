@@ -278,7 +278,7 @@ tools; where the OSes use different apps, a module covers both:
 | `desktop` | Windows: the tiling desktop (komorebi, whkd, masir, YASB, AltSnap) and Nilesoft; Linux: DMS, matugen | on |
 | `ai_agents` | `.claude`, `.codex`, `.grok`, `.omp`, `.pi`, `.pi-lens`, `.agents`, `.config/caveman`, `.config/opencode` | off |
 | `tui_apps` | cava, ytm-player, holded-tt (the work time tracker), nchat and concord (Linux) | off |
-| `desktop_apps` | file managers (Strata on Linux, RustyFiles on Windows), chat apps (ZapFast, the Yapfast and Serein themes), media apps (FreeTube on Linux, Meiro on Windows), vice (Linux) | off |
+| `desktop_apps` | file managers (Strata on Linux, RustyFiles on Windows), chat apps (ZapFast, the Yapfast and Sunbird themes), media apps (FreeTube on Linux, Meiro on Windows), vice (Linux) | off |
 | `mail` | Linux: himalaya, meli and the sieve filters | off |
 
 Junctions and startup entries are not modules: they always run, and an entry of `junctions.json` or
@@ -327,7 +327,7 @@ updates the system and its packages declaratively.
 | `run_once_after_04_windows-setup` | Starts the apps in `startup.json` once |
 | `run_once_after_05_windows-mise-install` | Runs `mise install` once (minus `MISE_DISABLE_TOOLS`); later config changes need a manual `mise install` |
 | `run_onchange_after_05_windows-mise-integration` | Adds the mise shims to the user `PATH` and creates Start Menu shortcuts for the portable apps (mise, or any `.exe` path) in `packages/windows/system/shortcuts.json` (re-runs when `mise.lock` or `config.toml` changes) |
-| `run_onchange_after_06_windows-startup` | Startup entries (registry, Startup folder, Task Scheduler). After mise, because some are portable mise apps (Hex, Serein, ZapFast) that a new machine only has once `mise install` has run |
+| `run_onchange_after_06_windows-startup` | Startup entries (registry, Startup folder, Task Scheduler). After mise, because some are portable mise apps (Hex, Yapfast, ZapFast) that a new machine only has once `mise install` has run |
 
 ---
 

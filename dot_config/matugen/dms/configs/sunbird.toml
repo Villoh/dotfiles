@@ -1,0 +1,3 @@
+[templates.sunbird]
+input_path = '/home/mikel/.config/matugen/dms/templates/sunbird.theme.css'
+output_path = '/home/mikel/.local/share/discord-phoenix/sunbird/themes/shell.theme.css'

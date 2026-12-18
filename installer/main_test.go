@@ -64,7 +64,7 @@ func TestMiseTools(t *testing.T) {
 		t.Fatal(err)
 	}
 	full, minimal := r.Mise["full"], r.Mise["minimal"]
-	for _, tool := range []string{"github:ViceVerse-cz/Serein", "vercel", "npm:tokscale"} {
+	for _, tool := range []string{"github:yapfast/yapfast", "vercel", "npm:tokscale"} {
 		if !slices.Contains(full, tool) {
 			t.Errorf("mise full lacks %s: %v", tool, full)
 		}
@@ -515,7 +515,7 @@ func TestPackagesView(t *testing.T) {
 		Modules: []string{"zed"},
 		Winget:  map[string][]string{"full": {"Git.Git", "Spotify.Spotify"}, "minimal": {"Git.Git"}},
 		Scoop:   map[string][]string{"full": {"fzf"}, "minimal": {"fzf"}},
-		Mise:    map[string][]string{"full": {"bun", "github:ViceVerse-cz/Serein"}, "minimal": {"github:ViceVerse-cz/Serein"}},
+		Mise:    map[string][]string{"full": {"bun", "github:yapfast/yapfast"}, "minimal": {"github:yapfast/yapfast"}},
 	})
 	a.setKey(true) // the owner: full package lists
 	a.goTo("packages")
@@ -533,7 +533,7 @@ func TestPackagesView(t *testing.T) {
 	if sel["scoop profile>"] != "full" {
 		t.Errorf("scoop profile> %v", sel["scoop profile>"])
 	}
-	if got := sel["mise>"].([]string); !slices.Equal(got, []string{"bun", "github:ViceVerse-cz/Serein"}) {
+	if got := sel["mise>"].([]string); !slices.Equal(got, []string{"bun", "github:yapfast/yapfast"}) {
 		t.Errorf("mise> %q", got)
 	}
 	a.profile = "minimal"

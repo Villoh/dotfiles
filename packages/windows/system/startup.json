@@ -13,6 +13,11 @@
       "args": "--background"
     },
     {
+      "name": "Sunbird",
+      "module": "desktop_apps",
+      "path": "%LOCALAPPDATA%\\Sunbird\\sunbird.exe"
+    },
+    {
       "name": "GHelper",
       "path": "%LOCALAPPDATA%\\Microsoft\\WinGet\\Packages\\seerge.g-helper_Microsoft.Winget.Source_8wekyb3d8bbwe\\ghelper.exe"
     }
@@ -29,7 +34,6 @@
     {"name": "komorebi", "module": "desktop", "process": "komorebi", "path": "%ProgramFiles%\\komorebi\\bin\\komorebic.exe", "args": "start --whkd --masir --config \"%USERPROFILE%\\.config\\komorebi\\komorebi.json\"", "windowStyle": 7},
     {"name": "YASB", "module": "desktop", "path": "%ProgramFiles%\\YASB\\yasb.exe", "windowStyle": 7},
     { "name": "Hex", "tool": "github:anomalyco/hex", "exe": "hex.exe", "args": "app --hidden" },
-    { "name": "Serein", "module": "desktop_apps", "tool": "github:ViceVerse-cz/Serein", "exe": "serein.exe" },
     { "name": "ZapFast", "module": "desktop_apps", "tool": "github:crmne/zapfast", "exe": "zapfast.exe", "args": "--start-hidden" }
   ]
 }

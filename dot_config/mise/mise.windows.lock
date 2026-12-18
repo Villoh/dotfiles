@@ -23,25 +23,6 @@ url = "https://github.com/UCSLabs/mailcraft/releases/download/v0.17.1/mailcraft-
 url_api = "https://api.github.com/repos/UCSLabs/mailcraft/releases/assets/863101077"
 provenance = "github-attestations"
 
-[[tools."github:ViceVerse-cz/Serein"]]
-version = "1.0.0-nightly.20261210.125"
-backend = "github:ViceVerse-cz/Serein"
-
-[tools."github:ViceVerse-cz/Serein".options]
-asset_pattern = "serein-*-Windows-X64.zip"
-
-[tools."github:ViceVerse-cz/Serein"."platforms.windows-x64"]
-checksum = "sha256:f44b516dd51d89ec27d885cc05a100d4212718ca9133e1fb187b6df55f436178"
-url = "https://github.com/ViceVerse-cz/Serein/releases/download/v1.0.0-nightly.20261210.125/serein-v1.0.0-nightly.20261210.125-Windows-X64.zip"
-url_api = "https://api.github.com/repos/ViceVerse-cz/Serein/releases/assets/862055528"
-provenance = "github-attestations"
-
-[tools."github:ViceVerse-cz/Serein"."platforms.windows-x64-baseline"]
-checksum = "sha256:f44b516dd51d89ec27d885cc05a100d4212718ca9133e1fb187b6df55f436178"
-url = "https://github.com/ViceVerse-cz/Serein/releases/download/v1.0.0-nightly.20261210.125/serein-v1.0.0-nightly.20261210.125-Windows-X64.zip"
-url_api = "https://api.github.com/repos/ViceVerse-cz/Serein/releases/assets/862055528"
-provenance = "github-attestations"
-
 [[tools."github:anomalyco/hex"]]
 version = "3.8.1"
 backend = "github:anomalyco/hex"
@@ -259,6 +240,23 @@ checksum_source = "mise-versions"
 url = "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-windows-x64-portable.zip"
 url_api = "https://api.github.com/repos/storytold/wordcraft/releases/assets/855703108"
 
+[[tools."github:sunbird-tools/sunbird"]]
+version = "0.8.5"
+backend = "github:sunbird-tools/sunbird"
+
+[tools."github:sunbird-tools/sunbird".options]
+asset_pattern = "sunbird-windows-x86_64.exe"
+
+[tools."github:sunbird-tools/sunbird"."platforms.windows-x64"]
+checksum = "sha256:884afd2f4661ae07b09b8ee4a990efb2d4cef805577e1bc7b820ff20b2bdfa5a"
+url = "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.5/sunbird-windows-x86_64.exe"
+url_api = "https://api.github.com/repos/sunbird-tools/sunbird/releases/assets/899833846"
+
+[tools."github:sunbird-tools/sunbird"."platforms.windows-x64-baseline"]
+checksum = "sha256:884afd2f4661ae07b09b8ee4a990efb2d4cef805577e1bc7b820ff20b2bdfa5a"
+url = "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.5/sunbird-windows-x86_64.exe"
+url_api = "https://api.github.com/repos/sunbird-tools/sunbird/releases/assets/899833846"
+
 [[tools."github:trycua/cua"]]
 version = "0.73.7"
 backend = "github:trycua/cua"
@@ -309,6 +307,23 @@ checksum = "sha256:64faf78c8982ee8f8453d45002945c67b064e9f99d03a7de247caa8e2d99a
 checksum_source = "mise-versions"
 url = "https://github.com/xdagiz/xytz/releases/download/v0.9.4/xytz-v0.9.4-windows-amd64.zip"
 url_api = "https://api.github.com/repos/xdagiz/xytz/releases/assets/822776703"
+
+[[tools."github:yapfast/yapfast"]]
+version = "0.6.0-nightly.20261215.31"
+backend = "github:yapfast/yapfast"
+
+[tools."github:yapfast/yapfast".options]
+asset_pattern = "Yapfast-*-windows-x64.zip"
+
+[tools."github:yapfast/yapfast"."platforms.windows-x64"]
+checksum = "sha256:afe3311d900234ee7b7cb7543f0c66e3cd7379b9523695336138bc126363ef22"
+url = "https://github.com/yapfast/yapfast/releases/download/v0.6.0-nightly.20261215.31/Yapfast-0.6.0-nightly.20261215.31-windows-x64.zip"
+url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/885622476"
+
+[tools."github:yapfast/yapfast"."platforms.windows-x64-baseline"]
+checksum = "sha256:afe3311d900234ee7b7cb7543f0c66e3cd7379b9523695336138bc126363ef22"
+url = "https://github.com/yapfast/yapfast/releases/download/v0.6.0-nightly.20261215.31/Yapfast-0.6.0-nightly.20261215.31-windows-x64.zip"
+url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/885622476"
 
 [[tools."npm:happy"]]
 version = "1.2.8"
