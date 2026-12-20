@@ -8,6 +8,9 @@ export PATH="$HOME/.local/bin/git:$PATH"
 
 [ -r "${XDG_CONFIG_HOME:-$HOME/.config}/secrets/global-env.sh" ] && . "${XDG_CONFIG_HOME:-$HOME/.config}/secrets/global-env.sh"
 
+# Wannme local env (WANNME_*): in .profile so systemd --user (herdr-core, chats) inherits it.
+[ -r "$HOME/Development/work/wannme/keys/credentials.sh" ] && . "$HOME/Development/work/wannme/keys/credentials.sh"
+
 # GPG SSH Agent
 export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
 export GPG_TTY=$(tty)

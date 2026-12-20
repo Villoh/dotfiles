@@ -50,6 +50,5 @@ case ":$PATH:" in
   *) export PATH="$PATH:${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims" ;;
 esac
 
-# Load Wannme/HSQL environment.
+# Wannme env: .profile loads "local" at login; this switches this shell by hand (wannme-env dev|demo|prod|all).
 wannme-env() { source "$HOME/Development/work/wannme/keys/credentials.sh" "$@"; }
-[[ -r "$HOME/Development/work/wannme/keys/credentials.sh" ]] && wannme-env
