@@ -11,6 +11,8 @@
 "github:anomalyco/hex" = { version = "latest", bin = "hex", os = ["windows"] }
 # Aeri (YouTube Music client; the repo and exe are still ytm-rs). Portable zip only: the release also has arm64, macOS and Linux zips.
 "github:grapedjuice/ytm-rs" = { version = "latest", asset_pattern = "ytm-rs-portable-[0-9].[0-9].[0-9].zip", os = ["windows"] }
+# Nimbra (alpha email client). Versioned portable zip only: the release also has an unversioned Nimbra-Portable.zip copy. It updates itself, so mise only provides the first copy.
+"github:nimbra-mail/desktop" = { version = "latest", asset_pattern = "Nimbra-Portable-[0-9]*.zip", os = ["windows"] }
 # Runs gitleaks on every commit (.pre-commit-config.yaml); `pre-commit install` once per clone.
 "pypi:pre-commit" = { version = "latest", os = ["windows"] }
 # Sunbird's launcher (a bare .exe): run it once, it installs itself to %LOCALAPPDATA%\Sunbird and updates itself
@@ -40,6 +42,8 @@
 # Moved here from config.toml: NixOS provides them on Linux (llm-agents input), nothing else does on Windows.
 "npm:happy" = { version = "latest", allow_builds = ["happy"], os = ["windows"] }
 "npm:tokscale" = { version = "latest", os = ["windows"] }
+# Pi from npm, not scoop: scoop ships a compiled pi.exe, and pi-cliproxyapi-provider patches pi-ai's .js files on disk.
+"npm:@earendil-works/pi-coding-agent" = { version = "latest", os = ["windows"] }
 # PyPI tools that NixOS provides on Linux. Python 3.13: wheels for every dependency on Windows.
 # ytm-player also needs libmpv-2.dll, which scoop's mpv does not ship (see docs/windows/windows.md).
 "pypi:ytm-player" = { version = "latest", extras = "discord", uvx_args = "--python 3.13", os = ["windows"] }

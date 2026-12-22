@@ -23,7 +23,6 @@ This is an inventory of the packages declared in `settings.json`. Local paths re
 | `rpiv-ask-user-question` | Structured user questions. |
 | `pi-intercom` | Local Pi session coordination. |
 | `pi-permission-system` | Tool permission controls. |
-| `@villoh/pi-skills-manager` | Skill management. |
 | `@gotgenes/pi-subagents` | In-process sub-agents with a typed API. |
 | `@narumitw/pi-plan-mode` | Read-only `/plan` collaboration mode. |
 | `@narumitw/pi-goal` | Autonomous `/goal` completion. |

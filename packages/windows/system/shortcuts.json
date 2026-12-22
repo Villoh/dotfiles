@@ -7,6 +7,7 @@
     { "name": "MailCraft", "tool": "github:UCSLabs/mailcraft", "exe": "mailcraft.exe" },
     { "name": "Hex", "tool": "github:anomalyco/hex", "exe": "hex.exe" },
     { "name": "Aeri", "tool": "github:grapedjuice/ytm-rs", "exe": "ytm-rs.exe" },
+    { "name": "Nimbra", "tool": "github:nimbra-mail/desktop", "exe": "nimbra.exe" },
     { "name": "Silence", "tool": "github:vertopolkaLF/silence", "exe": "silence.exe" },
     { "name": "PhotoCraft", "tool": "github:storytold/photocraft", "exe": "photocraft.exe" },
     { "name": "PdfCraft", "tool": "github:storytold/pdfcraft", "exe": "pdfcraft.exe" },

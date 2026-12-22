@@ -91,8 +91,10 @@ Herdr's `-Plugin`, `-All`, and `-Yes` require `-Manager herdr` alone.
 mise manages the global CLI tools (npm, PyPI, cargo and GitHub release
 binaries) that scoop does not ship. Runtimes and coding agents come from scoop:
 `nodejs24` (`versions` bucket, the major NixOS uses), `uv`, `bun`, `claude-code`,
-`codex`, `opencode`, `oh-my-pi`, `pi-coding-agent`. The `npm:` tools run on that
-node and the `pypi:` ones are installed with that uv. npm/bun/pnpm/uv/bin/cargo
+`codex`, `opencode`, `oh-my-pi`. Pi is the exception: it comes from mise
+(`npm:@earendil-works/pi-coding-agent`), because `pi-cliproxyapi-provider` needs
+its `.js` files, which scoop's compiled `pi.exe` lacks. The `npm:` tools run on
+that node and the `pypi:` ones are installed with that uv. npm/bun/pnpm/uv/bin/cargo
 global installs are no longer installed, backed up,
 restored or updated by these scripts. Their old Windows inventories
 (`bin-packages.txt`, `cargo/`) were moved into mise configuration.

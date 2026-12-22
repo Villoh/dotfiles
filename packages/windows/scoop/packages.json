@@ -509,9 +509,9 @@
             "Source": "main"
         },
         {
-            "Name": "pi-coding-agent",
-            "Version": "1.7.0",
-            "Source": "main"
+            "Name": "penguin-mail",
+            "Version": "1.1.2",
+            "Source": "penguin-mail"
         },
         {
             "Name": "pngquant",
@@ -791,6 +791,11 @@
         {
             "Name": "rustyfiles",
             "Source": "https://github.com/gelenmedya/scoop-rustyfiles",
+            "Manifests": 1
+        },
+        {
+            "Name": "penguin-mail",
+            "Source": "https://github.com/c9dev/penguin-mail",
             "Manifests": 1
         }
     ]

@@ -29,6 +29,7 @@ backend = "github:anomalyco/hex"
 
 [tools."github:anomalyco/hex"."platforms.windows-x64"]
 checksum = "sha256:dcfac5e5398d33fd76aa79f3a5a11a1bd777ff235cd90aa2d28587403234b3a0"
+checksum_source = "mise-versions"
 url = "https://github.com/anomalyco/hex/releases/download/v3.8.1/hex-3.8.1-windows-x64.exe"
 url_api = "https://api.github.com/repos/anomalyco/hex/releases/assets/863481687"
 
@@ -98,13 +99,34 @@ asset_pattern = "ytm-rs-portable-[0-9].[0-9].[0-9].zip"
 
 [tools."github:grapedjuice/ytm-rs"."platforms.windows-x64"]
 checksum = "sha256:9ac63227bf825c00cb94b533728b886d46fc8c1b92b03f6175f8f7836b54b920"
+checksum_source = "mise-versions"
 url = "https://github.com/grapedjuice/ytm-rs/releases/download/v0.5.0/ytm-rs-portable-0.5.0.zip"
 url_api = "https://api.github.com/repos/grapedjuice/ytm-rs/releases/assets/913366835"
 
 [tools."github:grapedjuice/ytm-rs"."platforms.windows-x64-baseline"]
 checksum = "sha256:9ac63227bf825c00cb94b533728b886d46fc8c1b92b03f6175f8f7836b54b920"
+checksum_source = "mise-versions"
 url = "https://github.com/grapedjuice/ytm-rs/releases/download/v0.5.0/ytm-rs-portable-0.5.0.zip"
 url_api = "https://api.github.com/repos/grapedjuice/ytm-rs/releases/assets/913366835"
+
+[[tools."github:nimbra-mail/desktop"]]
+version = "0.1.82"
+backend = "github:nimbra-mail/desktop"
+
+[tools."github:nimbra-mail/desktop".options]
+asset_pattern = "Nimbra-Portable-[0-9]*.zip"
+
+[tools."github:nimbra-mail/desktop"."platforms.windows-x64"]
+checksum = "sha256:b4046244932a8a83fe9d6a743bf43711f48ff1bc3fbfcf8f4506eef74b24359f"
+url = "https://github.com/nimbra-mail/desktop/releases/download/v0.1.82/Nimbra-Portable-0.1.82.zip"
+url_api = "https://api.github.com/repos/nimbra-mail/desktop/releases/assets/921109739"
+provenance = "github-attestations"
+
+[tools."github:nimbra-mail/desktop"."platforms.windows-x64-baseline"]
+checksum = "sha256:b4046244932a8a83fe9d6a743bf43711f48ff1bc3fbfcf8f4506eef74b24359f"
+url = "https://github.com/nimbra-mail/desktop/releases/download/v0.1.82/Nimbra-Portable-0.1.82.zip"
+url_api = "https://api.github.com/repos/nimbra-mail/desktop/releases/assets/921109739"
+provenance = "github-attestations"
 
 [[tools."github:storytold/deckcraft"]]
 version = "0.20.0"
@@ -191,6 +213,7 @@ asset_pattern = "photocraft-*-windows-x64-portable.zip"
 
 [tools."github:storytold/photocraft"."platforms.windows-x64"]
 checksum = "sha256:1ea07afe59fc0e750f3d6bc529fce1834fe36f7985e214e160e84cbe6300b5eb"
+checksum_source = "mise-versions"
 url = "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-windows-x64-portable.zip"
 url_api = "https://api.github.com/repos/storytold/photocraft/releases/assets/862561208"
 
@@ -247,11 +270,13 @@ asset_pattern = "sunbird-windows-x86_64.exe"
 
 [tools."github:sunbird-tools/sunbird"."platforms.windows-x64"]
 checksum = "sha256:884afd2f4661ae07b09b8ee4a990efb2d4cef805577e1bc7b820ff20b2bdfa5a"
+checksum_source = "mise-versions"
 url = "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.5/sunbird-windows-x86_64.exe"
 url_api = "https://api.github.com/repos/sunbird-tools/sunbird/releases/assets/899833846"
 
 [tools."github:sunbird-tools/sunbird"."platforms.windows-x64-baseline"]
 checksum = "sha256:884afd2f4661ae07b09b8ee4a990efb2d4cef805577e1bc7b820ff20b2bdfa5a"
+checksum_source = "mise-versions"
 url = "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.5/sunbird-windows-x86_64.exe"
 url_api = "https://api.github.com/repos/sunbird-tools/sunbird/releases/assets/899833846"
 
@@ -265,6 +290,7 @@ version_prefix = "cua-driver-rs-v"
 
 [tools."github:trycua/cua"."platforms.windows-x64"]
 checksum = "sha256:d8a984cfad3207abab60fdf80e14b9aeefb81f7676d6f71941611efa264abf7c"
+checksum_source = "mise-versions"
 url = "https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.73.7/cua-driver-rs-0.73.7-windows-x86_64.zip"
 url_api = "https://api.github.com/repos/trycua/cua/releases/assets/850322258"
 
@@ -315,13 +341,19 @@ asset_pattern = "Yapfast-*-windows-x64.zip"
 
 [tools."github:yapfast/yapfast"."platforms.windows-x64"]
 checksum = "sha256:afe3311d900234ee7b7cb7543f0c66e3cd7379b9523695336138bc126363ef22"
+checksum_source = "mise-versions"
 url = "https://github.com/yapfast/yapfast/releases/download/v0.6.0-nightly.20261215.31/Yapfast-0.6.0-nightly.20261215.31-windows-x64.zip"
 url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/885622476"
 
 [tools."github:yapfast/yapfast"."platforms.windows-x64-baseline"]
 checksum = "sha256:afe3311d900234ee7b7cb7543f0c66e3cd7379b9523695336138bc126363ef22"
+checksum_source = "mise-versions"
 url = "https://github.com/yapfast/yapfast/releases/download/v0.6.0-nightly.20261215.31/Yapfast-0.6.0-nightly.20261215.31-windows-x64.zip"
 url_api = "https://api.github.com/repos/yapfast/yapfast/releases/assets/885622476"
+
+[[tools."npm:@earendil-works/pi-coding-agent"]]
+version = "1.9.1"
+backend = "npm:@earendil-works/pi-coding-agent"
 
 [[tools."npm:happy"]]
 version = "1.2.8"
