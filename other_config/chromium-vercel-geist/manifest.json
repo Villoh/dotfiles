@@ -1,33 +1,33 @@
 {
   "manifest_version": 3,
   "name": "Vercel Geist",
-  "version": "1.0",
+  "version": "1.1",
   "theme": {
     "colors": {
       "frame": [
-        10,
-        10,
-        10
+        0,
+        0,
+        0
       ],
       "frame_inactive": [
-        10,
-        10,
-        10
+        0,
+        0,
+        0
       ],
       "frame_incognito": [
-        10,
-        10,
-        10
+        0,
+        0,
+        0
       ],
       "frame_incognito_inactive": [
+        0,
+        0,
+        0
+      ],
+      "toolbar": [
         10,
         10,
         10
-      ],
-      "toolbar": [
-        31,
-        31,
-        31
       ],
       "toolbar_text": [
         237,
@@ -55,14 +55,14 @@
         161
       ],
       "background_tab": [
-        10,
-        10,
-        10
+        0,
+        0,
+        0
       ],
       "background_tab_inactive": [
-        10,
-        10,
-        10
+        0,
+        0,
+        0
       ],
       "bookmark_text": [
         237,
@@ -70,9 +70,9 @@
         237
       ],
       "omnibox_background": [
-        23,
-        23,
-        23
+        26,
+        26,
+        26
       ],
       "omnibox_text": [
         237,
@@ -80,9 +80,9 @@
         237
       ],
       "ntp_background": [
-        10,
-        10,
-        10
+        0,
+        0,
+        0
       ],
       "ntp_text": [
         237,
