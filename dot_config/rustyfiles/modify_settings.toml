@@ -1,5 +1,8 @@
-accent_color = ""
-adaptive_offered = true
+{{- /* chezmoi:modify-template */ -}}
+{{- /* The repo holds only what we choose in rustyfiles' settings.toml. The app also keeps its own state in the same file and rewrites it
+       on every use (open tabs, window size, "already offered" flags, start count, last folders): that stays as it is on disk.
+       Both are parsed as TOML and merged, the keys below win; toToml rewrites the file sorted, which the app accepts. */ -}}
+{{- $want := fromToml `accent_color = ""
 address_commands = true
 animations = "system"
 archives_open_in = "here"
@@ -71,8 +74,6 @@ dock_tray_two_rows = false
 dock_weather_city = ""
 dock_weather_location = false
 donate_never = false
-donate_next_ms = 0
-donate_seen = 0
 double_click_up = true
 dual_pane_new_tabs = false
 dual_pane_split = 0.5
@@ -84,7 +85,6 @@ ferry_inbox = ""
 ferry_name = ""
 ferry_visibility = "trusted"
 files_first = false
-first_start_ms = 1795970435793
 fix_name_characters = true
 focus_new_tab = false
 folder_size_on_disk = false
@@ -127,19 +127,13 @@ quick_search = true
 quick_search_bookmarks = true
 quick_search_keys = "alt-space"
 quick_search_recent = true
-recent_cleared_ms = 0
 renderer = "auto"
 restore_session = true
 row_selection_box = true
 run_in_background = true
-saved_sessions = []
-search_history = []
 search_index = true
 select_on_hover = false
 select_previous_on_up = true
-session_active = 0
-session_panes = []
-session_tabs = [""]
 sessions_in_this_window = false
 shell_desktop_cover = true
 shell_hide_taskbar = true
@@ -170,8 +164,6 @@ single_click = "never"
 smooth_scroll = true
 snip_autosave = false
 space_quicklook = false
-star_asked = false
-starts = 11
 startup = "continue"
 startup_pages = []
 sync_layout = false
@@ -191,20 +183,6 @@ transfer_progress = "statusbar"
 type_to_filter = false
 warn_extension_change = true
 web_search = "google"
-window = [
-    7.333333492279053,
-    9.333333015441895,
-    1268.0,
-    1390.6666259765625,
-    0.0,
-]
-window_display = [
-    "92ad53a4-b389-52ef-afab-a27406d2e276",
-    [
-    7.333333492279053,
-    9.333333015441895,
-],
-]
 windows_file_explorer_theme = false
 wsl_drop_zone = false
 
@@ -258,3 +236,7 @@ shelf = true
 shell_submenu = true
 tags = true
 terminal = true
+` -}}
+{{- $cur := dict -}}
+{{- if .chezmoi.stdin }}{{ $cur = fromToml .chezmoi.stdin }}{{ end -}}
+{{ toToml (mergeOverwrite $cur $want) }}

@@ -43,7 +43,9 @@ foreach (`$j in `$junctions) {
     `$src    = "`$chezmoisrc\`$(`$j.src)"
     # A template is linked to the file chezmoi renders in the home folder. Derived from the name: asking
     # "chezmoi target-path" here, inside an apply, left the link pointing at a source file that does not exist.
-    if (-not (Test-Path `$src) -and (Test-Path "`$src.tmpl")) {
+    # A modify_ file (dot_config/x/modify_name) is linked the same way: the file it keeps up to date is in the home folder.
+    `$modify = Join-Path (Split-Path `$src) ('modify_' + (Split-Path `$src -Leaf))
+    if (-not (Test-Path `$src) -and ((Test-Path "`$src.tmpl") -or (Test-Path `$modify))) {
         `$src = Join-Path `$HOME (`$j.src -replace '(?<=^|\\)(private_)?dot_', '.')
     }
     `$dst    = [System.Environment]::ExpandEnvironmentVariables(`$j.dst)
