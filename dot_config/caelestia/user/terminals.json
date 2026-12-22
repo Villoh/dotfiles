@@ -42,6 +42,7 @@
         { "template": "~/.config/aether-theme/templates/herdr-app.json.in", "output": "~/.config/herdr-app/themes/shell.json" },
         { "template": "~/.config/aether-theme/templates/warp.yaml.in", "output": "%APPDATA%/warp/Warp/data/themes/shell.yaml" },
         { "template": "~/.config/aether-theme/templates/tern.css.in", "output": "%APPDATA%/Tern/themes/shell.css" },
+        { "template": "~/.config/aether-theme/templates/aeri.conf.in", "output": "%LOCALAPPDATA%/mise/installs/github-grapedjuice-ytm-rs/latest/data/theme.conf" },
         { "template": "~/.config/aether-theme/templates/meiro.json.in", "output": "%APPDATA%/Meiro/colors.json" },
         { "template": "~/.config/aether-theme/templates/zapfast.json.in", "output": "%APPDATA%/paolino/zapfast/config/themes/shell.json" },
         { "template": "~/.config/aether-theme/templates/yapfast.json.in", "output": "%LOCALAPPDATA%/aether-theme/yapfast/theme.json" },

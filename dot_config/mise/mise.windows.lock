@@ -70,25 +70,6 @@ url = "https://github.com/crmne/zapfast/releases/download/v0.22.0/zapfast-v0.22.
 url_api = "https://api.github.com/repos/crmne/zapfast/releases/assets/856920930"
 provenance = "github-attestations"
 
-[[tools."github:elianiva/meiro"]]
-version = "0.9.2"
-backend = "github:elianiva/meiro"
-
-[tools."github:elianiva/meiro".options]
-version_prefix = "desktop-v"
-
-[tools."github:elianiva/meiro"."platforms.windows-x64"]
-checksum = "sha256:8ef05cf776c7c2355dfdfcfd8195176f861635d915aca859acc3b790e641bfea"
-checksum_source = "mise-versions"
-url = "https://github.com/elianiva/meiro/releases/download/desktop-v0.9.2/meiro-0.9.2-windows-amd64.tar.gz"
-url_api = "https://api.github.com/repos/elianiva/meiro/releases/assets/855694152"
-
-[tools."github:elianiva/meiro"."platforms.windows-x64-baseline"]
-checksum = "sha256:8ef05cf776c7c2355dfdfcfd8195176f861635d915aca859acc3b790e641bfea"
-checksum_source = "mise-versions"
-url = "https://github.com/elianiva/meiro/releases/download/desktop-v0.9.2/meiro-0.9.2-windows-amd64.tar.gz"
-url_api = "https://api.github.com/repos/elianiva/meiro/releases/assets/855694152"
-
 [[tools."github:flectar/mail"]]
 version = "0.1.0-beta.1"
 backend = "github:flectar/mail"
@@ -107,6 +88,23 @@ checksum = "sha256:09633f32face040c93747273fdf83602b3d3fd1f57a2e0acd4cf57e8ef090
 url = "https://github.com/flectar/mail/releases/download/v0.1.0-beta.1/flectar-mail-0.1.0-beta.1-windows-x64.zip"
 url_api = "https://api.github.com/repos/flectar/mail/releases/assets/829386224"
 provenance = "github-attestations"
+
+[[tools."github:grapedjuice/ytm-rs"]]
+version = "0.5.0"
+backend = "github:grapedjuice/ytm-rs"
+
+[tools."github:grapedjuice/ytm-rs".options]
+asset_pattern = "ytm-rs-portable-[0-9].[0-9].[0-9].zip"
+
+[tools."github:grapedjuice/ytm-rs"."platforms.windows-x64"]
+checksum = "sha256:9ac63227bf825c00cb94b533728b886d46fc8c1b92b03f6175f8f7836b54b920"
+url = "https://github.com/grapedjuice/ytm-rs/releases/download/v0.5.0/ytm-rs-portable-0.5.0.zip"
+url_api = "https://api.github.com/repos/grapedjuice/ytm-rs/releases/assets/913366835"
+
+[tools."github:grapedjuice/ytm-rs"."platforms.windows-x64-baseline"]
+checksum = "sha256:9ac63227bf825c00cb94b533728b886d46fc8c1b92b03f6175f8f7836b54b920"
+url = "https://github.com/grapedjuice/ytm-rs/releases/download/v0.5.0/ytm-rs-portable-0.5.0.zip"
+url_api = "https://api.github.com/repos/grapedjuice/ytm-rs/releases/assets/913366835"
 
 [[tools."github:storytold/deckcraft"]]
 version = "0.20.0"

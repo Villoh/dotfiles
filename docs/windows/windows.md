@@ -207,6 +207,7 @@ Its `templates` fill `dot_config/aether-theme/templates/*.in` instead and write 
 | `herdr-app.json.in` | `~\.config\herdr-app\themes\shell.json` | herdr-app theme `shell`; nothing selects it (pick it in the app). Path not verified. Not in the repo: the static Vercel Geist theme is `dot_config/herdr-app/themes/vercel-geist.json` |
 | `warp.yaml.in` | `%APPDATA%\warp\Warp\data\themes\shell.yaml` | Warp theme `Shell`; pick it in Warp's theme picker |
 | `tern.css.in` | `%APPDATA%\Tern\themes\shell.css` | Tern theme `shell` (`settings.json`, shared with Linux; dark only) |
+| `aeri.conf.in` | `%LOCALAPPDATA%\mise\installs\github-grapedjuice-ytm-rs\latest\data\theme.conf` | Aeri (portable build keeps its data beside the exe; pick Settings › Appearance › Accent colour › From file) |
 | `meiro.json.in` | `%APPDATA%\Meiro\colors.json` | Meiro (reloads live; light and dark get the same colours) |
 | `zed.json.in` | `%APPDATA%\Zed\themes\Aether.json` | Zed theme `Aether`, picked by the `windows` block of `settings.json` (`linux` keeps DankShell). Ignored by git and chezmoi: the folder is the Zed junction |
 | `nilesoft.nss.in` | `%LOCALAPPDATA%\aether-theme\nilesoft.nss` | Nilesoft Shell: `imports\theme.nss` (in Program Files) imports it; the deploy script seeds it with Vercel Geist |
@@ -221,7 +222,7 @@ herdr needs nothing: its theme is `terminal`, the terminal's palette.
 The Windows Terminal tab row is not part of the fragment (fragments cannot carry UI themes): the `Aether`
 theme in `settings.json` sets it to `terminalBackground`, so it follows the active scheme.
 
-The Yazi, pi, Meiro, ZapFast and Yapfast templates are ports of `dot_config/matugen/dms/templates/` (Linux). Aether has
+The Yazi, pi, Aeri, Meiro, ZapFast and Yapfast templates are ports of `dot_config/matugen/dms/templates/` (Linux). Aether has
 only the current palette, so `.light`/`.dark` variants become the current colour, `is_dark_mode` blocks keep the
 dark branch, and matugen filters (`lighten`, `set_alpha`...) became the nearest Material tone. A change to a
 Linux template has to be ported by hand.

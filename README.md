@@ -78,7 +78,7 @@
 | Archive Manager | [Arca](https://github.com/beyondhumane/arca) | [Home Manager](https://github.com/Villoh/nixos-config/blob/main/modules/home/desktop/packages.nix) |
 | Discord | [Sunbird](https://sunbird.tools) · [Yapfast](https://github.com/yapfast/yapfast) · Concord | [Home Manager](https://github.com/Villoh/nixos-config/blob/main/modules/home/communication/packages.nix) · [⚙️](dot_config/private_concord/) |
 | Chat | [nchat](https://github.com/d99kris/nchat) | [⚙️](dot_config/nchat/) |
-| Music | [ytm-player](https://github.com/peternaame-boop/ytm-player) · [Sonora](https://github.com/sonorahq/sonora) · [Kopuz](https://github.com/Kopuz-org/kopuz) · [Meiro](https://github.com/elianiva/meiro) · [cava](https://github.com/karlstav/cava) | [⚙️](dot_config/private_ytm-player/) · [Home Manager](https://github.com/Villoh/nixos-config/blob/main/modules/home/media/packages.nix) · [⚙️](dot_config/cava/) |
+| Music | [ytm-player](https://github.com/peternaame-boop/ytm-player) · [Sonora](https://github.com/sonorahq/sonora) · [Kopuz](https://github.com/Kopuz-org/kopuz) · [Aeri](https://github.com/grapedjuice/ytm-rs) · [Meiro](https://github.com/elianiva/meiro) · [cava](https://github.com/karlstav/cava) | [⚙️](dot_config/private_ytm-player/) · [Home Manager](https://github.com/Villoh/nixos-config/blob/main/modules/home/media/packages.nix) · [⚙️](dot_config/cava/) |
 | AI Agents | [Claude Code](https://claude.com/claude-code) · [Codex](https://github.com/openai/codex) · Pi · omp · [opencode](https://opencode.ai/) | [⚙️](dot_claude/) · [⚙️](dot_codex/) · [⚙️](dot_pi/) · [⚙️](dot_omp/) · [⚙️](dot_config/opencode/) |
 
 ## NixOS and chezmoi

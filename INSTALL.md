@@ -278,7 +278,7 @@ tools; where the OSes use different apps, a module covers both:
 | `desktop` | Windows: the tiling desktop (komorebi, whkd, masir, YASB, AltSnap) and Nilesoft; Linux: DMS, matugen | on |
 | `ai_agents` | `.claude`, `.codex`, `.grok`, `.omp`, `.pi`, `.pi-lens`, `.agents`, `.config/caveman`, `.config/opencode` | off |
 | `tui_apps` | cava, ytm-player, holded-tt (the work time tracker), nchat and concord (Linux) | off |
-| `desktop_apps` | file managers (Strata on Linux, RustyFiles on Windows), chat apps (ZapFast, the Yapfast and Sunbird themes), media apps (FreeTube on Linux, Meiro on Windows), vice (Linux) | off |
+| `desktop_apps` | file managers (Strata on Linux, RustyFiles on Windows), chat apps (ZapFast, the Yapfast and Sunbird themes), media apps (FreeTube on Linux, Aeri and Meiro on Windows), vice (Linux) | off |
 | `mail` | Linux: himalaya, meli and the sieve filters | off |
 
 Junctions and startup entries are not modules: they always run, and an entry of `junctions.json` or

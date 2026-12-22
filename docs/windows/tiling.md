@@ -56,7 +56,7 @@ ignored but can stop every key from loading; keep the file plain ASCII and check
 | Keys | Action |
 |------|--------|
 | `Win+Return` / `Win+Alt+Return` | Windows Terminal / with tmux |
-| `Win+Shift+<letter>` | Apps by Start menu name (Brave, Mail, Claude, Telegram, ZapFast, Meiro, Bitwarden, Sunbird, Zed...) |
+| `Win+Shift+<letter>` | Apps by Start menu name (Brave, Mail, Claude, Telegram, ZapFast, Aeri, Bitwarden, Sunbird, Zed...) |
 | `Win+E` / `Win+Shift+F` | File Explorer / rustyfiles on the home folder |
 | `Win+Q`, `Win+T`, `Win+F`, `Win+Alt+F` | Close, float, monocle, maximize |
 | `Win+R`, `Win+Alt+L`, `Win+Alt+Shift+L` | Flip layout, columns layout, BSP layout |

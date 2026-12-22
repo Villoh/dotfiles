@@ -1,0 +1,3 @@
+[templates.aeri]
+input_path = '/home/mikel/.config/matugen/dms/templates/aeri.conf'
+output_path = '/home/mikel/.local/share/ytm-rs/theme.conf'

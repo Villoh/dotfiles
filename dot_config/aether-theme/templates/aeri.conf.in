@@ -1,0 +1,8 @@
+# Written by Aether (templates in ~/.config/caelestia/user/terminals.json) from your colours. Do not edit: edit templates/aeri.conf.in, ported from matugen/dms/templates/aeri.conf.
+accent = {{primary}}
+background = {{surface}}
+surface = {{surfaceContainer}}
+menu = {{surfaceContainerHigh}}
+text = {{onSurface}}
+text-dim = {{onSurfaceVariant}}
+text-faint = {{outline}}

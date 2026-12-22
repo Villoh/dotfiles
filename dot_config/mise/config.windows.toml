@@ -9,8 +9,8 @@
 "github:crmne/zapfast" = { version = "latest", os = ["windows"] }
 # A bare .exe whose name carries the version: bin fixes it for the Start Menu shortcut.
 "github:anomalyco/hex" = { version = "latest", bin = "hex", os = ["windows"] }
-# Tags are desktop-vX.Y.Z (full) and desktop-minimal-vX.Y.Z; take only the full build.
-"github:elianiva/meiro" = { version = "latest", version_prefix = "desktop-v", os = ["windows"] }
+# Aeri (YouTube Music client; the repo and exe are still ytm-rs). Portable zip only: the release also has arm64, macOS and Linux zips.
+"github:grapedjuice/ytm-rs" = { version = "latest", asset_pattern = "ytm-rs-portable-[0-9].[0-9].[0-9].zip", os = ["windows"] }
 # Runs gitleaks on every commit (.pre-commit-config.yaml); `pre-commit install` once per clone.
 "pypi:pre-commit" = { version = "latest", os = ["windows"] }
 # Sunbird's launcher (a bare .exe): run it once, it installs itself to %LOCALAPPDATA%\Sunbird and updates itself

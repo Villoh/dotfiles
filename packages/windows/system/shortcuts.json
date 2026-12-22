@@ -6,7 +6,7 @@
     { "name": "Flectar Mail", "tool": "github:flectar/mail", "exe": "flectar-mail.exe" },
     { "name": "MailCraft", "tool": "github:UCSLabs/mailcraft", "exe": "mailcraft.exe" },
     { "name": "Hex", "tool": "github:anomalyco/hex", "exe": "hex.exe" },
-    { "name": "Meiro", "tool": "github:elianiva/meiro", "exe": "meiro.exe" },
+    { "name": "Aeri", "tool": "github:grapedjuice/ytm-rs", "exe": "ytm-rs.exe" },
     { "name": "Silence", "tool": "github:vertopolkaLF/silence", "exe": "silence.exe" },
     { "name": "PhotoCraft", "tool": "github:storytold/photocraft", "exe": "photocraft.exe" },
     { "name": "PdfCraft", "tool": "github:storytold/pdfcraft", "exe": "pdfcraft.exe" },
