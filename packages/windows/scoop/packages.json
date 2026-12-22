@@ -13,6 +13,11 @@
             "Source": "main"
         },
         {
+            "Name": "adb",
+            "Version": "37.0.3",
+            "Source": "main"
+        },
+        {
             "Name": "aria2",
             "Updated": "2026-03-23T22:35:39.9630601+01:00",
             "Info": "",
