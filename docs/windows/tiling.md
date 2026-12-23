@@ -118,4 +118,4 @@ Install Discord Phoenix by hand (no winget package), run the launcher once (it i
 - **Workspaces on the wrong monitor, or duplicated:** delete `komorebi.state.json` in `%LOCALAPPDATA%\Temp` and
   restart komorebi.
 - **A window floats when it should tile:** see Rules above.
-- **Alt+Space:** YASB owns it; rustyfiles logs that its own quick search hotkey is taken.
+- **Alt+Space:** YASB owns it. rustyfiles' quick search is off (`quick_search = false`): it starts first and would take the hotkey.
