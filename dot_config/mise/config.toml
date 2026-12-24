@@ -36,6 +36,4 @@ vercel = { version = "latest", allow_builds = ["esbuild"], trust_policy_excludes
 "pypi:serena-agent" = { version = "latest", uvx_args = "--python 3.13" }
 "pypi:trafilatura" = { version = "latest", uvx_args = "--python 3.14" }
 "github:Microck/wallapop-cli" = "latest"
-# Pinned: 1.23.0 depends on @socketregistry/packageurl-js 1.7.0, published without provenance, and
-# the failed install keeps mise up from saving any lockfile. Back to "latest" once a release drops it.
-"npm:socket" = "1.16.1"
+"npm:socket" = "latest"
