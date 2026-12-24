@@ -933,12 +933,11 @@
     "restart",
     "hibernate"
   ],
-  "acProfileName": "2",
+  "acProfileName": "1",
   "batteryProfileName": "0",
   "batteryChargeLimit": 80,
   "batteryNotifyChargeLimit": false,
   "batteryChargeLimitNotificationType": 1,
   "batteryNotifyLow": true,
-  "batteryLowNotificationType": 1,
-  "cornerRadius": 9
+  "batteryLowNotificationType": 1
 }
