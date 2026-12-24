@@ -1,5 +1,5 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Pin only the custom theme, as on Linux (dot_config/zapfast): the repo ships themes/Vercel Geist.json (static, Windows only) and
+{{- /* Pin only the custom theme, as on Linux (dot_config/private_zapfast): the repo ships themes/Vercel Geist.json (static, Windows only) and
        the app owns the rest of settings.json (window geometry, lock hashes, palette cache). */ -}}
 {{- $settings := dict -}}
 {{- if .chezmoi.stdin -}}
